@@ -36,9 +36,23 @@ let g_echelonLayoutManager;
 				this.titlebarElem.appendChild(document.querySelector("#TabsToolbar"));
 			}
 			
-			this.titlebarContent = document.createXULElement("hbox");
-			this.titlebarContent.id = "titlebar-content";
-			this.titlebarElem.insertBefore(this.titlebarContent, this.titlebarElem.firstChild);
+			this.titlebarContent =
+				this.titlebarElem.querySelector("#titlebar-content") ||
+				document.querySelector("#TabsToolbar #titlebar-content");
+
+			if (this.titlebarContent) {
+				this.titlebarElem.insertBefore(
+					this.titlebarContent,
+					this.titlebarElem.firstChild
+				);
+			} else {
+				this.titlebarContent = document.createXULElement("hbox");
+				this.titlebarContent.id = "titlebar-content";
+				this.titlebarElem.insertBefore(
+					this.titlebarContent,
+					this.titlebarElem.firstChild
+				);
+			}
 
 			let tabsBox = await waitForElement("#tabbrowser-tabs");
 			tabsBox.addEventListener("TabSelect", this.onTabSwitch.bind(this));

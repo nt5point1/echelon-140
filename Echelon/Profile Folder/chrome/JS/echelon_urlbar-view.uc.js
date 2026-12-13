@@ -6,18 +6,16 @@
 // ==/UserScript==
 
 function setURLbarViewAttr() {
-    let e = gURLBar.view.panel;
+    let e = gURLBar?.view?.panel;
+    if (!e) return;
 
-    let popupDirection = null;
-
-    if (!e.style.direction) {
-        popupDirection = e.ownerGlobal.getComputedStyle(e).direction;
-    }
+    let popupDirection = window.getComputedStyle(e).direction;
 
     e.style.removeProperty(`--urlbarView-width`);
     e.style.removeProperty(`margin-left`);
+    e.style.removeProperty(`margin-right`);
 
-    let documentRect = ownerGlobal.document.documentElement.getBoundingClientRect();
+    let documentRect = document.documentElement.getBoundingClientRect();
     let width = documentRect.right - documentRect.left;
     e.style.setProperty(
         `--urlbarView-width`,
@@ -37,7 +35,8 @@ function setURLbarViewAttr() {
     let boundToCheck = popupDirection == "rtl" ? "right" : "left";
     let inputRect = e.getBoundingClientRect();
     let startOffset = Math.abs(inputRect[boundToCheck] - documentRect[boundToCheck]);
-    let alignSiteIcons = startOffset / width <= 0.3 || startOffset <= 250;
+	let alignSiteIcons = (startOffset / width <= 0.3 || startOffset <= 250)
+	&& !!document.getElementById("identity-icon");
     let margins = null;
     if (alignSiteIcons) {
         // Calculate the end margin if we have a start margin.

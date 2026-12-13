@@ -283,6 +283,8 @@ checkbox .checkbox-check {
   border: 1px solid #CCC !important;
   border-radius: 2px;
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 1px 0 rgba(204, 204, 204, 0.25);
+  width: var(--checkbox-size);
+  height: var(--checkbox-size);
 }
 checkbox .checkbox-check[disabled] {
   opacity: 0.4;

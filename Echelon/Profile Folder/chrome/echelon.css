@@ -121,6 +121,7 @@ window {
   --toolbarbutton-width: 30px !important;
   --toolbarbutton-height: 24px !important;
   --toolbarbutton-outer-padding: 1px 3px !important;
+  --toolbarbutton-padding-outer: 1px 3px !important;
   --toolbarbutton-background: rgba(151, 152, 153, 0.05) linear-gradient(rgba(251, 252, 253, 0.95), rgba(246, 247, 248, 0.47) 49%, rgba(231, 232, 233, 0.45) 51%, rgba(225, 226, 229, 0.3));
   --toolbarbutton-border-radius: 4.5px !important;
   --toolbarbutton-border-color: rgba(0, 0, 0, 0.12) rgba(0, 0, 0, 0.19) rgba(0, 0, 0, 0.38) !important;
@@ -173,6 +174,7 @@ window {
 }
 #navigator-toolbox > #nav-bar .toolbarbutton-1:not(.unified):not(.unified-extensions-item-action-button) .toolbarbutton-icon {
   --toolbarbutton-inner-padding: 0 !important;
+  --toolbarbutton-padding-inner: 0 !important;
   --toolbarbutton-border-radius: 0 !important;
   background-color: transparent !important;
   width: var(--toolbarbutton-icon-width) !important;
@@ -258,6 +260,7 @@ window {
 }
 #nav-bar .toolbarbutton-1.echelon-unified-bookmarks-menu-button .toolbarbutton-1 {
   --toolbarbutton-outer-padding: 0 !important;
+  --toolbarbutton-padding-outer: 0 !important;
 }
 #nav-bar .toolbarbutton-1.echelon-unified-bookmarks-menu-button .toolbarbutton-menubutton-button {
   visibility: collapse !important;
@@ -275,6 +278,7 @@ window {
 }
 #nav-bar .toolbarbutton-1.echelon-unified-bookmarks-menu-button .toolbarbutton-menubutton-dropmarker .dropmarker-icon {
   --toolbarbutton-inner-padding: 0 !important;
+  --toolbarbutton-padding-inner: 0 !important;
   --toolbarbutton-border-radius: 0 !important;
   background-color: transparent !important;
   width: var(--toolbarbutton-icon-width) !important;
@@ -1186,13 +1190,15 @@ window {
 #urlbar[breakout], #urlbar[breakout][breakout-extend] {
   height: var(--urlbar-min-height) !important;
   width: -moz-available !important;
+}
+#urlbar[breakout][echelon-modified=true], #urlbar[breakout][breakout-extend][echelon-modified=true] {
+  width: var(--urlbar-echelon-width) !important;
+}
+#urlbar[breakout], #urlbar[breakout][breakout-extend] {
   margin: 0 !important;
   top: calc((var(--urlbar-min-height) - 2) / 2) !important;
   left: 0 !important;
   inset: unset !important;
-}
-#urlbar[breakout][echelon-modified=true], #urlbar[breakout][breakout-extend][echelon-modified=true] {
-  width: var(--urlbar-echelon-width) !important;
 }
 #urlbar::after {
   order: -1 !important;
@@ -1339,13 +1345,11 @@ window {
   padding-block: 0 !important;
   margin-inline-end: 0 !important;
 }
-#urlbar-container:hover .urlbar-background,
-#urlbar-container:hover #urlbar-background {
+#urlbar-container:hover #urlbar-background, #urlbar-container:hover .urlbar-background {
   background-color: var(--urlbar-background-color-hover) !important;
   border-color: var(--urlbar-border-color-hover) !important;
 }
-#urlbar-container[focused=true] .urlbar-background,
-#urlbar-container[focused=true] #urlbar-background {
+#urlbar-container[focused=true] #urlbar-background, #urlbar-container[focused=true] .urlbar-background {
   background-color: var(--urlbar-background-color-focused) !important;
   border-color: var(--urlbar-border-color-focused) !important;
 }
@@ -1371,7 +1375,6 @@ window {
 .urlbar-background,
 #urlbar-background,
 #searchbar {
-  height: var(--urlbar-min-height) !important;
   padding: 2px !important;
   border: 1px solid;
   border-color: var(--urlbar-border-color) !important;
@@ -1387,7 +1390,7 @@ window {
 :root:not([chromehidden~=toolbar]) #urlbar-container.unified-refresh-button {
   margin-inline-end: 0 !important;
 }
-:root:not([chromehidden~=toolbar]) #urlbar-container.unified-refresh-button .urlbar-background, #urlbar-container.unified-refresh-button #urlbar-background {
+:root:not([chromehidden~=toolbar]) #urlbar-container.unified-refresh-button #urlbar-background, :root:not([chromehidden~=toolbar]) #urlbar-container.unified-refresh-button .urlbar-background {
   border-top-right-radius: 0 !important;
   border-bottom-right-radius: 0 !important;
   border-inline-end: 0 !important;
@@ -1422,12 +1425,14 @@ window {
 #stop-reload-button.unified .toolbarbutton-1 {
   padding: 0 3px !important;
   border-inline-start: 1px solid rgba(0, 0, 0, 0.25) !important;
-  background-origin: border-box !important;
-  margin: 0 !important;
-  opacity: 1 !important;
 }
 :root[echelon-style-3]:not([echelon-style-4]) #stop-reload-button.unified .toolbarbutton-1:not(#stop-button, #go-button, :hover, :hover:active) {
   border-inline-start: 1px solid transparent !important;
+}
+#stop-reload-button.unified .toolbarbutton-1 {
+  background-origin: border-box !important;
+  margin: 0 !important;
+  opacity: 1 !important;
 }
 #stop-reload-button.unified .toolbarbutton-1:hover {
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.1) inset, -1px -1px 1px rgba(255, 255, 255, 0.25) inset !important;
@@ -1942,8 +1947,8 @@ window {
 }
 
 .button-menu-dropmarker {
-	appearance: none;
-	fill: currentColor;
+  appearance: none;
+  fill: currentColor;
 }
 
 #appmenu-button-container[open=true],
@@ -2128,8 +2133,6 @@ echelon-splitmenu .splitmenu-menu > .menu-accel-container,
 .australis-appmenu-panel {
   --panel-ui-exit-subview-gutter-width: 38px;
   --panelui-subview-transition-duration: 150ms;
-  /* descend from #PanelUI-footer to add specificity, or else the
-     padding-inline-start will be overridden */
 }
 #customization-panelWrapper .australis-appmenu-panel {
   display: flex;
@@ -2189,7 +2192,6 @@ echelon-splitmenu .splitmenu-menu > .menu-accel-container,
 .australis-appmenu-panel .panelUI-grid {
   flex-flow: wrap;
   display: block;
-  /**  SEARCH HERE */
 }
 .australis-appmenu-panel .panelUI-grid > toolbarbutton, .australis-appmenu-panel .panelUI-grid *:not(#edit-controls, #zoom-controls, .panel-customization-placeholder) > toolbarbutton,
 .australis-appmenu-panel .panelUI-grid .panel-customization-placeholder-child {
@@ -2208,8 +2210,6 @@ echelon-splitmenu .splitmenu-menu > .menu-accel-container,
   border-style: solid !important;
   border-color: transparent !important;
   border-width: 1px !important;
-  margin: 6px 0 0 0 !important;
-  display: inline-flex;
 }
 .australis-appmenu-panel .panelUI-grid > toolbarbutton:not(:is(:not(#zoom-reset-button)[disabled], :active)):is(:hover, :focus), .australis-appmenu-panel .panelUI-grid *:not(#edit-controls, #zoom-controls, .panel-customization-placeholder) > toolbarbutton:not(:is(:not(#zoom-reset-button)[disabled], :active)):is(:hover, :focus) {
   background-color: var(--arrowpanel-dimmed) !important;
@@ -2219,6 +2219,10 @@ echelon-splitmenu .splitmenu-menu > .menu-accel-container,
   background-color: var(--arrowpanel-dimmed-further) !important;
   border-color: var(--panel-separator-color) !important;
   box-shadow: 0 1px 0 hsla(210, 4%, 10%, 0.03) inset;
+}
+.australis-appmenu-panel .panelUI-grid > toolbarbutton, .australis-appmenu-panel .panelUI-grid *:not(#edit-controls, #zoom-controls, .panel-customization-placeholder) > toolbarbutton {
+  margin: 6px 0 0 0 !important;
+  display: inline-flex;
 }
 .australis-appmenu-panel .panelUI-grid > toolbarbutton .toolbarbutton-multiline-text,
 .australis-appmenu-panel .panelUI-grid > toolbarbutton .toolbarbutton-menubutton-button > .toolbarbutton-multiline-text, .australis-appmenu-panel .panelUI-grid *:not(#edit-controls, #zoom-controls, .panel-customization-placeholder) > toolbarbutton .toolbarbutton-multiline-text,
@@ -2370,6 +2374,9 @@ echelon-splitmenu .splitmenu-menu > .menu-accel-container,
   border-top-left-radius: 0 !important;
   border-bottom-left-radius: 0 !important;
 }
+.australis-appmenu-panel .panelUI-grid {
+  /**  SEARCH HERE */
+}
 .australis-appmenu-panel .panelUI-grid toolbarpaletteitem[place=panel], .australis-appmenu-panel .panelUI-grid toolbarpaletteitem[place=panel] > toolbaritem {
   flex: 0 !important;
 }
@@ -2441,6 +2448,10 @@ echelon-splitmenu .splitmenu-menu > .menu-accel-container,
 }
 .australis-appmenu-panel #PanelUI-fxa-container {
   border-top: 1px solid hsla(210, 4%, 10%, 0.14);
+}
+.australis-appmenu-panel {
+  /* descend from #PanelUI-footer to add specificity, or else the
+     padding-inline-start will be overridden */
 }
 .australis-appmenu-panel #PanelUI-footer > .panel-banner-item {
   width: calc(22.35em + 30px);
@@ -3849,8 +3860,6 @@ echelon-splitmenu .splitmenu-menu > .menu-accel-container,
   color: -moz-FieldText !important;
   background-color: -moz-field !important;
   border-radius: 4px !important;
-  overflow: hidden !important;
-  flex: 1 !important;
 }
 #customization-panel-container .panel-arrowcontent panelview {
   background: inherit !important;
@@ -3863,6 +3872,10 @@ echelon-splitmenu .splitmenu-menu > .menu-accel-container,
 }
 :root:is([echelon-system-style=win8], [echelon-system-style=win10]) #customization-panel-container .panel-arrowcontent {
   border-radius: 0 !important;
+}
+#customization-panel-container .panel-arrowcontent {
+  overflow: hidden !important;
+  flex: 1 !important;
 }
 #customization-panel-container .panel-arrowcontent #PanelUI-mainView {
   height: 100% !important;
@@ -4337,11 +4350,13 @@ echelon-splitmenu .splitmenu-menu > .menu-accel-container,
 }
 #echelon-wizard-container[animate=false] #echelon-wizard-panel, #echelon-wizard-container[animate=open] #echelon-wizard-panel {
   opacity: 1 !important;
-  transform: none !important;
-  pointer-events: all !important;
 }
 #echelon-wizard-container[animate=false] #echelon-wizard-panel:-moz-window-inactive, #echelon-wizard-container[animate=open] #echelon-wizard-panel:-moz-window-inactive {
   opacity: 0.5 !important;
+}
+#echelon-wizard-container[animate=false] #echelon-wizard-panel, #echelon-wizard-container[animate=open] #echelon-wizard-panel {
+  transform: none !important;
+  pointer-events: all !important;
 }
 #echelon-wizard-container[animate=closing] {
   opacity: 1 !important;
@@ -4652,7 +4667,7 @@ xul|dialog[inbrowserwindow] {
 :root[echelon-style-4] #urlbar {
   pointer-events: all !important;
 }
-:root[echelon-style-4] .urlbar-background, #urlbar-background, :root[echelon-style-4] #searchbar {
+:root[echelon-style-4] .urlbar-background, :root[echelon-style-4] #urlbar-background, :root[echelon-style-4] #searchbar {
   border-radius: 2.5px !important;
 }
 :root[echelon-style-4] #urlbar .urlbar-history-dropmarker {
@@ -4667,7 +4682,6 @@ xul|dialog[inbrowserwindow] {
   background-position-y: center !important;
   margin-inline-start: 4px !important;
   margin-inline-end: 2px !important;
-  height: auto !important;
 }
 :root[echelon-style-4] #urlbar .urlbar-history-dropmarker:hover {
   background-position-x: -11px !important;
@@ -4730,8 +4744,8 @@ xul|dialog[inbrowserwindow] {
 :root[echelon-style-4]:not([chromehidden~=toolbar], [customizing]) #nav-bar #forward-button.unified-with-urlbar:not(:hover)[disabled] + #urlbar-container > #urlbar, :root[echelon-style-4]:not([chromehidden~=toolbar], [customizing]) #nav-bar #forward-button.unified-with-urlbar:not(:hover)[disabled] + #urlbar-container > #echelon-urlbar-positioning {
   margin-left: -27px !important;
 }
-:root[echelon-style-4]:not([chromehidden~=toolbar], [customizing]) #nav-bar #forward-button.unified-with-urlbar:not(:hover)[disabled] + #urlbar-container .urlbar-background,
 :root[echelon-style-4]:not([chromehidden~=toolbar], [customizing]) #nav-bar #forward-button.unified-with-urlbar:not(:hover)[disabled] + #urlbar-container #urlbar-background,
+:root[echelon-style-4]:not([chromehidden~=toolbar], [customizing]) #nav-bar #forward-button.unified-with-urlbar:not(:hover)[disabled] + #urlbar-container .urlbar-background,
 :root[echelon-style-4]:not([chromehidden~=toolbar], [customizing]) #nav-bar #forward-button.unified-with-urlbar:not(:hover)[disabled] + #urlbar-container .urlbar-input-container,
 :root[echelon-style-4]:not([chromehidden~=toolbar], [customizing]) #nav-bar #forward-button.unified-with-urlbar:not(:hover)[disabled] + #urlbar-container #urlbar-input-container {
   clip-path: var(--urlbar-back-button-clip-path) !important;
@@ -4743,8 +4757,8 @@ xul|dialog[inbrowserwindow] {
   padding-inline-start: 27px !important;
   margin-inline-start: -27px !important;
 }
-:root[echelon-style-4]:not([chromehidden~=toolbar], [customizing]) #nav-bar #forward-button.unified-with-urlbar + #urlbar-container .urlbar-background,
 :root[echelon-style-4]:not([chromehidden~=toolbar], [customizing]) #nav-bar #forward-button.unified-with-urlbar + #urlbar-container #urlbar-background,
+:root[echelon-style-4]:not([chromehidden~=toolbar], [customizing]) #nav-bar #forward-button.unified-with-urlbar + #urlbar-container .urlbar-background,
 :root[echelon-style-4]:not([chromehidden~=toolbar], [customizing]) #nav-bar #forward-button.unified-with-urlbar + #urlbar-container .urlbar-input-container,
 :root[echelon-style-4]:not([chromehidden~=toolbar], [customizing]) #nav-bar #forward-button.unified-with-urlbar + #urlbar-container #urlbar-input-container {
   border-top-left-radius: 0 !important;
@@ -4988,10 +5002,8 @@ xul|dialog[inbrowserwindow] {
 
 /* ::::: Firefox 29 ::::: */
 :root[echelon-style-6] {
-  /* preload images involving australis tabs */
-}
-:root[echelon-style-6] {
   --toolbarbutton-outer-padding: 1px 2px !important;
+  --toolbarbutton-padding-outer: 1px 2px !important;
   --toolbar-border-color: hsla(209,67%,12%,0.35) !important;
 }
 :root[echelon-style-6] #toolbar-context-echelonTabsOnTop,
@@ -5241,6 +5253,9 @@ xul|dialog[inbrowserwindow] {
   --tab-icon-start-margin: 0 !important;
   --tab-icon-end-margin: 6px !important;
 }
+:root[echelon-style-6] {
+  /* preload images involving australis tabs */
+}
 :root[echelon-style-6] #tabbrowser-tabs::before {
   order: -1 !important;
   content: "" !important;
@@ -5268,10 +5283,6 @@ xul|dialog[inbrowserwindow] {
 }
 :root[echelon-style-6] #TabsToolbar {
   background-image: none !important;
-  z-index: initial !important;
-  padding: 0 !important;
-  background-color: transparent !important;
-  margin-block-end: -1px !important;
 }
 :root[echelon-style-6] #TabsToolbar .private-browsing-indicator-with-label {
   align-items: flex-start !important;
@@ -5291,12 +5302,18 @@ xul|dialog[inbrowserwindow] {
   background-image: url("chrome://echelon/content/firefox-29/tabbrowser/newtab.png") !important;
   list-style-image: none !important;
 }
-:root[echelon-style-6] #TabsToolbar .tabbrowser-tab {
-  pointer-events: none !important;
-  overflow: visible !important;
+:root[echelon-style-6] #TabsToolbar {
+  z-index: initial !important;
+  padding: 0 !important;
+  background-color: transparent !important;
+  margin-block-end: -1px !important;
 }
 :root[echelon-style-6] #TabsToolbar .tabbrowser-tab[pinned] {
   margin-block-start: 1px !important;
+}
+:root[echelon-style-6] #TabsToolbar .tabbrowser-tab {
+  pointer-events: none !important;
+  overflow: visible !important;
 }
 :root[echelon-style-6] #TabsToolbar .tabbrowser-tab:not([pinned]) {
   min-width: 100px !important;
@@ -5516,11 +5533,10 @@ xul|dialog[inbrowserwindow] {
     appearance: auto !important;
     -moz-default-appearance: -moz-window-titlebar !important;
   }
-} /* No menu bar hidden hsit shirp ror whatetver Tired as fuck   kkkkkkkk */
-:root[echelon-style-6][tabsintitlebar][sizemode="normal"] #toolbar-menubar ~ #TabsToolbar .toolbar-items, :root[echelon-style-6][tabsintitlebar][sizemode="normal"] #toolbar-menubar[autohide=true][inactive] ~ #TabsToolbar .toolbar-items {
-    margin-top: 15px !important;
 }
-
+:root[echelon-style-6][tabsintitlebar][sizemode=normal] #toolbar-menubar ~ #TabsToolbar .toolbar-items, :root[echelon-style-6][tabsintitlebar][sizemode=normal] #toolbar-menubar[autohide=true][inactive] ~ #TabsToolbar .toolbar-items {
+  margin-top: 15px !important;
+}
 :root[echelon-style-6] .private-browsing-indicator {
   pointer-events: none !important;
   display: none !important;
@@ -5977,7 +5993,7 @@ xul|dialog[inbrowserwindow] {
 :root[echelon-style-6][echelon-system-style=win8] .urlbar-background,
 :root[echelon-style-6][echelon-system-style=win8] #urlbar-background,
 :root[echelon-style-6][echelon-system-style=win8] #searchbar, :root[echelon-style-6][echelon-system-style=win10] .urlbar-background,
-:root[echelon-style-6][echelon-system-style=win8] #searchbar, :root[echelon-style-6][echelon-system-style=win10] #urlbar-background,
+:root[echelon-style-6][echelon-system-style=win10] #urlbar-background,
 :root[echelon-style-6][echelon-system-style=win10] #searchbar {
   border-radius: 0 !important;
 }
@@ -6037,10 +6053,6 @@ xul|dialog[inbrowserwindow] {
 }
 
 /* ::::: Firefox 56 ::::: */
-:root[echelon-style-7][echelon-style-6] {
-  /* Downloads button icons */
-  /* Downloads blocked subview */
-}
 :root[echelon-style-7][echelon-style-6] #TabsToolbar .tab-throbber[progress] {
   background-image: url("chrome://echelon/content/firefox-56/tabbrowser/loading.png");
 }
@@ -6639,13 +6651,15 @@ xul|dialog[inbrowserwindow] {
   background-image: url("chrome://echelon/content/firefox-56/urlbar/reload-stop-go.png") !important;
   list-style-image: none !important;
   background-position-y: 0 !important;
-  background-position-x: -28px !important;
 }
 :root[echelon-style-7][echelon-style-6] #searchbar .search-go-container .search-go-button:hover {
   background-position-y: -27px !important;
 }
 :root[echelon-style-7][echelon-style-6] #searchbar .search-go-container .search-go-button:hover:active {
   background-position-y: -41px !important;
+}
+:root[echelon-style-7][echelon-style-6] #searchbar .search-go-container .search-go-button {
+  background-position-x: -28px !important;
 }
 :root[echelon-style-7][echelon-style-6] {
   --urlbarView-highlight-color: HighlightText !important;
@@ -7025,6 +7039,9 @@ xul|dialog[inbrowserwindow] {
   margin: 0;
   height: 100%;
 }
+:root[echelon-style-7][echelon-style-6] {
+  /* Downloads button icons */
+}
 :root[echelon-style-7][echelon-style-6] .downloadIconCancel > .button-box > .button-icon {
   list-style-image: url("chrome://echelon/content/firefox-56/skin/panel-icon-cancel.svg") !important;
 }
@@ -7067,6 +7084,9 @@ xul|dialog[inbrowserwindow] {
   :root[echelon-style-7][echelon-style-6] .downloadProgress[paused]::-moz-progress-bar {
     background-color: #a6a6a6 !important;
   }
+}
+:root[echelon-style-7][echelon-style-6] {
+  /* Downloads blocked subview */
 }
 :root[echelon-style-7][echelon-style-6] .downloadsPanel-blockedSubview-image {
   display: none !important;
@@ -7285,8 +7305,8 @@ xul|dialog[inbrowserwindow] {
 :root[echelon-style-7][echelon-style-6][echelon-system-style=win10]:not([chromehidden~=toolbar]) #nav-bar #forward-button.unified-with-urlbar:not(:hover)[disabled] + #urlbar-container > #urlbar, :root[echelon-style-7][echelon-style-6][echelon-system-style=win10]:not([chromehidden~=toolbar]) #nav-bar #forward-button.unified-with-urlbar:not(:hover)[disabled] + #urlbar-container > #echelon-urlbar-positioning {
   margin-left: -35px !important;
 }
-:root[echelon-style-7][echelon-style-6][echelon-system-style=win10]:not([chromehidden~=toolbar]) #nav-bar #forward-button.unified-with-urlbar:not(:hover)[disabled] + #urlbar-container .urlbar-background,
 :root[echelon-style-7][echelon-style-6][echelon-system-style=win10]:not([chromehidden~=toolbar]) #nav-bar #forward-button.unified-with-urlbar:not(:hover)[disabled] + #urlbar-container #urlbar-background,
+:root[echelon-style-7][echelon-style-6][echelon-system-style=win10]:not([chromehidden~=toolbar]) #nav-bar #forward-button.unified-with-urlbar:not(:hover)[disabled] + #urlbar-container .urlbar-background,
 :root[echelon-style-7][echelon-style-6][echelon-system-style=win10]:not([chromehidden~=toolbar]) #nav-bar #forward-button.unified-with-urlbar:not(:hover)[disabled] + #urlbar-container .urlbar-input-container,
 :root[echelon-style-7][echelon-style-6][echelon-system-style=win10]:not([chromehidden~=toolbar]) #nav-bar #forward-button.unified-with-urlbar:not(:hover)[disabled] + #urlbar-container #urlbar-input-container {
   clip-path: var(--urlbar-back-button-clip-path-win10) !important;
@@ -7303,8 +7323,7 @@ xul|dialog[inbrowserwindow] {
   transition-duration: 0.1s !important;
   box-shadow: inset -1px 0 0 var(--urlbar-border-color-focused), inset 0 1px 0 var(--urlbar-border-color-focused), inset 0 -1px 0 var(--urlbar-border-color-focused) !important;
 }
-:root[echelon-style-7][echelon-style-6][echelon-system-style=win10]:not([chromehidden~=toolbar]) #urlbar-container.unified-refresh-button[focused=true] .urlbar-background,
-:root[echelon-style-7][echelon-style-6][echelon-system-style=win10]:not([chromehidden~=toolbar]) #urlbar-container.unified-refresh-button[focused=true] #urlbar-background {
+:root[echelon-style-7][echelon-style-6][echelon-system-style=win10]:not([chromehidden~=toolbar]) #urlbar-container.unified-refresh-button[focused=true] #urlbar-background, :root[echelon-style-7][echelon-style-6][echelon-system-style=win10]:not([chromehidden~=toolbar]) #urlbar-container.unified-refresh-button[focused=true] .urlbar-background {
   box-shadow: inset 0 1px 0 var(--urlbar-border-color-focused), inset 0 1px 0 var(--urlbar-border-color-focused), inset 0 -1px 0 var(--urlbar-border-color-focused) !important;
 }
 :root[echelon-style-7][echelon-style-6][compact-theme][default-light-theme], :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode][default-light-theme] {
@@ -7565,11 +7584,11 @@ xul|dialog[inbrowserwindow] {
 :root[echelon-style-7][echelon-style-6][compact-theme]:not([chromehidden~=toolbar], [customizing]) #nav-bar #forward-button.unified-with-urlbar:not(:hover)[disabled] + #urlbar-container > #urlbar, :root[echelon-style-7][echelon-style-6][compact-theme]:not([chromehidden~=toolbar], [customizing]) #nav-bar #forward-button.unified-with-urlbar:not(:hover)[disabled] + #urlbar-container > #echelon-urlbar-positioning, :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode]:not([chromehidden~=toolbar], [customizing]) #nav-bar #forward-button.unified-with-urlbar:not(:hover)[disabled] + #urlbar-container > #urlbar, :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode]:not([chromehidden~=toolbar], [customizing]) #nav-bar #forward-button.unified-with-urlbar:not(:hover)[disabled] + #urlbar-container > #echelon-urlbar-positioning {
   margin-left: -27px !important;
 }
-:root[echelon-style-7][echelon-style-6][compact-theme]:not([chromehidden~=toolbar], [customizing]) #nav-bar #forward-button.unified-with-urlbar:not(:hover)[disabled] + #urlbar-container .urlbar-background,
 :root[echelon-style-7][echelon-style-6][compact-theme]:not([chromehidden~=toolbar], [customizing]) #nav-bar #forward-button.unified-with-urlbar:not(:hover)[disabled] + #urlbar-container #urlbar-background,
+:root[echelon-style-7][echelon-style-6][compact-theme]:not([chromehidden~=toolbar], [customizing]) #nav-bar #forward-button.unified-with-urlbar:not(:hover)[disabled] + #urlbar-container .urlbar-background,
 :root[echelon-style-7][echelon-style-6][compact-theme]:not([chromehidden~=toolbar], [customizing]) #nav-bar #forward-button.unified-with-urlbar:not(:hover)[disabled] + #urlbar-container .urlbar-input-container,
-:root[echelon-style-7][echelon-style-6][compact-theme]:not([chromehidden~=toolbar], [customizing]) #nav-bar #forward-button.unified-with-urlbar:not(:hover)[disabled] + #urlbar-container #urlbar-input-container, :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode]:not([chromehidden~=toolbar], [customizing]) #nav-bar #forward-button.unified-with-urlbar:not(:hover)[disabled] + #urlbar-container .urlbar-background,
 :root[echelon-style-7][echelon-style-6][compact-theme]:not([chromehidden~=toolbar], [customizing]) #nav-bar #forward-button.unified-with-urlbar:not(:hover)[disabled] + #urlbar-container #urlbar-input-container, :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode]:not([chromehidden~=toolbar], [customizing]) #nav-bar #forward-button.unified-with-urlbar:not(:hover)[disabled] + #urlbar-container #urlbar-background,
+:root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode]:not([chromehidden~=toolbar], [customizing]) #nav-bar #forward-button.unified-with-urlbar:not(:hover)[disabled] + #urlbar-container .urlbar-background,
 :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode]:not([chromehidden~=toolbar], [customizing]) #nav-bar #forward-button.unified-with-urlbar:not(:hover)[disabled] + #urlbar-container .urlbar-input-container,
 :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode]:not([chromehidden~=toolbar], [customizing]) #nav-bar #forward-button.unified-with-urlbar:not(:hover)[disabled] + #urlbar-container #urlbar-input-container {
   mask: unset !important;
@@ -7582,11 +7601,11 @@ xul|dialog[inbrowserwindow] {
   margin-inline-start: -27px !important;
 }
 :root[echelon-style-7][echelon-style-6][compact-theme] #searchbar,
-:root[echelon-style-7][echelon-style-6][compact-theme] .urlbar-background,
 :root[echelon-style-7][echelon-style-6][compact-theme] #urlbar-background,
+:root[echelon-style-7][echelon-style-6][compact-theme] .urlbar-background,
 :root[echelon-style-7][echelon-style-6][compact-theme] #stop-reload-button, :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode] #searchbar,
-:root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode] .urlbar-background,
 :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode] #urlbar-background,
+:root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode] .urlbar-background,
 :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode] #stop-reload-button {
   color: inherit !important;
   background-color: var(--url-and-searchbar-background-color) !important;
@@ -7594,17 +7613,14 @@ xul|dialog[inbrowserwindow] {
   border-color: var(--chrome-nav-bar-controls-border-color) !important;
   box-shadow: none !important;
 }
-:root[echelon-style-7][echelon-style-6][compact-theme] #urlbar-container .urlbar-background, :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode] #urlbar-container .urlbar-background,
-:root[echelon-style-7][echelon-style-6][compact-theme] #urlbar-container #urlbar-background, :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode] #urlbar-container #urlbar-background {
+:root[echelon-style-7][echelon-style-6][compact-theme] #urlbar-container #urlbar-background, :root[echelon-style-7][echelon-style-6][compact-theme] #urlbar-container .urlbar-background, :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode] #urlbar-container #urlbar-background, :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode] #urlbar-container .urlbar-background {
   border-inline-start-style: none !important;
 }
-:root[echelon-style-7][echelon-style-6][compact-theme] #urlbar-container:hover .urlbar-background, :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode] #urlbar-container:hover .urlbar-background,
-:root[echelon-style-7][echelon-style-6][compact-theme] #urlbar-container:hover #urlbar-background, :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode] #urlbar-container:hover #urlbar-background {
+:root[echelon-style-7][echelon-style-6][compact-theme] #urlbar-container:hover #urlbar-background, :root[echelon-style-7][echelon-style-6][compact-theme] #urlbar-container:hover .urlbar-background, :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode] #urlbar-container:hover #urlbar-background, :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode] #urlbar-container:hover .urlbar-background {
   background-color: var(--url-and-searchbar-background-color) !important;
   border-color: var(--chrome-nav-bar-controls-border-color) !important;
 }
-:root[echelon-style-7][echelon-style-6][compact-theme] #urlbar-container[focused=true] .urlbar-background, :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode] #urlbar-container[focused=true] .urlbar-background,
-:root[echelon-style-7][echelon-style-6][compact-theme] #urlbar-container[focused=true] #urlbar-background, :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode] #urlbar-container[focused=true] #urlbar-background {
+:root[echelon-style-7][echelon-style-6][compact-theme] #urlbar-container[focused=true] #urlbar-background, :root[echelon-style-7][echelon-style-6][compact-theme] #urlbar-container[focused=true] .urlbar-background, :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode] #urlbar-container[focused=true] #urlbar-background, :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode] #urlbar-container[focused=true] .urlbar-background {
   box-shadow: none !important;
   background-color: var(--url-and-searchbar-background-color) !important;
   border-color: var(--chrome-nav-bar-controls-border-color) !important;
@@ -7618,8 +7634,9 @@ xul|dialog[inbrowserwindow] {
   background-color: var(--url-and-searchbar-background-color) !important;
   border-color: var(--chrome-nav-bar-controls-border-color) !important;
 }
-:root[echelon-style-7][echelon-style-6][compact-theme]:not([chromehidden~=toolbar]) #urlbar-container.unified-refresh-button[focused=true] .urlbar-background, :root[echelon-style-7][echelon-style-6][compact-theme]:not([chromehidden~=toolbar]) #urlbar-container.unified-refresh-button[focused=true] + #stop-reload-button, :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode]:not([chromehidden~=toolbar]) #urlbar-container.unified-refresh-button[focused=true] .urlbar-background, :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode]:not([chromehidden~=toolbar]) #urlbar-container.unified-refresh-button[focused=true] + #stop-reload-button,
-:root[echelon-style-7][echelon-style-6][compact-theme]:not([chromehidden~=toolbar]) #urlbar-container.unified-refresh-button[focused=true] #urlbar-background, :root[echelon-style-7][echelon-style-6][compact-theme]:not([chromehidden~=toolbar]) #urlbar-container.unified-refresh-button[focused=true] + #stop-reload-button, :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode]:not([chromehidden~=toolbar]) #urlbar-container.unified-refresh-button[focused=true] #urlbar-background, :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode]:not([chromehidden~=toolbar]) #urlbar-container.unified-refresh-button[focused=true] + #stop-reload-button {
+:root[echelon-style-7][echelon-style-6][compact-theme]:not([chromehidden~=toolbar]) #urlbar-container.unified-refresh-button[focused=true] #urlbar-background,
+:root[echelon-style-7][echelon-style-6][compact-theme]:not([chromehidden~=toolbar]) #urlbar-container.unified-refresh-button[focused=true] .urlbar-background, :root[echelon-style-7][echelon-style-6][compact-theme]:not([chromehidden~=toolbar]) #urlbar-container.unified-refresh-button[focused=true] + #stop-reload-button, :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode]:not([chromehidden~=toolbar]) #urlbar-container.unified-refresh-button[focused=true] #urlbar-background,
+:root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode]:not([chromehidden~=toolbar]) #urlbar-container.unified-refresh-button[focused=true] .urlbar-background, :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode]:not([chromehidden~=toolbar]) #urlbar-container.unified-refresh-button[focused=true] + #stop-reload-button {
   box-shadow: none !important;
 }
 :root[echelon-style-7][echelon-style-6][compact-theme]:not([lwtheme-brighttext]) #back-button, :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode]:not([lwtheme-brighttext]) #back-button {
@@ -7630,35 +7647,43 @@ xul|dialog[inbrowserwindow] {
 }
 
 /* ::::: Echelon Branding ::::: */
-
-/*# sourceMappingURL=echelon.css.map */
-
-/* Bum hack */
+/* ::::: Browser version compatibility ::::: */
+/*
+ * Browser version compatibility (Firefox 140 ESR and 153 ESR).
+ *
+ * Imported last, so these rules come after every style. Everything here must stay harmless
+ * on 140: either it matches what 140 does anyway, or it targets something only 153 has.
+ */
+/* ::::: Titlebar ::::: */
 @media not (-moz-platform: windows-win10) {
-  :root[tabsintitlebar][sizemode="normal"] #titlebar {
+  :root[tabsintitlebar][sizemode=normal] #titlebar {
     appearance: auto;
     -moz-default-appearance: -moz-window-titlebar;
   }
-
-  :root[tabsintitlebar][sizemode="maximized"] #titlebar {
+  :root[tabsintitlebar][sizemode=maximized] #titlebar {
     appearance: auto;
     -moz-default-appearance: -moz-window-titlebar-maximized;
   }
 }
-
-:root[tabsintitlebar][sizemode="normal"] .browser-titlebar {
+:root[tabsintitlebar][sizemode=normal] .browser-titlebar {
   appearance: none !important;
   -moz-default-appearance: -moz-window-titlebar;
 }
 
-:root[tabsintitlebar][sizemode="maximized"] .browser-titlebar {
+:root[tabsintitlebar][sizemode=maximized] .browser-titlebar {
   appearance: none !important;
   -moz-default-appearance: -moz-window-titlebar-maximized;
 }
+
 :root[tabsintitlebar]:not([lwtheme]) {
   color: CaptionText !important;
 }
-/* restore audio icon idk */
+
+:root:not([echelon-style-6])[sizemode=maximized] #titlebar {
+  align-items: start !important;
+}
+
+/* ::::: Tabs ::::: */
 .tab-audio-button {
   display: none !important;
 }
@@ -7667,40 +7692,60 @@ xul|dialog[inbrowserwindow] {
   --tab-icon-end-margin: 5.5px !important;
 }
 
-.tab-icon-overlay {
-  &:is([soundplaying], [muted], [activemedia-blocked]) {
-    display: revert !important;
-  }
+.tab-icon-overlay:is([soundplaying], [muted], [activemedia-blocked]) {
+  display: revert !important;
 }
 
-.tab-icon-overlay:not([crashed]) {
-  &:is([soundplaying], [muted], [activemedia-blocked]) {
-    top: 0px !important;
-    inset-inline-end: 0px !important;
-  }
-
-  &:is([soundplaying], [muted], [activemedia-blocked]):hover {
-    background-color: var(--tab-icon-overlay-stroke, light-dark(white, black));
-  }
-  
-  &[soundplaying] {
-    list-style-image: url("chrome://browser/skin/tabbrowser/tab-audio-playing-small.svg") !important;
-  }
-
-  &[muted] {
-    list-style-image: url("chrome://browser/skin/tabbrowser/tab-audio-muted-small.svg") !important;
-  }
-
-  &[activemedia-blocked] {
-    list-style-image: url("chrome://browser/skin/tabbrowser/tab-audio-blocked-small.svg") !important;
-  }
+.tab-icon-overlay:not([crashed]):is([soundplaying], [muted], [activemedia-blocked]) {
+  top: 0px !important;
+  inset-inline-end: 0px !important;
 }
-/* Fogn't */
+.tab-icon-overlay:not([crashed]):is([soundplaying], [muted], [activemedia-blocked]):hover {
+  background-color: var(--tab-icon-overlay-stroke, light-dark(white, black));
+}
+.tab-icon-overlay:not([crashed])[soundplaying] {
+  list-style-image: url("chrome://browser/skin/tabbrowser/tab-audio-playing-small.svg") !important;
+}
+.tab-icon-overlay:not([crashed])[muted] {
+  list-style-image: url("chrome://browser/skin/tabbrowser/tab-audio-muted-small.svg") !important;
+}
+.tab-icon-overlay:not([crashed])[activemedia-blocked] {
+  list-style-image: url("chrome://browser/skin/tabbrowser/tab-audio-blocked-small.svg") !important;
+}
+
 #TabsToolbar::before {
-	background: var(--content-border-top-image) bottom !important;
+  background: var(--content-border-top-image) bottom !important;
 }
 
-/* This is what happens when you do not ship Namoroka 3 */
-:root:not([tabs-on-top]) #TabsToolbar .titlebar-buttonbox-container {
-  display: none !important
+#tabbrowser-tabs {
+  --tab-max-width: 250px !important;
 }
+
+:root[echelon-style-6] #tabbrowser-tabs {
+  --tab-max-width: 210px !important;
+}
+
+/* ::::: Address bar dropdown ::::: */
+#PopupAutoCompleteRichResult {
+  flex-direction: column !important;
+  box-sizing: border-box !important;
+}
+
+/* ::::: Search bar popup (legacy #searchbar) ::::: */
+#PopupSearchAutoComplete {
+  --panel-separator-margin: 4px 8px !important;
+  --panel-border-radius: 0px !important;
+  --urlbarview-background-color-hover: var(--urlbarView-hover-background) !important;
+  --urlbarview-background-color-selected: var(--urlbarView-highlight-background) !important;
+  --urlbarview-text-color-selected: var(--urlbarView-highlight-color) !important;
+}
+
+:where(#PopupSearchAutoComplete) label {
+  margin-inline: 6px 5px !important;
+}
+
+:where(#PopupSearchAutoComplete) .searchbar-engine-one-off-item {
+  border-radius: var(--toolbarbutton-border-radius) !important;
+}
+
+/*# sourceMappingURL=echelon.css.map */

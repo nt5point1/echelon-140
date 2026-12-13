@@ -7,6 +7,7 @@
         box-shadow: 0 0 0 1px var(--urlbar-border-color-focused) inset !important;
     }
 
+    .urlbar-background,
     #urlbar-background,
     #searchbar {
         transition-property: border-color, box-shadow !important;
@@ -38,6 +39,7 @@
                     }
 
                     #urlbar-background,
+                    .urlbar-background,
                     .urlbar-input-container,
                     #urlbar-input-container {
                         clip-path: var(--urlbar-back-button-clip-path-win10) !important;
@@ -65,7 +67,7 @@
                     box-shadow: inset -1px 0 0 var(--urlbar-border-color-focused), inset 0 1px 0 var(--urlbar-border-color-focused), inset 0 -1px 0 var(--urlbar-border-color-focused) !important;
                 }
 
-                #urlbar-background {                
+                #urlbar-background, .urlbar-background {
                     box-shadow: inset 0 1px 0 var(--urlbar-border-color-focused), inset 0 1px 0 var(--urlbar-border-color-focused), inset 0 -1px 0 var(--urlbar-border-color-focused) !important;
                 }
             }

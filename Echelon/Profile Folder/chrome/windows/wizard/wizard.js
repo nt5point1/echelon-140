@@ -12,6 +12,46 @@ g_themeManager.init(
     }
 );
 
+/**
+ * windowRoot.ownerGlobal is undefined on newer Firefox, so find the main
+ * browser window some other way.
+ */
+function getMainWindow()
+{
+    return windowRoot?.ownerGlobal
+        ?? window.browsingContext?.topChromeWindow
+        ?? Services.wm.getMostRecentWindow("navigator:browser");
+}
+
+/**
+ * Calls a function that echelon_wizard.uc.js defines on the main window.
+ */
+function callMain(name, ...args)
+{
+    const win = getMainWindow();
+    const fn = win?.[name];
+    if (typeof fn != "function")
+    {
+        console.error(`Echelon wizard: ${name} is not available on the main window`);
+        return;
+    }
+    return fn.apply(win, args);
+}
+
+function restartBrowser()
+{
+    const uc = getMainWindow()?.UC_API;
+    if (uc?.Runtime?.restart)
+    {
+        uc.Runtime.restart(true);
+        return;
+    }
+
+    // Fallback if UC_API isn't reachable.
+    Services.appinfo.invalidateCachesOnRestart();
+    Services.startup.quit(Ci.nsIAppStartup.eAttemptQuit | Ci.nsIAppStartup.eRestart);
+}
+
 const gPrefHandler = {
     updatePref: function PrefHandler_updatePref(element)
     {
@@ -94,20 +134,28 @@ const gPrefHandler = {
                         }
                         break;
                 }
+                break; // was missing: "input" used to fall through into "command"
             }
             case "command":
-				if (event.target.parentElement.parentElement.getAttribute("type") == "string") {
-					Services.prefs.setStringPref(
-						event.target.parentElement.parentElement.getAttribute("preference"),
-						event.target.parentElement.parentElement.value
-					)
-				} else {
-					Services.prefs.setIntPref(
-						event.target.parentElement.parentElement.getAttribute("preference"),
-						Number(event.target.parentElement.parentElement.value)
-					);
-				};
+            {
+                // Only react to commands from inside a radiogroup/menulist that has a pref.
+                let owner = event.target.closest?.("radiogroup[preference], menulist[preference]");
+                if (!owner)
+                    break;
+
+                let name = owner.getAttribute("preference");
+                if (owner.getAttribute("type") == "string")
+                {
+                    Services.prefs.setStringPref(name, owner.value);
+                }
+                else
+                {
+                    let n = Number(owner.value);
+                    if (!Number.isNaN(n))
+                        Services.prefs.setIntPref(name, n);
+                }
                 break;
+            }
         }
     },
 
@@ -317,8 +365,8 @@ function onClose() {
 	// PrefUtils.trySetStringPref("browser.uiCustomization.state");
 
 	// Notify the user that this action can be rectified in the future:
-	let root = windowRoot.ownerGlobal;
-	let notificationBox = windowRoot.ownerGlobal.gBrowser.getNotificationBox();
+	let root = getMainWindow();
+	let notificationBox = root.gBrowser.getNotificationBox();
 
 	notificationBox.appendNotification(
 		"echelon-setup-closed",
@@ -349,7 +397,7 @@ function onClose() {
 }
 
 document.querySelector(".echelon-wizard-titlebar-close").addEventListener("click",  function () {
-    windowRoot.ownerGlobal.resetEchelonWizard();
+    callMain("resetEchelonWizard");
     // onClose();
 
     // Reset to First page
@@ -361,7 +409,7 @@ document.querySelector(".echelon-wizard-titlebar-close").addEventListener("click
 });
 
 document.querySelector(".restart-later-button").addEventListener("click",  function () {
-    windowRoot.ownerGlobal.hideEchelonWizard();
+    callMain("hideEchelonWizard");
     document.querySelector("[data-modal='restart-needed']").visibility("hide");
 
     setTimeout(() => {
@@ -371,7 +419,7 @@ document.querySelector(".restart-later-button").addEventListener("click",  funct
 
 document.querySelector(".restart-now-button").addEventListener("click",  function () {
     PrefUtils.trySetBoolPref("Echelon.parameter.isFirstRunFinished", "true");
-    windowRoot.ownerGlobal.UC_API.Runtime.restart(true);
+    restartBrowser();
 });
 
 document.querySelector(".echelon-wizard-finish-button").addEventListener("click",  function () {

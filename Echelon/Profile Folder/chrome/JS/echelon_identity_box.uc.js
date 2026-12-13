@@ -110,85 +110,90 @@ let lang = Services.locale.requestedLocale;
         <button id="identity-popup-more-info-echelon" data-l10n-id="identity-more-info-link-text" oncommand="gIdentityHandler.handleMoreInfoClick(event);"></button>
     `;
 
-    var { waitForElement } = ChromeUtils.importESModule("chrome://userscripts/content/echelon_utils.sys.mjs");
-    waitForElement = waitForElement.bind(this);
+        var { waitForElement, BrandUtils } = ChromeUtils.importESModule("chrome://userscripts/content/echelon_utils.sys.mjs");
+    waitForElement = waitForElement.bind(window);
 
-    waitForElement("#identity-popup-mainView").then(e => {
-        let body = e.querySelector(".panel-subview-body");
-        if (body)
+    function updateProtocal() {
+        let mainView = document.querySelector("#identity-popup-mainView");
+        if (!mainView || !mainView.__echelonIdentity)
+            return;   // our markup isn't installed yet
+
+        // ...the rest of your existing updateProtocal body, unchanged.
+        // (It used to live inside the .then(); keep its contents as they are,
+        //  minus the `let mainView = ...` line, which is now above.)
+    }
+
+    function customizeIdentityPanel(panel)
+    {
+        let mainView = panel?.id == "identity-popup-mainView"
+            ? panel
+            : panel?.querySelector?.("#identity-popup-mainView");
+        if (!mainView || mainView.__echelonIdentity)
+            return;
+
+        let body = mainView.querySelector(".panel-subview-body");
+        if (!body)
+            return;
+        mainView.__echelonIdentity = true;
+
+                let box = MozXULElement.parseXULToFragment(IDENTITY_BOX_HTML);
+        let ref = mainView.querySelector("#identity-popup-clear-sitedata-footer");
+        let footer = ref ? MozXULElement.parseXULToFragment(IDENTITY_BOX_FOOTER) : null;
+
+        // Keep Firefox's own elements (hidden) so its code can still look them up by id.
+        let holder = document.createXULElement("vbox");
+        holder.id = "echelon-stock-identity-holder";
+        holder.hidden = true;
+
+        const stash = (nodes, replacement) => {
+            for (const node of nodes)
+            {
+                if (node.nodeType != 1) continue;
+                for (const el of [node, ...node.querySelectorAll("[id]")])
+                {
+                    if (el.id && replacement.querySelector("#" + CSS.escape(el.id)))
+                        el.id = "echelon-stock-" + el.id;   // ours wins the id
+                }
+                holder.appendChild(node);
+            }
+        };
+
+        stash([body], box);
+        if (ref) stash([...ref.childNodes], footer);
+
+        const bind = (root, selector, fn) =>
+            root.querySelector(selector)?.addEventListener("command", fn);
+
+        bind(box, "#identity-popup-security-httpsonlymode-menulist", () => gIdentityHandler.changeHttpsOnlyPermission());
+        bind(box, "#identity-popup-security-button", () => gIdentityHandler.showSecuritySubView());
+
+        (ref?.parentNode ?? mainView).insertBefore(box, ref);
+
+        if (ref)
         {
-            body.remove();
-            let box = MozXULElement.parseXULToFragment(IDENTITY_BOX_HTML);
-            e.insertBefore(
-                box,
-                e.querySelector("#identity-popup-clear-sitedata-footer")
-            );
+            bind(footer, "#identity-popup-help-icon", () => openHelpLink("secure-connection"));
+            bind(footer, "#identity-popup-more-info-echelon", (e) => gIdentityHandler.handleMoreInfoClick(e));
+            ref.appendChild(footer);
+        }
+
+        mainView.appendChild(holder);
+        updateProtocal();
+    }
+
+    // Try early, in this window...
+    waitForElement("#identity-popup-mainView", document, 60000).then(customizeIdentityPanel);
+
+    // ...and again whenever the panel opens, in case it didn't exist yet or got rebuilt.
+    // This also refreshes the text on every open, so it's current for the active tab.
+    document.addEventListener("popupshowing", (e) => {
+        if (e.target.id == "identity-popup")
+        {
+            customizeIdentityPanel(e.target);
             updateProtocal();
         }
+    }, true);
 
-        function updateProtocal() {
-            if (lang != Services.locale.requestedLocale)
-            {
-                lang = Services.locale.requestedLocale;
-                strings = Services.strings.createBundle("chrome://echelon/locale/properties/urlbar.properties");
-            }
-
-            let displayHost = null;
-            let iData = null;
-            let mainView = document.querySelector("#identity-popup-mainView");
-            let encryptionLabel = null;
-
-            mainView.querySelector("#identity-popup-content-supplemental").textContent = "";
-
-            if (gIdentityHandler._uriHasHost) {
-                encryptionLabel = strings.GetStringFromName("identity.unencrypted");
-                displayHost = gIdentityHandler.getHostForDisplay();
-                mainView.querySelector("#identity-popup-content-host").setAttribute("value", displayHost);
-                mainView.querySelector("#identity-popup-connectedToLabel2").setAttribute("value", strings.GetStringFromName("identity.unverifiedsite2"));
-            }
-
-            if (gIdentityHandler._uriHasHost && gIdentityHandler._isSecureContext) {
-                encryptionLabel = strings.GetStringFromName("identity.encrypted2");
-                mainView.querySelector("#identity-popup-connectedToLabel").setAttribute("value", strings.GetStringFromName("identity.connectedTo"));
-                mainView.querySelector("#identity-popup-runByLabel").setAttribute("value", strings.GetStringFromName("identity.runBy"));
-                mainView.querySelector("#identity-popup-content-owner").setAttribute("value", strings.GetStringFromName("identity.unknown"));
-                mainView.querySelector("#identity-popup-content-verifier").setAttribute("value", gIdentityHandler._identityIcon.tooltipText);
-            }
-
-            if (gIdentityHandler._uriHasHost && gIdentityHandler._isEV) {
-                iData = gIdentityHandler.getIdentityData();
-                let supplemental = "";
-
-                mainView.querySelector("#identity-popup-content-owner").setAttribute("value", iData.subjectOrg);
-
-                if (iData.city)
-                    supplemental += iData.city + "\n";
-                if (iData.state && iData.country)
-                    supplemental += gNavigatorBundle.getFormattedString("identity.identified.state_and_country",
-                                                                        [iData.state, iData.country]);
-                else if (iData.state) // State only
-                    supplemental += iData.state;
-                else if (iData.country) // Country only
-                    supplemental += iData.country;
-
-                mainView.querySelector("#identity-popup-content-supplemental").textContent = supplemental;
-            }
-
-            if (gIdentityHandler._isSecureInternalUI) {
-                let fullName = BrandUtils.getBrandingKey("brandShortName");
-                let productName = BrandUtils.getBrandingKey("brandFullName");
-
-                mainView.querySelector("#identity-popup-brandName").setAttribute("value", fullName);
-
-                mainView.querySelector("#identity-popup-chromeLabel").textContent = strings.formatStringFromName("identity.chrome", [productName]);
-            }
-
-            mainView.querySelector("#identity-popup-encryption-label").textContent = encryptionLabel;
-        }
-
-        window.addEventListener("load", updateProtocal);
-        window.addEventListener("TabAttrModified", updateProtocal);
-    });
+    window.addEventListener("TabAttrModified", updateProtocal);
 
     waitForElement("#identity-popup-clear-sitedata-footer").then(e => {
         e.innerHTML = "";

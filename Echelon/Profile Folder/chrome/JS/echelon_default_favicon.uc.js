@@ -20,24 +20,23 @@
             && (mut.target.matches(".bookmark-item image")
             || mut.target.matches("img.urlbarView-favicon")))
             {
-                try
-                {
-                    fetch(mut.target.getAttribute("src")).then(async (r) => {
-                        if ((await r.text()) == defaultFavicon)
-                        {
-                            mut.target.classList.add("default-favicon");
+                const src = mut.target.getAttribute("src");
+                if (!src) continue;
 
-                            if (mut.target.nodeName == "image")
-                            {
-                                mut.target.removeAttribute("src");
-                            }
-                        } 
-                    });
-                }
-                catch (e)
-                {
-                    console.log(e);
-                }
+                fetch(src).then(async (r) => {
+                    if ((await r.text()) == defaultFavicon)
+                    {
+                        mut.target.classList.add("default-favicon");
+
+                        if (mut.target.nodeName == "image")
+                        {
+                            mut.target.removeAttribute("src");
+                        }
+                    }
+                }).catch(() => {
+                    // Unfetchable favicon URL; leave the image alone.
+                    // console.log("[default-favicon] couldn't fetch", src);   // uncomment to see which
+                });
             }
         }
     }

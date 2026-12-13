@@ -3,7 +3,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 var gManagers = new WeakMap();
-
+var gPanelContents = null;
 const AREA_PANEL = "PanelUI-contents";
 const PANEL_COLUMN_COUNT = 3;
 const PANEL_PLACEHOLDER_CLASS = "panel-customization-placeholder";
@@ -17,7 +17,9 @@ const Debug = EchelonDebugTools.getDebugController("AustralisPanel.CustomizeMode
 function AreaPositionManager(aContainer)
 {
     // Caching the direction and bounds of the container for quick access later:
-    this._rtl = aContainer.ownerGlobal.RTL_UI;
+    // ownerGlobal is chrome-only and can come back undefined, so fall back to defaultView.
+    let win = aContainer.ownerGlobal ?? aContainer.ownerDocument?.defaultView;
+    this._rtl = win?.RTL_UI ?? false;
     let containerRect = aContainer.getBoundingClientRect();
     this._containerInfo = {
         left: containerRect.left,
@@ -445,10 +447,9 @@ AreaPositionManager.prototype = {
 export var EchelonDragPositionManager = {
     start(aWindow)
     {
-        let areas = [
-            //aWindow.document.getElementById("customization-palette"),
-            aWindow.document.getElementById("PanelUI-contents")
-        ];
+        // Use the element that add() registered; only fall back to a lookup by id.
+        let panel = gPanelContents || aWindow.document.getElementById(AREA_PANEL);
+        let areas = panel ? [panel] : [];
         for (let areaNode of areas)
         {
             let positionManager = gManagers.get(areaNode);
@@ -469,6 +470,7 @@ export var EchelonDragPositionManager = {
             return;
         }
 
+        gPanelContents = aContainer;
         gManagers.set(aContainer, new AreaPositionManager(aContainer));
     },
 
@@ -480,6 +482,7 @@ export var EchelonDragPositionManager = {
         }
 
         gManagers.delete(aContainer);
+        gPanelContents = null;
     },
 
     stop()

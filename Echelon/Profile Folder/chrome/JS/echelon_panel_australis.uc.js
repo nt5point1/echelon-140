@@ -2130,8 +2130,18 @@ class AustralisPanelController
          */
         onDragOver(event)
         {
+            const bail = (why) => {
+                if (this._lastBail !== why)
+                {
+                    this._lastBail = why;
+                    console.log("[echelon dragover] stopped:", why,
+                        "| currentTarget:", event.currentTarget?.id,
+                        "| target:", event.target?.localName, event.target?.id);
+                }
+            };
+
             if (gCustomizeMode._isUnwantedDragDrop(event))
-                return;
+                return bail("_isUnwantedDragDrop");
 
             if (this._initializeDragAfterMove)
                 this._initializeDragAfterMove();
@@ -2140,7 +2150,7 @@ class AustralisPanelController
             let documentId = document.documentElement.id;
 
             if (!event.dataTransfer.mozTypesAt(0).length)
-                return;
+                return bail("no drag data");
 
             let draggedItemId = event.dataTransfer.mozGetDataAt(
                 this.DRAG_DATA_TYPE_PREFIX + documentId,
@@ -2151,13 +2161,16 @@ class AustralisPanelController
             let targetArea = gCustomizeMode._getCustomizableParent(event.currentTarget);
             let originArea = gCustomizeMode._getCustomizableParent(draggedWrapper);
 
-            // Do nothing if the target or origin are not customisable.
             if (!targetArea || !originArea)
-                return;
+                return bail(`no area (target=${targetArea?.id}, origin=${originArea?.id})`);
 
-            // Do nothing if the widget is not supported in the menu panel.
             if (!this._echelonIsSupportedWidget(draggedItemId))
-                return;
+                return bail("unsupported widget: " + draggedItemId);
+
+            if (!EchelonDragPositionManager.getManagerForArea(targetArea))
+                return bail("no position manager for " + targetArea.id);
+
+            this._lastBail = null;
 
             let targetAreaType = "menu-panel";
             let targetNode = this._echelonGetDragOverNode(

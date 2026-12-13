@@ -5,7 +5,7 @@
 // @include			main
 // ==/UserScript==
 
-const { SearchService } = ChromeUtils.importESModule("resource://gre/modules/SearchService.sys.mjs");
+const { SearchService } = ChromeUtils.importESModule("moz-src:///toolkit/components/search/SearchService.sys.mjs");
 const { SearchUtils } = ChromeUtils.importESModule("moz-src:///toolkit/components/search/SearchUtils.sys.mjs");
 
 class EchelonSearchManager
@@ -56,10 +56,10 @@ class EchelonSearchManager
 	{
 		if (!this.obtainedIcons)
 		{
-			await Services.search.init();
+			await SearchService.init();
 			for (const id of this.ENGINES)
 			{
-				this.defaultIcons[id] = (await Services.search.getEngineById(id))?.id;
+				this.defaultIcons[id] = (await SearchService.getEngineById(id))?.id;
 			}
 			this.obtainedIcons = true;
 		}
@@ -70,7 +70,7 @@ class EchelonSearchManager
 		let style = PrefUtils.tryGetIntPref("Echelon.Appearance.Style");
 		if (style < ECHELON_LAYOUT_AUSTRALIS_LATE)
 		{
-			let engine = await Services.search.getDefault();
+			let engine = await SearchService.getDefault();
 
 			let icon = await waitForElement(".searchbar-search-icon");
 			icon.setAttribute("src", await this.getReplacementIcon(engine.id));

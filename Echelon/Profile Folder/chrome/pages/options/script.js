@@ -1,6 +1,6 @@
 let { PrefUtils, VersionUtils } = ChromeUtils.importESModule("chrome://userscripts/content/echelon_utils.sys.mjs");
 let { ctypes } = ChromeUtils.importESModule("resource://gre/modules/ctypes.sys.mjs");
-
+var { AppConstants } = ChromeUtils.importESModule("resource://gre/modules/AppConstants.sys.mjs");
 let gOptionsBundle = document.getElementById("optionsBundle");
 let ncpQueryResult = window.matchMedia("(-moz-ev-native-controls-patch)");
 
@@ -94,7 +94,7 @@ document.querySelector(".restart-later-button").addEventListener("click",  funct
 });
 
 document.querySelector(".restart-now-button").addEventListener("click",  function () {
-    windowRoot.ownerGlobal.UC_API.Runtime.restart(true);
+    getMainWindow().UC_API.Runtime.restart(true);
 });
 
 const restartPrompt = {
@@ -175,58 +175,70 @@ const gPrefHandler = {
         }
     },
 
-    handleEvent: function PrefHandler_handleEvent(event)
+ 
+handleEvent: function PrefHandler_handleEvent(event)
+{
+    switch (event.type)
     {
-        switch (event.type)
+        case "input":
         {
-            case "CheckboxStateChange":
-                Services.prefs.setBoolPref(
-                    event.target.getAttribute("preference"),
-                    event.target.checked
-                );
-                break;
-            case "input":
+            let pref = event.target;
+            switch (pref.type)
             {
-                let pref = event.target;
-                switch (pref.type)
-                {
-                    case "number":
-                        if (pref.value && Number.isInteger(Number(pref.value)))
-                        {
-                            pref.removeAttribute("invalid");
-                            Services.prefs.setIntPref(
-                                pref.getAttribute("preference"),
-                                Number(pref.value)
-                            );
-                        }
-                        else
-                        {
-                            pref.setAttribute("invalid", "");
-                        }
-                        break;
-                }
+                case "number":
+                    if (pref.value && Number.isInteger(Number(pref.value)))
+                    {
+                        pref.removeAttribute("invalid");
+                        Services.prefs.setIntPref(
+                            pref.getAttribute("preference"),
+                            Number(pref.value)
+                        );
+                    }
+                    else
+                    {
+                        pref.setAttribute("invalid", "");
+                    }
+                    break;
             }
-            case "command":
-				if (event.target.parentElement.parentElement.getAttribute("type") == "string") {
-					Services.prefs.setStringPref(
-						event.target.parentElement.parentElement.getAttribute("preference"),
-						event.target.parentElement.parentElement.value
-					)
-				} else {
-					Services.prefs.setIntPref(
-						event.target.parentElement.parentElement.getAttribute("preference"),
-						Number(event.target.parentElement.parentElement.value)
-					);
-				};
-                break;
-            case "echelon-menulist-command":
-                Services.prefs.setStringPref(
-                    event.target.parentElement.parentElement.parentElement.getAttribute("preference"),
-                    event.target.parentElement.parentElement.parentElement.getAttribute("value")
+            break;
+        }
+
+        case "command":
+        {
+            let checkbox = event.target.closest?.("checkbox[preference]");
+            if (checkbox)
+            {
+                Services.prefs.setBoolPref(
+                    checkbox.getAttribute("preference"),
+                    checkbox.checked
                 );
                 break;
+            }
+
+            let owner = event.target.closest?.("radiogroup[preference], menulist[preference]");
+            if (!owner) break;
+
+            let name = owner.getAttribute("preference");
+            if (owner.getAttribute("type") == "string")
+            {
+                Services.prefs.setStringPref(name, owner.value);
+            }
+            else
+            {
+                let n = Number(owner.value);
+                if (!Number.isNaN(n)) Services.prefs.setIntPref(name, n);
+            }
+            break;
         }
-    },
+
+        case "echelon-menulist-command":
+            Services.prefs.setStringPref(
+                event.target.parentElement.parentElement.parentElement.getAttribute("preference"),
+                event.target.parentElement.parentElement.parentElement.getAttribute("value")
+            );
+            break;
+    }
+},
 
     observe: function PrefHandler_observe(subject, topic, data)
     {
@@ -244,7 +256,6 @@ const gPrefHandler = {
             this.updatePref(pref);
         }
         Services.prefs.addObserver(null, this);
-        document.addEventListener("CheckboxStateChange", this);
         document.addEventListener("input", this);
         document.addEventListener("command", this);
         document.addEventListener("updateRadioGroup", this);
@@ -433,7 +444,13 @@ const echelonStyle = {
 };
 Services.prefs.addObserver("Echelon.Appearance.Style", echelonStyle, false);
 document.addEventListener("DOMContentLoaded", disableStyleExclusiveOptions);
-
+const ABOUT_CONTENT = {
+    "Services.appinfo.name": () => Services.appinfo.name,
+    "Services.appinfo.version": () => Services.appinfo.version,
+    "Services.appinfo.defaultUpdateChannel": () => Services.appinfo.defaultUpdateChannel,
+    "getWinVer()": () => getWinVer(),
+    "getTrueWinVer()": () => getTrueWinVer(),
+};
 async function loadVersion() {
     let localEchelonJSON = await EchelonUpdateChecker.getBuildData("local");
     let updateAvailable = await EchelonUpdateChecker.checkForUpdate();
@@ -465,7 +482,8 @@ async function loadVersion() {
 
     for (const aboutSection of document.querySelectorAll(".about-section-text[data-content]"))
     {
-        aboutSection.value = eval(aboutSection.dataset.content);
+        const fn = ABOUT_CONTENT[aboutSection.dataset.content];
+        aboutSection.value = fn ? fn() : "";
     }
 
     if (updateAvailable) {
@@ -478,7 +496,13 @@ async function loadVersion() {
 }
 document.addEventListener("DOMContentLoaded", loadVersion);
 
-let windowRootDocument = windowRoot.ownerGlobal.document.documentElement;
+function getMainWindow() {
+    return windowRoot?.ownerGlobal
+        ?? window.browsingContext?.topChromeWindow
+        ?? Services.wm.getMostRecentWindow("navigator:browser");
+}
+
+let windowRootDocument = getMainWindow().document.documentElement;
 
 function setLWTbg() {
     let isLwt = windowRootDocument.hasAttribute("lwtheme");

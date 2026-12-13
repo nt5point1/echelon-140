@@ -1,0 +1,91 @@
+﻿
+=== home.js:21 ===
+      19: 
+      20:         <html:div id="searchContainer">
+>>    21:         <html:form method="get" name="searchForm" id="searchForm" onsubmit="onSearchSubmit(event)">
+      22:             <html:div id="searchLogoContainer"><img id="searchEngineLogo" /></html:div>
+      23:             <html:div id="searchInputContainer">
+
+=== home.js:43 ===
+      41: 
+      42:         <html:div id="launcher">
+>>    43:             <html:button id="restorePreviousSession" onclick="restoreLastSession()">${homeBundle.GetStringFromName("restoreLastSessionButton")}</html:button>
+      44:         </html:div>
+      45:         </html:div>
+
+=== home.js:52 ===
+      50:             </html:div>
+      51:             <html:div id="syncLinksContainer">
+>>    52:                 <html:a onclick="windowRoot.ownerGlobal.openPreferences('sync');" class="sync-link" id="setupSyncLink">${homeBundle.GetStringFromName("syncSetup")}</html:a>
+      53:                 <html:a onclick="windowRoot.ownerGlobal.gSync.openConnectAnotherDevice();" class="sync-link" id="pairDeviceLink">${homeBundle.GetStringFromName("pairDevice")}</html:a>
+      54:             </html:div>
+
+=== home.js:53 ===
+      51:             <html:div id="syncLinksContainer">
+      52:                 <html:a onclick="windowRoot.ownerGlobal.openPreferences('sync');" class="sync-link" id="setupSyncLink">${homeBundle.GetStringFromName("syncSetup")}</html:a>
+>>    53:                 <html:a onclick="windowRoot.ownerGlobal.gSync.openConnectAnotherDevice();" class="sync-link" id="pairDeviceLink">${homeBundle.GetStringFromName("pairDevice")}</html:a>
+      54:             </html:div>
+      55:         </html:div>
+
+=== home.js:69 ===
+      67: 
+      68:             <html:div id="searchContainer">
+>>    69:                 <html:form name="searchForm" id="searchForm" onsubmit="onSearchSubmit(event)">
+      70:                 <html:div id="searchLogoContainer"><img id="searchEngineLogo"/></html:div>
+      71:                 <html:input type="text" name="q" value="" id="searchText" maxlength="256"
+
+=== home.js:88 ===
+      86: 
+      87:             <html:div id="launcher">
+>>    88:             <html:button class="launchButton" id="downloads" onclick="windowRoot.ownerGlobal.DownloadsPanel.showDownloadsHistory();">${homeBundle.GetStringFromName("downloadsButton")}</html:button>
+      89:             <html:button class="launchButton" id="bookmarks" onclick="windowRoot.ownerGlobal.PlacesCommandHook.showPlacesOrganizer('UnfiledBookmarks');">${homeBundle.GetStringFromName("bookmarksButton")}</html:button>
+      90:             <html:button class="launchButton" id="history" onclick="windowRoot.ownerGlobal.PlacesCommandHook.showPlacesOrganizer('History');">${homeBundle.GetStringFromName("historyButton")}</html:button>
+
+=== home.js:89 ===
+      87:             <html:div id="launcher">
+      88:             <html:button class="launchButton" id="downloads" onclick="windowRoot.ownerGlobal.DownloadsPanel.showDownloadsHistory();">${homeBundle.GetStringFromName("downloadsButton")}</html:button>
+>>    89:             <html:button class="launchButton" id="bookmarks" onclick="windowRoot.ownerGlobal.PlacesCommandHook.showPlacesOrganizer('UnfiledBookmarks');">${homeBundle.GetStringFromName("bookmarksButton")}</html:button>
+      90:             <html:button class="launchButton" id="history" onclick="windowRoot.ownerGlobal.PlacesCommandHook.showPlacesOrganizer('History');">${homeBundle.GetStringFromName("historyButton")}</html:button>
+      91:             <html:button class="launchButton" id="addons" onclick="windowRoot.ownerGlobal.BrowserAddonUI.openAddonsMgr('addons://list/extension');">${homeBundle.GetStringFromName("addonsButton")}</html:button>
+
+=== home.js:90 ===
+      88:             <html:button class="launchButton" id="downloads" onclick="windowRoot.ownerGlobal.DownloadsPanel.showDownloadsHistory();">${homeBundle.GetStringFromName("downloadsButton")}</html:button>
+      89:             <html:button class="launchButton" id="bookmarks" onclick="windowRoot.ownerGlobal.PlacesCommandHook.showPlacesOrganizer('UnfiledBookmarks');">${homeBundle.GetStringFromName("bookmarksButton")}</html:button>
+>>    90:             <html:button class="launchButton" id="history" onclick="windowRoot.ownerGlobal.PlacesCommandHook.showPlacesOrganizer('History');">${homeBundle.GetStringFromName("historyButton")}</html:button>
+      91:             <html:button class="launchButton" id="addons" onclick="windowRoot.ownerGlobal.BrowserAddonUI.openAddonsMgr('addons://list/extension');">${homeBundle.GetStringFromName("addonsButton")}</html:button>
+      92:             <html:button class="launchButton" id="sync" onclick="windowRoot.ownerGlobal.openPreferences('sync');">${homeBundle.GetStringFromName("syncButton")}</html:button>
+
+=== home.js:91 ===
+      89:             <html:button class="launchButton" id="bookmarks" onclick="windowRoot.ownerGlobal.PlacesCommandHook.showPlacesOrganizer('UnfiledBookmarks');">${homeBundle.GetStringFromName("bookmarksButton")}</html:button>
+      90:             <html:button class="launchButton" id="history" onclick="windowRoot.ownerGlobal.PlacesCommandHook.showPlacesOrganizer('History');">${homeBundle.GetStringFromName("historyButton")}</html:button>
+>>    91:             <html:button class="launchButton" id="addons" onclick="windowRoot.ownerGlobal.BrowserAddonUI.openAddonsMgr('addons://list/extension');">${homeBundle.GetStringFromName("addonsButton")}</html:button>
+      92:             <html:button class="launchButton" id="sync" onclick="windowRoot.ownerGlobal.openPreferences('sync');">${homeBundle.GetStringFromName("syncButton")}</html:button>
+      93:             <html:button class="launchButton" id="settings" onclick="windowRoot.ownerGlobal.openPreferences();">${homeBundle.GetStringFromName("settingsButton")}</html:button>
+
+=== home.js:92 ===
+      90:             <html:button class="launchButton" id="history" onclick="windowRoot.ownerGlobal.PlacesCommandHook.showPlacesOrganizer('History');">${homeBundle.GetStringFromName("historyButton")}</html:button>
+      91:             <html:button class="launchButton" id="addons" onclick="windowRoot.ownerGlobal.BrowserAddonUI.openAddonsMgr('addons://list/extension');">${homeBundle.GetStringFromName("addonsButton")}</html:button>
+>>    92:             <html:button class="launchButton" id="sync" onclick="windowRoot.ownerGlobal.openPreferences('sync');">${homeBundle.GetStringFromName("syncButton")}</html:button>
+      93:             <html:button class="launchButton" id="settings" onclick="windowRoot.ownerGlobal.openPreferences();">${homeBundle.GetStringFromName("settingsButton")}</html:button>
+      94:             <html:div id="restorePreviousSessionSeparator"/>
+
+=== home.js:93 ===
+      91:             <html:button class="launchButton" id="addons" onclick="windowRoot.ownerGlobal.BrowserAddonUI.openAddonsMgr('addons://list/extension');">${homeBundle.GetStringFromName("addonsButton")}</html:button>
+      92:             <html:button class="launchButton" id="sync" onclick="windowRoot.ownerGlobal.openPreferences('sync');">${homeBundle.GetStringFromName("syncButton")}</html:button>
+>>    93:             <html:button class="launchButton" id="settings" onclick="windowRoot.ownerGlobal.openPreferences();">${homeBundle.GetStringFromName("settingsButton")}</html:button>
+      94:             <html:div id="restorePreviousSessionSeparator"/>
+      95:             <html:button class="launchButton" id="restorePreviousSession" onclick="restoreLastSession()">${homeBundle.GetStringFromName("restoreLastSessionButton")}</html:button>
+
+=== home.js:95 ===
+      93:             <html:button class="launchButton" id="settings" onclick="windowRoot.ownerGlobal.openPreferences();">${homeBundle.GetStringFromName("settingsButton")}</html:button>
+      94:             <html:div id="restorePreviousSessionSeparator"/>
+>>    95:             <html:button class="launchButton" id="restorePreviousSession" onclick="restoreLastSession()">${homeBundle.GetStringFromName("restoreLastSessionButton")}</html:button>
+      96:             </html:div>
+      97: 
+
+=== privatebrowsing.xhtml:41 ===
+      39: 								id="startPrivateBrowsing" label="&privatebrowsingpage.startPrivateBrowsing.label;"
+      40: 								accesskey="&privatebrowsingpage.startPrivateBrowsing.accesskey;"
+>>    41: 								oncommand="RPMSendAsyncMessage('OpenPrivateWindow');"/>
+      42: 					</div>
+      43: 			
