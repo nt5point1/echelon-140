@@ -190,6 +190,10 @@ panelview {
 :is([echelon-style-6]) :is(menupopup[placespopup][is=places-popup-arrow])[orient=vertical]::part(innerarrowcontent) {
   flex-direction: column;
 }
+:is(panel):not([type=autocomplete-richlistbox]).panel-no-padding::part(arrowcontainer),
+:is([echelon-style-6]) :is(menupopup[placespopup][is=places-popup-arrow]).panel-no-padding::part(arrowcontainer) {
+  max-height: 100%;
+}
 :is(panel):not([type=autocomplete-richlistbox]).panel-no-padding::part(arrowcontent), :is(panel):not([type=autocomplete-richlistbox]).panel-no-padding::part(innerarrowcontent),
 :is([echelon-style-6]) :is(menupopup[placespopup][is=places-popup-arrow]).panel-no-padding::part(arrowcontent),
 :is([echelon-style-6]) :is(menupopup[placespopup][is=places-popup-arrow]).panel-no-padding::part(innerarrowcontent) {

@@ -192,6 +192,11 @@ panelview {
         flex-direction: column;
     }
 
+    &.panel-no-padding::part(arrowcontainer) {
+        // Pass the popup's screen-height limit down to the scrollable view.
+        max-height: 100%;
+    }
+
     &.panel-no-padding::part(arrowcontent),
     &.panel-no-padding::part(innerarrowcontent) {
         padding: 0;
