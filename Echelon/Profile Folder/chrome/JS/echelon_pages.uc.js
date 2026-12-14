@@ -24,24 +24,22 @@
     }
 }
 
-// reload pages on echelon style change
-function reloadStyledPages() {
-    let visibleTabs = gBrowser.visibleTabs;
-
-    for (const tab of visibleTabs) {
-        let currentURL = gBrowser.getBrowserForTab(tab).documentURI.spec;
-
-        if (currentURL && currentURL == "about:newtab") {
-            gBrowser.getBrowserForTab(tab).reload();
-        }
+// Presets can change both preferences together. Reload each loaded page once.
+{
+    let pending;
+    function reloadStyledPages() {
+        clearTimeout(pending);
+        pending = setTimeout(() => {
+            for (const tab of gBrowser.tabs) {
+                if (!tab.linkedPanel)
+                    continue;
+                const browser = tab.linkedBrowser;
+                if (browser.currentURI.spec == "about:newtab" || browser.currentURI.spec == "about:home")
+                    browser.reload();
+            }
+        }, 0);
     }
-}
 
-const reloadPages = {
-	observe: function (subject, topic, data) {
-		if (topic == "nsPref:changed")
-			reloadStyledPages();
-	},
-};
-Services.prefs.addObserver("Echelon.Appearance.Style", reloadPages, false);
-Services.prefs.addObserver("Echelon.Appearance.Homepage.Style", reloadPages, false);
+    PrefUtils.observe(window, "Echelon.Appearance.Homepage.Style", reloadStyledPages);
+    PrefUtils.observe(window, "Echelon.Appearance.NewLogo", reloadStyledPages);
+}

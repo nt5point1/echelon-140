@@ -6,27 +6,9 @@
 // ==/UserScript==
 
 const { SearchService } = ChromeUtils.importESModule("moz-src:///toolkit/components/search/SearchService.sys.mjs");
-const { SearchUtils } = ChromeUtils.importESModule("moz-src:///toolkit/components/search/SearchUtils.sys.mjs");
 
 class EchelonSearchManager
 {
-	static updateDisplay_orig = null;
-	static searchbar = null;
-
-	static defaultIcons = {};
-	static obtainedIcons = false;
-	
-	/* A list of engines to obtain default icons for. */
-	static ENGINES = [
-		"google",
-		"bing",
-		"ebay",
-
-		/* For older versions of Firefox */
-		"google@search.mozilla.orgdefault",
-		"bing@search.mozilla.orgdefault",
-		"ebay@search.mozilla.orgdefault"
-	];
 
 	/* Replacement icons for FF14 with old logo and earlier */
 	static REPLACEMENTS = {
@@ -52,72 +34,42 @@ class EchelonSearchManager
 		"ebay@search.mozilla.orgdefault": "chrome://echelon/content/firefox-28/search/ebay.ico",
 	};
 
-	static async obtainIcons()
-	{
-		if (!this.obtainedIcons)
-		{
-			await SearchService.init();
-			for (const id of this.ENGINES)
-			{
-				this.defaultIcons[id] = (await SearchService.getEngineById(id))?.id;
-			}
-			this.obtainedIcons = true;
-		}
-	}
+	static revision = 0;
 
 	static async updateSearchBox()
 	{
-		let style = PrefUtils.tryGetIntPref("Echelon.Appearance.Style");
-		if (style < ECHELON_LAYOUT_AUSTRALIS_LATE)
+		const revision = ++this.revision;
+		const searchbar = document.getElementById("searchbar");
+		const textbox = searchbar?.querySelector(".searchbar-textbox");
+		if (!textbox)
+			return;
+
+		const icon = searchbar.querySelector(".searchbar-search-icon");
+		const style = PrefUtils.tryGetIntPref("Echelon.Appearance.Style");
+		if (style >= ECHELON_LAYOUT_AUSTRALIS_LATE)
 		{
-			let engine = await SearchService.getDefault();
-
-			let icon = await waitForElement(".searchbar-search-icon");
-			icon.setAttribute("src", await this.getReplacementIcon(engine.id));
-	
-			let textbox = await waitForElement(".searchbar-textbox");
-			textbox.placeholder = engine._name;
-		} else {
-			const [searchbarInputl10n] = await document.l10n.formatMessages([
-				{ id: "searchbar-input" }
-			]);
-
-			let textbox = await waitForElement(".searchbar-textbox");
-			textbox.placeholder = searchbarInputl10n.attributes[0].value;
-		
-			let icon = await waitForElement(".searchbar-search-icon");
 			icon.removeAttribute("src");
+			const [message] = await document.l10n.formatMessages([{ id: "searchbar-input" }]);
+			if (revision == this.revision)
+				textbox.placeholder = message.attributes.find(attr => attr.name == "placeholder").value;
+			return;
 		}
-	}
 
-	static async getReplacementIcon(url)
-	{
-		await this.obtainIcons();
-		let style = PrefUtils.tryGetIntPref("Echelon.Appearance.Style");
-		let newLogo = PrefUtils.tryGetBoolPref("Echelon.Appearance.NewLogo");
-		if (style < ECHELON_LAYOUT_AUSTRALIS_LATE)
-		{
-			let replacements = (style == ECHELON_LAYOUT_AUSTRALIS || (style == ECHELON_LAYOUT_FF14 && newLogo))
-			? this.REPLACEMENTS_NEW
-			: this.REPLACEMENTS;
-			for (const orig in replacements)
-			{
-				if (orig in this.defaultIcons && this.defaultIcons[orig] == url)
-				{
-					return replacements[orig];
-				}
-			}
-		}
-		return url;
-	}
-
-	static updateDisplay_hook()
-	{
-		if (this.updateDisplay_orig && this.searchbar)
-		{
-			this.updateDisplay_orig.call(this.searchbar);
-		}
-		this.updateSearchBox();
+		await SearchService.init();
+		if (revision != this.revision || !textbox.isConnected)
+			return;
+		const engine = searchbar.currentEngine;
+		const newLogo = PrefUtils.tryGetBoolPref("Echelon.Appearance.NewLogo");
+		const replacements = style == ECHELON_LAYOUT_AUSTRALIS || (style == ECHELON_LAYOUT_FF14 && newLogo)
+			? this.REPLACEMENTS_NEW : this.REPLACEMENTS;
+		const src = replacements[engine.id] ?? await engine.getIconURL();
+		if (revision != this.revision)
+			return;
+		textbox.placeholder = engine.name;
+		if (src)
+			icon.setAttribute("src", src);
+		else
+			icon.removeAttribute("src");
 	}
 
 	static onFocusSearchbar(event)
@@ -136,24 +88,30 @@ class EchelonSearchManager
 		}	
 	}
 
-	static async installSearchBoxHook()
+	static init()
 	{
-		let searchbar = await waitForElement("#urlbar");
-		this.searchbar = searchbar;
-		this.updateDisplay_orig = searchbar.updateDisplay;
-		searchbar.updateDisplay = this.updateDisplay_hook.bind(this);
-		
-		document.addEventListener("focusin", this.onFocusSearchbar.bind(this));
-		document.addEventListener("focusout", this.onUnfocusSearchbar.bind(this));
+		const refresh = this.updateSearchBox.bind(this);
+		PrefUtils.observe(window, "Echelon.Appearance.Style", refresh);
+		PrefUtils.observe(window, "Echelon.Appearance.NewLogo", refresh);
+		const listener = {
+			onWidgetAfterDOMChange(node) {
+				if (node.id == "search-container" && node.ownerDocument == document)
+					refresh();
+			},
+		};
+		CustomizableUI.addListener(listener);
+		window.addEventListener("unload", () => CustomizableUI.removeListener(listener), { once: true });
+		document.addEventListener("focusin", this.onFocusSearchbar);
+		document.addEventListener("focusout", this.onUnfocusSearchbar);
+
+		const onEngineChange = (subject, topic, data) => {
+			if (data == "engine-default" || data == "engine-default-private")
+				refresh();
+		};
+		Services.obs.addObserver(onEngineChange, "browser-search-engine-modified");
+		window.addEventListener("unload", () => Services.obs.removeObserver(onEngineChange, "browser-search-engine-modified"), { once: true });
+		window.delayedStartupPromise.then(refresh);
 	}
 }
 
-EchelonSearchManager.installSearchBoxHook();
-
-const updateSeachManager = {
-	observe: function (subject, topic, data) {
-		if (topic == "nsPref:changed")
-			EchelonSearchManager.updateSearchBox();
-	},
-};
-Services.prefs.addObserver("Echelon.Appearance.Style", updateSeachManager, false);
+EchelonSearchManager.init();

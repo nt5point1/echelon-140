@@ -206,38 +206,25 @@ gIdentityHandler._refreshIdentityIcons = function refreshIdentityIcons() {
 
 function updateIcon()
 {
-	try
-	{
-		setTimeout(function()
-		{
-			let favicon = gBrowser.selectedTab.iconImage.src;
-				
-			let style = PrefUtils.tryGetIntPref("Echelon.Appearance.Style");
-			if (style < ECHELON_LAYOUT_FF14)
-			{
-				gIdentityHandler._identityIcon.setAttribute("src", favicon);
-
-				if (!favicon || favicon == null)
-				{
-					gIdentityHandler._identityIcon.removeAttribute("src");
-				}
-			}
-			else {
-				gIdentityHandler._identityIcon.removeAttribute("src");
-			}
-		}, 1);
-	}
-	catch (e) {}
+	const favicon = gBrowser.selectedTab.iconImage.src;
+	const icon = gIdentityHandler._identityIcon;
+	if (favicon && PrefUtils.tryGetIntPref("Echelon.Appearance.Style") < ECHELON_LAYOUT_FF14)
+		icon.setAttribute("src", favicon);
+	else
+		icon.removeAttribute("src");
 }
 
 function initIdentityHandlerFavicon() {
-	document.addEventListener("TabAttrModified", updateIcon, false);
-	document.addEventListener("TabSelect", updateIcon, false);
-	document.addEventListener("TabOpen", updateIcon, false);
-	document.addEventListener("TabClose", updateIcon, false);
-	document.addEventListener("load", updateIcon, false);
+	document.addEventListener("TabAttrModified", event => {
+		if (event.target == gBrowser.selectedTab && event.detail.changed.includes("image"))
+			updateIcon();
+	});
+	document.addEventListener("TabSelect", updateIcon);
+	PrefUtils.observe(window, "Echelon.Appearance.Style", updateIcon);
 	updateIcon();
 }
 
-// initiate script after DOM/browser content is loaded
-document.addEventListener("DOMContentLoaded", initIdentityHandlerFavicon, false);
+if (document.readyState == "loading")
+	document.addEventListener("DOMContentLoaded", initIdentityHandlerFavicon, { once: true });
+else
+	initIdentityHandlerFavicon();

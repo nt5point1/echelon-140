@@ -83,6 +83,12 @@ async function waitForElement(query, parent = null, timeout = 10000)
 
 class PrefUtils
 {
+	static observe(win, name, observer)
+	{
+		Services.prefs.addObserver(name, observer);
+		win.addEventListener("unload", () => Services.prefs.removeObserver(name, observer), { once: true });
+	}
+
 	static #internalTryGetPref(name, fallback, func)
 	{
 		let result = fallback;
@@ -240,20 +246,6 @@ class ThemeUtils
         PrefUtils.trySetIntPref("Echelon.Appearance.Style", ThemeUtils.getPresetKey("style"));
         PrefUtils.trySetIntPref("Echelon.Appearance.Homepage.Style", ThemeUtils.getPresetKey("pageStyle"));
         PrefUtils.trySetBoolPref("Echelon.Appearance.NewLogo", ThemeUtils.getPresetKey("newlogo"));
-
-		// set media queries as attributes, these don't have to be updated so these can be here
-		let queries = [
-			"-moz-ev-native-controls-patch",
-			"-moz-windows-compositor",
-		]
-		
-		queries.forEach((query) => {
-				let queryAttr = query.slice(1);
-				if (window.matchMedia(`(${query})`).matches) {
-					document.documentElement.setAttribute(queryAttr, "true");
-				}
-			}
-		);
     }
 }
 

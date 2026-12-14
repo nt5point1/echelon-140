@@ -159,6 +159,10 @@ class AustralisPanelController
         this.contents = this.panel.querySelector("#PanelUI-contents");
         this.mainView = this.panel.querySelector("#PanelUI-mainView");
         this.refreshThemeDependentDisplayProperties();
+        PrefUtils.observe(window, "Echelon.Appearance.Style", () => {
+            if (PrefUtils.tryGetIntPref("Echelon.Appearance.Style") < ECHELON_LAYOUT_AUSTRALIS)
+                this.hide();
+        });
 
         this.shadowManager.init();
 

@@ -762,6 +762,11 @@ let g_echelonFirefoxButton = null;
 
 			this.updateStrings();
 			this.menuEl.addEventListener("popupshowing", this.updateStrings.bind(this));
+			PrefUtils.observe(window, "Echelon.Appearance.Style", () => {
+				this.updateStrings();
+				if (this.style >= ECHELON_LAYOUT_AUSTRALIS)
+					this.menuEl.hidePopup();
+			});
 			this.initialized = true;
 			
 			const menuHandlers = {

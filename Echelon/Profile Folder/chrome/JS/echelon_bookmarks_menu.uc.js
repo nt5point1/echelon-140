@@ -113,38 +113,23 @@
     Object.defineProperty(BookmarkingUI, "anchor", {
         get: function()
         {
-            let anchor = null;
-            let style = PrefUtils.tryGetIntPref("Echelon.Appearance.Style");
-            let action = PageActions.actionForID(PageActions.ACTION_ID_BOOKMARK);
-
-            if (anchor || style >= ECHELON_LAYOUT_AUSTRALIS) {
-                anchor = this.button;
-            } else {
-                anchor = BrowserPageActions.panelAnchorNodeForAction(action);
-            }
-
-            return anchor;
+            if (PrefUtils.tryGetIntPref("Echelon.Appearance.Style") >= ECHELON_LAYOUT_AUSTRALIS)
+                return this.star;
+            return BrowserPageActions.panelAnchorNodeForAction(PageActions.actionForID(PageActions.ACTION_ID_BOOKMARK));
         }
     });
 
     Object.defineProperty(BookmarkingUI, "star", {
         get: function()
         {
-            let star = null;
-            let style = PrefUtils.tryGetIntPref("Echelon.Appearance.Style");
-            
-            delete this.button;
-            let widgetGroup = CustomizableUI.getWidget(this.BOOKMARK_BUTTON_ID);
-
-            if (star || style >= ECHELON_LAYOUT_AUSTRALIS) {
-                star = (this.button = widgetGroup.forWindow(window).node);
-            } else {
-                star = (this.star = document.getElementById(this.STAR_ID));
-            }
-
-            return star;
+            if (PrefUtils.tryGetIntPref("Echelon.Appearance.Style") >= ECHELON_LAYOUT_AUSTRALIS)
+                return CustomizableUI.getWidget(this.BOOKMARK_BUTTON_ID).forWindow(window).node;
+            return document.getElementById(this.STAR_ID);
         }
     });
+
+    // The active star moves between the URL bar and the bookmarks widget.
+    PrefUtils.observe(window, "Echelon.Appearance.Style", () => BookmarkingUI._updateStar());
 
     Object.defineProperty(BookmarkingUI, "notifier", {
         get: function()

@@ -104,8 +104,8 @@ const restartPrompt = {
 	},
 };
 
-Services.prefs.addObserver("Echelon.Option.Branding", restartPrompt, false);
-Services.prefs.addObserver("Echelon.Appearance.NewLogo", restartPrompt, false);
+PrefUtils.observe(window, "Echelon.Option.Branding", restartPrompt);
+PrefUtils.observe(window, "Echelon.Appearance.NewLogo", restartPrompt);
 
 function switchCategory(event)
 {
@@ -138,9 +138,7 @@ const gPrefHandler = {
                 break;
             case "menulist":
 				if (element.getAttribute("type") == "string") {
-					element.value = Services.prefs.getStringPref(
-						element.getAttribute("preference")
-					);
+					element.value = PrefUtils.tryGetStringPref(element.getAttribute("preference"));
 				} 
 				else {
 					element.value = Services.prefs.getIntPref(
@@ -151,7 +149,7 @@ const gPrefHandler = {
                 break;
             case "echelon-menulist":
                 if (element.getAttribute("type") == "string") {
-                    element.setAttribute("value", Services.prefs.getStringPref(element.getAttribute("preference")));
+                    element.setAttribute("value", PrefUtils.tryGetStringPref(element.getAttribute("preference")));
                     element.setValue(element.getAttribute("value"));
                 } 
                 else {
@@ -255,7 +253,7 @@ handleEvent: function PrefHandler_handleEvent(event)
         {
             this.updatePref(pref);
         }
-        Services.prefs.addObserver(null, this);
+        PrefUtils.observe(window, null, this);
         document.addEventListener("input", this);
         document.addEventListener("command", this);
         document.addEventListener("updateRadioGroup", this);
@@ -386,7 +384,7 @@ const rebuildCards = {
 			buildPresetCards();
 	},
 };
-Services.prefs.addObserver("Echelon.Appearance.systemStyle", rebuildCards, false);
+PrefUtils.observe(window, "Echelon.Appearance.systemStyle", rebuildCards);
 document.addEventListener("DOMContentLoaded", buildPresetCards);
 
 let homepageContainer = document.getElementById("homepage-container");
@@ -436,13 +434,7 @@ function disableStyleExclusiveOptions() {
 document.addEventListener("echelon-menulist-command", disableAeroBlue);
 document.addEventListener("DOMContentLoaded", disableAeroBlue);
 
-const echelonStyle = {
-	observe: function (subject, topic, data) {
-		if (topic == "nsPref:changed")
-			disableStyleExclusiveOptions();
-	},
-};
-Services.prefs.addObserver("Echelon.Appearance.Style", echelonStyle, false);
+PrefUtils.observe(window, "Echelon.Appearance.Style", disableStyleExclusiveOptions);
 document.addEventListener("DOMContentLoaded", disableStyleExclusiveOptions);
 const ABOUT_CONTENT = {
     "Services.appinfo.name": () => Services.appinfo.name,
@@ -563,7 +555,7 @@ const lwtOffsetObserverPrefs = {
 	},
 };
 document.addEventListener("DOMContentLoaded", setLWTbg);
-Services.prefs.addObserver("extensions.activeThemeID", lwtOffsetObserverPrefs, false);
+PrefUtils.observe(window, "extensions.activeThemeID", lwtOffsetObserverPrefs);
 document.addEventListener("DOMContentLoaded", lwtOffsetObserver);
 
 function systemStyleMenuList() {

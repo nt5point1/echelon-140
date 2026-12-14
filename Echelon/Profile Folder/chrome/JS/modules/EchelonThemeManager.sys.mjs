@@ -20,14 +20,10 @@ export class EchelonThemeManager
 		if (config?.style)
 		{
 			this.refreshTheme();
-			Services.prefs.addObserver("Echelon.Appearance.systemStyle", (function() {
-				this.refreshTheme();
-				console.log("theme change");
-			}).bind(this));
-			Services.prefs.addObserver("Echelon.Appearance.Style", (function() {
-				this.refreshTheme();
-				console.log("theme change");
-			}).bind(this));
+			const refresh = this.refreshTheme.bind(this);
+			const win = root.ownerDocument.defaultView;
+			PrefUtils.observe(win, "Echelon.Appearance.systemStyle", refresh);
+			PrefUtils.observe(win, "Echelon.Appearance.Style", refresh);
 		}
 
 		if (config?.bools && Array.isArray(config.bools))
@@ -84,8 +80,6 @@ export class EchelonThemeManager
 	registerBoolAttributeUpdateObserver(prefName, attrName)
 	{
 		this.refreshPrefBoolAttribute(prefName, attrName);
-		Services.prefs.addObserver(prefName, (function() {
-			this.refreshPrefBoolAttribute(prefName, attrName);
-		}).bind(this));
+		PrefUtils.observe(this.root.ownerDocument.defaultView, prefName, () => this.refreshPrefBoolAttribute(prefName, attrName));
 	}
 }
