@@ -16,12 +16,8 @@ function chromeMargin() {
     root.setAttribute("chromemargin", margin);
 }
 
-const echelonStyle = {
-	observe: function (subject, topic, data) {
-		if (topic == "nsPref:changed")
-			chromeMargin();
-	},
-};
-Services.prefs.addObserver("Echelon.Appearance.Style", echelonStyle, false);
-Services.prefs.addObserver("browser.tabs.inTitlebar", echelonStyle, false);
-setTimeout(() => chromeMargin(), 1000); //bum ass hack
+// TabsInTitlebar resets the margins whenever it enables the custom titlebar.
+new MutationObserver(chromeMargin).observe(document.documentElement, { attributeFilter: ["tabsintitlebar"] });
+Services.prefs.addObserver("Echelon.Appearance.Style", chromeMargin);
+window.addEventListener("unload", () => Services.prefs.removeObserver("Echelon.Appearance.Style", chromeMargin), { once: true });
+chromeMargin();
