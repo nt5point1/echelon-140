@@ -415,9 +415,9 @@ let g_echelonLayoutManager;
 				<spacer id="titlebar-spacer" flex="1"/>
 				<hbox class="titlebar-buttonbox-container echelon-custom-buttonbox" skipintoolbarset="true">
 					<hbox class="titlebar-buttonbox">
-						<toolbarbutton class="titlebar-button titlebar-min" oncommand="window.minimize();" data-l10n-id="browser-window-minimize-button" tooltiptext="Minimize"></toolbarbutton>
-						<toolbarbutton class="titlebar-button titlebar-max" oncommand="window.maximize();" data-l10n-id="browser-window-maximize-button" tooltiptext="Maximize"></toolbarbutton>
-						<toolbarbutton class="titlebar-button titlebar-restore" oncommand="window.fullScreen ? BrowserCommands.fullScreen() : window.restore();" data-l10n-id="browser-window-restore-down-button" tooltiptext="Restore Down"></toolbarbutton>
+						<toolbarbutton class="titlebar-button titlebar-min" command="cmd_minimizeWindow" data-l10n-id="browser-window-minimize-button" tooltiptext="Minimize"></toolbarbutton>
+						<toolbarbutton class="titlebar-button titlebar-max" command="cmd_maximizeWindow" data-l10n-id="browser-window-maximize-button" tooltiptext="Maximize"></toolbarbutton>
+						<toolbarbutton class="titlebar-button titlebar-restore" command="cmd_restoreWindow" data-l10n-id="browser-window-restore-down-button" tooltiptext="Restore Down"></toolbarbutton>
 						<toolbarbutton class="titlebar-button titlebar-close" command="cmd_closeWindow" data-l10n-id="browser-window-close-button" tooltiptext="Close"></toolbarbutton>
 					</hbox>
 				</hbox>
