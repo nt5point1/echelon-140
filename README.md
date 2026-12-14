@@ -6,11 +6,7 @@
 
 ___
 
-This is a fork made to support latest versions of Firefox, to keep the theme working as intended, while no new features are gonna be added.
-
-Though, for the intended experience, consider using [Nocturne](https://github.com/raytek-cafe/Nocturne).
-
-Original description down below:
+WIIIIIIP this is a HUGE work in progress don't complain about bugs yet this is really janky
 ___
 
 <h3 align="center">
