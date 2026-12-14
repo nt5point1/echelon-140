@@ -28,13 +28,29 @@
 		visibility: collapse !important;
 	}
 
-	// maximized behavior
+	// Use the toolbar buttons only when the Firefox button shares their row.
+	&[tabs-on-top]:not([tabsintitlebar="true"][sizemode="normal"]) #titlebar-content,
+	&[tabs-on-top][chromehidden~="toolbar"] #titlebar-content,
 	&[tabsintitlebar="true"]:not([sizemode="maximized"])[tabs-on-top] #toolbar-menubar,
 	&[tabs-on-top] #TabsToolbar:not(.browser-titlebar),
-	&[tabs-on-top] #titlebar-content,
 	&[tabs-on-top] #toolbar-menubar:not([inactive="true"]) + #TabsToolbar {
 		.titlebar-buttonbox-container {
 			visibility: collapse !important;
+		}
+	}
+
+	&[tabsintitlebar="true"]:not([chromehidden~="toolbar"]) {
+		&[sizemode="normal"],
+		&[sizemode="maximized"]:not([tabs-on-top]) {
+			:is(#toolbar-menubar, #TabsToolbar) .titlebar-buttonbox-container {
+				display: none !important;
+			}
+		}
+
+		// With the tabs below the navigation bar, the titlebar spans the window.
+		&[sizemode="maximized"]:not([tabs-on-top]) #titlebar {
+			grid-template-areas: "firefox-button" "menu-bar" !important;
+			grid-auto-columns: auto !important;
 		}
 	}
 

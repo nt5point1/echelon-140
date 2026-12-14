@@ -358,10 +358,12 @@ panelview {
   padding: 0 !important;
   box-shadow: none !important;
   background-image: url("chrome://echelon/content/firefox-4/autoscroll.png") !important;
-  background-position: right top !important;
 }
 :root[echelon-system-style=winxp] .autoscroller {
   background-image: url("chrome://echelon/content/firefox-4/xp/autoscroll.png") !important;
+}
+.autoscroller {
+  background-position: right top !important;
 }
 .autoscroller[scrolldir=NS] {
   background-position: right center !important;
@@ -434,10 +436,12 @@ panelview {
 /* ::::: Firefox 29 ::::: */
 :root[echelon-style-6] {
   --arrowscrollbox-image: url("chrome://echelon/content/firefox-29/tabbrowser/tab-arrow-left.png") !important;
-  --tabbrowser-arrowbox-inline-padding: 15px !important;
 }
 :root[echelon-style-6][echelon-system-style=winxp] {
   --arrowscrollbox-image: url("chrome://echelon/content/firefox-8/tabbrowser/tab-arrow-left-inverted.png") !important;
+}
+:root[echelon-style-6] {
+  --tabbrowser-arrowbox-inline-padding: 15px !important;
 }
 
 /* ::::: Firefox 56 ::::: */
