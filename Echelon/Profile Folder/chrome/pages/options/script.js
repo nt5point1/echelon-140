@@ -105,7 +105,6 @@ const restartPrompt = {
 };
 
 PrefUtils.observe(window, "Echelon.Option.Branding", restartPrompt);
-PrefUtils.observe(window, "Echelon.Appearance.NewLogo", restartPrompt);
 
 function switchCategory(event)
 {

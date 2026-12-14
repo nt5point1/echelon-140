@@ -1,5 +1,5 @@
 const { EchelonThemeManager } = ChromeUtils.importESModule("chrome://modules/content/EchelonThemeManager.sys.mjs");
-const { PrefUtils, VersionUtils } = ChromeUtils.importESModule("chrome://userscripts/content/echelon_utils.sys.mjs");
+const { PrefUtils } = ChromeUtils.importESModule("chrome://userscripts/content/echelon_utils.sys.mjs");
 
 let currentPage = 1; // Default to the first page
 let pageStack = [];
@@ -38,20 +38,6 @@ function callMain(name, ...args)
     return fn.apply(win, args);
 }
 
-function restartBrowser()
-{
-    const uc = getMainWindow()?.UC_API;
-    if (uc?.Runtime?.restart)
-    {
-        uc.Runtime.restart(true);
-        return;
-    }
-
-    // Fallback if UC_API isn't reachable.
-    Services.appinfo.invalidateCachesOnRestart();
-    Services.startup.quit(Ci.nsIAppStartup.eAttemptQuit | Ci.nsIAppStartup.eRestart);
-}
-
 const gPrefHandler = {
     updatePref: function PrefHandler_updatePref(element)
     {
@@ -67,7 +53,6 @@ const gPrefHandler = {
             case "menulist":
             {
                 const name = element.getAttribute("preference");
-                // The wizard can load before the main window sets first-run defaults.
                 element.value = element.getAttribute("type") == "string"
                     ? Services.prefs.getStringPref(name, "")
                     : Services.prefs.getIntPref(name, 0);
@@ -157,15 +142,13 @@ const gPrefHandler = {
         {
             this.updatePref(pref);
         }
-        Services.prefs.addObserver(null, this);
+        PrefUtils.observe(window, "Echelon.Appearance.", this);
         document.addEventListener("CheckboxStateChange", this);
         document.addEventListener("input", this);
         document.addEventListener("command", this);
         document.addEventListener("updateRadioGroup", this)
     }
 };
-
-gPrefHandler.init();
 
 function showPage(pageNumber, pushToStack = true) {
     var pageId = 'page' + pageNumber;
@@ -265,28 +248,28 @@ class ThemeUtils
             "value": "winxp",
             "name": "Windows XP",
             "platform": ["win"],
-            "defaultTheme": "true",
+            "defaultTheme": true,
             "visibleOnly": "both"
         },
         1: { // Windows 7
             "value": "win",
             "name": "Windows 7",
             "platform": ["win"],
-            "defaultTheme": "true",
+            "defaultTheme": true,
             "visibleOnly": "both"
         },
         2: { // Windows 8
             "value": "win8",
             "name": "Windows 8",
             "platform": ["win"],
-            "defaultTheme": "true",
+            "defaultTheme": true,
             "visibleOnly": "australis"
         },
         3: { // Windows 10
             "value": "win10",
             "name": "Windows 10",
             "platform": ["win"],
-            "defaultTheme": "true",
+            "defaultTheme": true,
             "visibleOnly": "australis"
         },
     };
@@ -311,6 +294,7 @@ for (const i of Object.keys(ThemeUtils.stylePreset)) {
     presetContainer.appendChild(MozXULElement.parseXULToFragment(presetCard));
 
     document.querySelectorAll("#preset-container .card")[i].addEventListener("click",  function () {
+        PrefUtils.trySetIntPref("Echelon.Appearance.Preset", Number(ThemeUtils.stylePreset[i].preset));
         showPage(2);
     });
 }
@@ -332,6 +316,7 @@ for (const i of Object.keys(ThemeUtils.sysStylePreset)) {
     homepageContainer.appendChild(MozXULElement.parseXULToFragment(presetCard));
 
     homepageContainer.querySelectorAll(".card")[i].addEventListener("click",  function () {
+        PrefUtils.trySetStringPref("Echelon.Appearance.systemStyle", ThemeUtils.sysStylePreset[i].value);
         PrefUtils.trySetBoolPref("Echelon.Appearance.Blue", ThemeUtils.sysStylePreset[i].defaultTheme);
         showPage(3);
     });
@@ -341,57 +326,13 @@ for (const i of Object.keys(ThemeUtils.sysStylePreset)) {
     }
 }
 
-function onClose() {
-	// If the user closes the window prematurely, then reset the CustomizableUI layout.
-	// This is done to not startle the user and make them think their original layout is lost.
-	// EchelonLayoutTemplateManager.applyLayout(window.opener, previousCustomizableUiLayout);
-	// PrefUtils.trySetStringPref("browser.uiCustomization.state");
-
-	// Notify the user that this action can be rectified in the future:
-	let root = getMainWindow();
-	let notificationBox = root.gBrowser.getNotificationBox();
-
-	notificationBox.appendNotification(
-		"echelon-setup-closed",
-		{
-			label: "You can restart the Echelon Wizard by restarting Firefox or clicking here.",
-			image: "chrome://echelon/content/firefox-4/branding/echelon/icon16.png",
-			priority: "warning",
-			eventCallback: function() {
-				alert("hi");
-			}
-		},
-		[
-			{
-				isDefault: true,
-				accessKey: "E",
-				label: "Reopen Echelon Wizard",
-				callback: function() {
-					// Since the window is already closed by this point, we can't do much from
-					// within this callback. This hack just bounces the call over to a thread
-					// which can do things, from which we handle all the logic from there.
-					// I just threw the implementation for this event handler in
-					// echelon_boot.uc.js
-					root.dispatchEvent(new CustomEvent("echelon-reopen-wizard"));
-				}
-			}
-		]
-	);
-}
+gPrefHandler.init();
 
 document.querySelector(".echelon-wizard-titlebar-close").addEventListener("click",  function () {
     callMain("resetEchelonWizard");
-    // onClose();
-
-    // Reset to First page
-    // Timeout is so the first page does not show
-    // while the closing animation is happening.
-    setTimeout(() => {
-        showPage(1);
-    }, 550);
 });
 
 document.querySelector(".echelon-wizard-finish-button").addEventListener("click", function () {
     PrefUtils.trySetBoolPref("Echelon.parameter.isFirstRunFinished", true);
-    restartBrowser();
+    callMain("hideEchelonWizard");
 });

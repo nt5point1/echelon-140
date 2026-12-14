@@ -3,9 +3,10 @@
 // @description 	Opens the Echelon Wizard on first-time installs
 // @author			Travis
 // @include         main
+// @onlyonce
 // ==/UserScript==
 
-waitForElement("#mainPopupSet").then(mainPopupSet => {
+function showEchelonWizard() {
     let echelonWizard = MozXULElement.parseXULToFragment(
     `
     <hbox id="echelon-wizard-container">
@@ -17,16 +18,14 @@ waitForElement("#mainPopupSet").then(mainPopupSet => {
         </vbox>
     </hbox>
     `);
-    mainPopupSet.append(echelonWizard);
-});
-
-function showEchelonWizard() {
+    document.getElementById("mainPopupSet").append(echelonWizard);
     let echelonWizardEl = document.querySelector("#echelon-wizard-container");
     
     echelonWizardEl.setAttribute("animate", "open");
     echelonWizardEl.setAttribute("animating", "true");
 
     setTimeout(() => {
+        if (echelonWizardEl.getAttribute("animate") != "open") return;
         echelonWizardEl.removeAttribute("animating")
         echelonWizardEl.setAttribute("animate", "false")
     }, 550);
@@ -34,29 +33,30 @@ function showEchelonWizard() {
 
 function resetEchelonWizard() {
     // reset selected choices
-    PrefUtils.trySetIntPref("Echelon.Appearance.Preset", "0");
+    PrefUtils.trySetIntPref("Echelon.Appearance.Preset", 0);
     PrefUtils.trySetStringPref("Echelon.Appearance.systemStyle", "");
     PrefUtils.trySetBoolPref("Echelon.Appearance.Blue", false);
+    hideEchelonWizard();
+}
 
+function hideEchelonWizard() {
     let echelonWizardEl = document.querySelector("#echelon-wizard-container");
 
     echelonWizardEl.setAttribute("animating", "true");
     echelonWizardEl.setAttribute("animate", "closing");
 
-    setTimeout(() => {
-        echelonWizardEl.removeAttribute("animating")
-        echelonWizardEl.removeAttribute("animate")
-    }, 550);
+    setTimeout(() => echelonWizardEl.remove(), 550);
 }
 
 // set default echelon settings
 function setDefaultSettings() {
     let defaultEchelonConfig = [
         ["Echelon.Appearance.Blue", "bool", true],
-        ["Echelon.Appearance.Preset", "int", "0"],
-        ["Echelon.Appearance.Style", "int", "0"],
+        ["Echelon.Appearance.Preset", "int", 0],
+        ["Echelon.Appearance.Style", "int", 0],
+        ["Echelon.Appearance.NewLogo", "bool", false],
         ["Echelon.Appearance.systemStyle", "string", ""],
-        ["Echelon.Appearance.Homepage.Style", "int", "0"],
+        ["Echelon.Appearance.Homepage.Style", "int", 0],
         ["Echelon.Appearance.overrideHomepagePreset", "bool", false],
         ["Echelon.Appearance.TabsOnTop", "bool", true],
         ["Echelon.Appearance.disableChrome", "bool", true],
@@ -65,11 +65,11 @@ function setDefaultSettings() {
         ["Echelon.Option.Branding", "string", "firefox"],
 
         // General Browser Tweaks
-        ["ui.systemUsesDarkMode", "int", "0"],
+        ["ui.systemUsesDarkMode", "int", 0],
         ["browser.theme.dark-private-windows", "bool", false],
         ["toolkit.legacyUserProfileCustomizations.stylesheets", "bool", true],
         ["browser.privateWindowSeparation.enabled", "bool", false],
-        ["browser.display.windows.non_native_menus", "int", "0"],
+        ["browser.display.windows.non_native_menus", "int", 0],
         ["widget.non-native-theme.enabled", "bool", false],
         ["browser.tabs.hoverPreview.enabled", "bool", false],
         ["browser.tabs.tabmanager.enabled", "bool", false],
@@ -86,28 +86,39 @@ function setDefaultSettings() {
         ["r3dfox.aero.fog", "bool", false, ["r3dfox", "r3dfox_esr", "plasmafox"]],
 
         // nocturne exclusives
-        ["nocturne.colors", "int", "0", ["nocturne"]],
+        ["nocturne.colors", "int", 0, ["nocturne"]],
         ["nocturne.backgrounds.enabled", "bool", false, ["nocturne"]],
         ["nocturne.transparent.menubar", "bool", false, ["nocturne"]],
         ["nocturne.translucent.navbar", "bool", false, ["nocturne"]],
         ["nocturne.ui.ff68downloadicons", "bool", false, ["nocturne"]],
         ["nocturne.ui.oldurlbar", "bool", false, ["nocturne"]],
-        ["nocturne.aero.fog", "int", "0", ["nocturne"]]
+        ["nocturne.aero.fog", "int", 0, ["nocturne"]]
     ];
 
+    const suffixes = { bool: "BoolPref", int: "IntPref", string: "StringPref" };
+    let changed = false;
     for (const [name, type, value, exclusive] of defaultEchelonConfig) {
         // Skip if this is an exclusive setting and doesn't match current build
         if (exclusive && !exclusive.includes(AppConstants.MOZ_APP_NAME)) continue;
 
-        if (type == "bool") PrefUtils.trySetBoolPref(name, value);
-        else if (type == "int") PrefUtils.trySetIntPref(name, value);
-        else if (type == "string") PrefUtils.trySetStringPref(name, value);
+        const suffix = suffixes[type];
+        if (PrefUtils["tryGet" + suffix](name, null) === value) continue;
+        PrefUtils["trySet" + suffix](name, value);
+        changed = true;
     }
+    return changed;
 }
 
 window.addEventListener("load", () => {
-    if (!PrefUtils.tryGetBoolPref("Echelon.parameter.isFirstRunFinished")) {
-        setDefaultSettings();
-        showEchelonWizard();
+    if (PrefUtils.tryGetBoolPref("Echelon.parameter.isFirstRunFinished")) return;
+
+    const initialized = "Echelon.parameter.firstRunDefaultsApplied";
+    if (!PrefUtils.tryGetBoolPref(initialized)) {
+        const changed = setDefaultSettings();
+        Services.prefs.setBoolPref(initialized, true);
+        Services.prefs.savePrefFile(null);
+        if (changed && UC_API.Runtime.restart(true)) return;
     }
-});
+
+    showEchelonWizard();
+}, { once: true });
