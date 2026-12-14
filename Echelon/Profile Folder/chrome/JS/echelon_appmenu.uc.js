@@ -758,7 +758,7 @@ let g_echelonFirefoxButton = null;
 			
 			this.menuEl.appendChild(elementSet);
 			parent.appendChild(this.menuEl);
-			this.onUpdateTabsOnTop(PrefUtils.tryGetBoolPref("Echelon.Appearance.TabsOnTop"));
+			this.onUpdateTabsOnTop(PrefUtils.tryGetBoolPref("Echelon.Appearance.TabsOnTop", true));
 
 			this.updateStrings();
 			this.menuEl.addEventListener("popupshowing", this.updateStrings.bind(this));

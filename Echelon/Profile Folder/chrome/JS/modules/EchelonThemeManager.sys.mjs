@@ -53,12 +53,6 @@ export class EchelonThemeManager
 			this.root.setAttribute(`echelon-style-${i}`, "true");
 		}
 
-		/* Enable Tabs on Top for Australis */
-		if (style >= 6)
-		{
-			PrefUtils.trySetBoolPref("Echelon.Appearance.TabsOnTop", true);
-		}
-
 		/* Set platform style */
 		this.root.setAttribute("echelon-system-style", platform);
 	}

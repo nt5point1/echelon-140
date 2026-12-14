@@ -62,13 +62,10 @@ let g_echelonLayoutManager;
 		
 		initTabsOnTop()
 		{
-			const pref = "Echelon.Appearance.TabsOnTop";
-			if (Services.prefs.getPrefType(pref) == Services.prefs.PREF_INVALID)
-			{
-				PrefUtils.trySetBoolPref(pref, true);
-			}
-			this._applyTabsOnTopFromPrefs();
-			Services.prefs.addObserver(pref, this._applyTabsOnTopFromPrefs.bind(this));
+			const update = this._applyTabsOnTopFromPrefs.bind(this);
+			update();
+			PrefUtils.observe(window, "Echelon.Appearance.TabsOnTop", update);
+			PrefUtils.observe(window, "Echelon.Appearance.Style", update);
 		}
 		
 		toggleTabsOnTop()
@@ -76,61 +73,43 @@ let g_echelonLayoutManager;
 			if (PrefUtils.tryGetIntPref("Echelon.Appearance.Style") < ECHELON_LAYOUT_AUSTRALIS)
 			{
 				const pref = "Echelon.Appearance.TabsOnTop";
-				PrefUtils.trySetBoolPref(pref, !PrefUtils.tryGetBoolPref(pref));
+				PrefUtils.trySetBoolPref(pref, !PrefUtils.tryGetBoolPref(pref, true));
 			}
 		}
 		
 		_applyTabsOnTopFromPrefs()
 		{
-			let newState = Services.prefs.getBoolPref("Echelon.Appearance.TabsOnTop");
-			this._applyTabsOnTopState(newState);
-		}
-		
-		/**
-		 * Applies the user's tabs on top preference.
-		 *
-		 * If the tabs are on top, then they are static and their layout cannot be changed. If they are
-		 * not on top, then tabs are a flexible toolbar via CustomizeUI.
-		 */
-		_applyTabsOnTopState(state)
-		{
-			/* Tabs on bottom is not supported on Australis. */
-			let style = PrefUtils.tryGetIntPref("Echelon.Appearance.Style");
-			if (style < ECHELON_LAYOUT_AUSTRALIS || state)
+			const saved = PrefUtils.tryGetBoolPref("Echelon.Appearance.TabsOnTop", true);
+			const onTop = saved || PrefUtils.tryGetIntPref("Echelon.Appearance.Style") >= ECHELON_LAYOUT_AUSTRALIS;
+			const tabs = document.getElementById("TabsToolbar");
+
+			if (onTop)
 			{
-				let tabsContainer = document.querySelector("#TabsToolbar");
-				let menubarContainer = document.querySelector("#toolbar-menubar");
-				document.querySelector("#titlebar").appendChild(menubarContainer);
-				
-				if (!tabsContainer)
+				if (tabs.parentNode != this.titlebarElem)
 				{
-					console.log("???", document);
-					return;
+					this.titlebarElem.appendChild(tabs);
 				}
-				
-				if (state == true)
+				document.documentElement.setAttribute("tabs-on-top", "true");
+			}
+			else
+			{
+				const bookmarks = document.getElementById("PersonalToolbar");
+				if (bookmarks.nextElementSibling != tabs)
 				{
-					document.querySelector("#titlebar").appendChild(tabsContainer);
-					document.documentElement.setAttribute("tabs-on-top", "true");
+					bookmarks.insertAdjacentElement("afterend", tabs);
 				}
-				else
-				{
-					document.querySelector("#PersonalToolbar").insertAdjacentElement("afterend", tabsContainer);
-					document.documentElement.removeAttribute("tabs-on-top");
-				}
-				
-				// In lieu of an actual global messaging system, we will just message directly to modules that need it:
-				// (this should be cleaned up in the future)
-				if (g_echelonFirefoxButton)
-				{
-					g_echelonFirefoxButton.onUpdateTabsOnTop(state);
-				}
+				document.documentElement.removeAttribute("tabs-on-top");
+			}
+
+			if (g_echelonFirefoxButton)
+			{
+				g_echelonFirefoxButton.onUpdateTabsOnTop(saved);
 			}
 
 			let menuitem = document.getElementById("toolbar-context-echelonTabsOnTop");
 			if (menuitem)
 			{
-				if (state == true)
+				if (saved)
 				{
 					menuitem.setAttribute("checked", "true");
 				}
@@ -383,7 +362,7 @@ let g_echelonLayoutManager;
 			prefsItem.insertBefore(echelonTabsOnTopItem, e);
 			let contextMenuItem = document.getElementById("toolbar-context-echelonTabsOnTop");
 			contextMenuItem.addEventListener("command", () => g_echelonLayoutManager.toggleTabsOnTop());
-			if (PrefUtils.tryGetBoolPref("Echelon.Appearance.TabsOnTop"))
+			if (PrefUtils.tryGetBoolPref("Echelon.Appearance.TabsOnTop", true))
 			{
 				contextMenuItem.setAttribute("checked", "true");
 			}
