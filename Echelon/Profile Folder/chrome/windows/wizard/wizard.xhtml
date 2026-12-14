@@ -16,18 +16,6 @@
 	</head>
 
 	<html:body flex="1">
-        <vbox class="modal-container" hidden="true">
-            <vbox class="modal" data-modal="restart-needed">
-                <vbox class="page-header">
-                    <h2 class="restart-browser-label">do you want to restart your browser?</h2>
-                    <html:div class="header-description">In order for Echelon to work properly, you must restart your browser. This simple step ensures a seamless experience with Echelon features.</html:div>
-                </vbox>
-                <hbox class="page-footer" flex="1">
-                    <button class="page-footer-button restart-later-button" label="Restart Later"></button>
-                    <button class="page-footer-button restart-now-button" default="true" label="Restart Now"></button>
-                </hbox>
-            </vbox>
-        </vbox>
 		<hbox flex="1">
             <vbox id="echelon-wizard-close-container">
                 <hbox class="echelon-wizard-titlebar-buttons-container">
@@ -95,6 +83,5 @@
 		</hbox>
 	</html:body>
 
-    <script src="chrome://userchrome/content/framework/apathum/scripts/modal.js" type="text/javascript"></script>
 	<script src="chrome://userchrome/content/windows/wizard/wizard.js" type="text/javascript"></script>
 </html>

@@ -391,20 +391,7 @@ document.querySelector(".echelon-wizard-titlebar-close").addEventListener("click
     }, 550);
 });
 
-document.querySelector(".restart-later-button").addEventListener("click",  function () {
-    callMain("hideEchelonWizard");
-    document.querySelector("[data-modal='restart-needed']").visibility("hide");
-
-    setTimeout(() => {
-        showPage(1);
-    }, 550);
-});
-
-document.querySelector(".restart-now-button").addEventListener("click",  function () {
-    PrefUtils.trySetBoolPref("Echelon.parameter.isFirstRunFinished", "true");
+document.querySelector(".echelon-wizard-finish-button").addEventListener("click", function () {
+    PrefUtils.trySetBoolPref("Echelon.parameter.isFirstRunFinished", true);
     restartBrowser();
-});
-
-document.querySelector(".echelon-wizard-finish-button").addEventListener("click",  function () {
-    document.querySelector("[data-modal='restart-needed']").visibility("show");
 });

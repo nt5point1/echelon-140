@@ -49,18 +49,6 @@ function resetEchelonWizard() {
     }, 550);
 }
 
-function hideEchelonWizard() {
-    let echelonWizardEl = document.querySelector("#echelon-wizard-container");
-
-    echelonWizardEl.setAttribute("animating", "true");
-    echelonWizardEl.setAttribute("animate", "closing");
-
-    setTimeout(() => {
-        echelonWizardEl.removeAttribute("animating")
-        echelonWizardEl.removeAttribute("animate")
-    }, 550);
-}
-
 // set default echelon settings
 function setDefaultSettings() {
     let defaultEchelonConfig = [
