@@ -2159,13 +2159,16 @@ echelon-splitmenu .splitmenu-menu > .menu-accel-container,
   cursor: auto;
   outline-offset: -5px;
   vertical-align: top;
+  margin-top: -2px;
 }
 .australis-appmenu-panel #PanelUI-contents[customizing] > .panel-customization-placeholder {
   transition: outline-color 250ms linear;
   outline-color: var(--panel-separator-color);
 }
 .australis-appmenu-panel .panel-customization-placeholder-child {
-  padding: 0 !important;
+  margin: 6px 0 0 !important;
+  padding: 2px 6px !important;
+  border: 1px solid transparent !important;
 }
 .australis-appmenu-panel #PanelUI-contents-scroller {
   display: block;
@@ -2230,20 +2233,27 @@ echelon-splitmenu .splitmenu-menu > .menu-accel-container,
 .australis-appmenu-panel .panelUI-grid > toolbarbutton, .australis-appmenu-panel .panelUI-grid *:not(#edit-controls, #zoom-controls, .panel-customization-placeholder) > toolbarbutton {
   margin: 6px 0 0 0 !important;
   display: inline-flex;
-}
-.australis-appmenu-panel .panelUI-grid > toolbarbutton .toolbarbutton-multiline-text,
-.australis-appmenu-panel .panelUI-grid > toolbarbutton .toolbarbutton-menubutton-button > .toolbarbutton-multiline-text, .australis-appmenu-panel .panelUI-grid *:not(#edit-controls, #zoom-controls, .panel-customization-placeholder) > toolbarbutton .toolbarbutton-multiline-text,
-.australis-appmenu-panel .panelUI-grid *:not(#edit-controls, #zoom-controls, .panel-customization-placeholder) > toolbarbutton .toolbarbutton-menubutton-button > .toolbarbutton-multiline-text {
-  line-height: 1.2;
-  max-height: 2.4em;
+  justify-content: center;
 }
 .australis-appmenu-panel .panelUI-grid > toolbarbutton .toolbarbutton-text,
 .australis-appmenu-panel .panelUI-grid > toolbarbutton .toolbarbutton-multiline-text, .australis-appmenu-panel .panelUI-grid *:not(#edit-controls, #zoom-controls, .panel-customization-placeholder) > toolbarbutton .toolbarbutton-text,
 .australis-appmenu-panel .panelUI-grid *:not(#edit-controls, #zoom-controls, .panel-customization-placeholder) > toolbarbutton .toolbarbutton-multiline-text {
+  flex: 1;
+  line-height: 1.1;
+  max-height: 2.2em;
+  overflow: clip;
+  overflow-clip-margin: 0.1em;
   text-align: center;
   margin: 2px 0 0 !important;
   white-space: normal;
 }
+:root[echelon-style-7] .australis-appmenu-panel .panelUI-grid > toolbarbutton .toolbarbutton-text,
+:root[echelon-style-7] .australis-appmenu-panel .panelUI-grid > toolbarbutton .toolbarbutton-multiline-text, :root[echelon-style-7] .australis-appmenu-panel .panelUI-grid *:not(#edit-controls, #zoom-controls, .panel-customization-placeholder) > toolbarbutton .toolbarbutton-text,
+:root[echelon-style-7] .australis-appmenu-panel .panelUI-grid *:not(#edit-controls, #zoom-controls, .panel-customization-placeholder) > toolbarbutton .toolbarbutton-multiline-text {
+  line-height: 1.2;
+  max-height: 2.4em;
+}
+
 .australis-appmenu-panel .panelUI-grid > toolbarbutton .toolbarbutton-menubutton-button > .toolbarbutton-multiline-text, .australis-appmenu-panel .panelUI-grid *:not(#edit-controls, #zoom-controls, .panel-customization-placeholder) > toolbarbutton .toolbarbutton-menubutton-button > .toolbarbutton-multiline-text {
   text-align: center;
   margin: -1px 0 0;
@@ -2409,9 +2419,9 @@ echelon-splitmenu .splitmenu-menu > .menu-accel-container,
 .australis-appmenu-panel #PanelUI-customize,
 .australis-appmenu-panel #PanelUI-quit {
   margin: 0;
-  padding: 11px 0;
+  padding-block: 10px !important;
   box-sizing: border-box;
-  min-height: 40px;
+  min-height: 2em;
   appearance: none !important;
   -moz-appearance: none !important;
   -moz-default-appearance: none !important;
@@ -2421,6 +2431,17 @@ echelon-splitmenu .splitmenu-menu > .menu-accel-container,
   transition: background-color;
   flex-direction: row;
 }
+:root[echelon-style-7] .australis-appmenu-panel .addon-banner-item,
+:root[echelon-style-7] .australis-appmenu-panel .panel-banner-item,
+:root[echelon-style-7] .australis-appmenu-panel #PanelUI-help,
+:root[echelon-style-7] .australis-appmenu-panel #PanelUI-fxa-label,
+:root[echelon-style-7] .australis-appmenu-panel #PanelUI-fxa-icon,
+:root[echelon-style-7] .australis-appmenu-panel #PanelUI-customize,
+:root[echelon-style-7] .australis-appmenu-panel #PanelUI-quit {
+  padding-block: 11px !important;
+  min-height: 40px;
+}
+
 .australis-appmenu-panel .addon-banner-item > .toolbarbutton-text,
 .australis-appmenu-panel .panel-banner-item > .toolbarbutton-text,
 .australis-appmenu-panel #PanelUI-fxa-label > .toolbarbutton-text,
@@ -2567,8 +2588,12 @@ echelon-splitmenu .splitmenu-menu > .menu-accel-container,
   background-color: #ad3434 !important;
   outline-color: #992e2e;
 }
+:root[echelon-style-7] #customization-panelWrapper .australis-appmenu-panel #PanelUI-fxa-container {
+  display: none;
+}
+
 #customization-panelWrapper .australis-appmenu-panel #PanelUI-customize {
-  color: white;
+  color: white !important;
   background-color: rgb(116, 191, 67) !important;
   text-shadow: none;
   margin-top: -1px;
@@ -2581,10 +2606,6 @@ echelon-splitmenu .splitmenu-menu > .menu-accel-container,
 }
 #customization-panelWrapper .australis-appmenu-panel #PanelUI-customize:hover:active {
   background-color: rgb(105, 173, 61) !important;
-}
-
-#customization-panelWrapper .australis-appmenu-panel #PanelUI-fxa-container {
-  display: none;
 }
 
 .australis-appmenu-panel #PanelUI-fxa-status {
@@ -2613,8 +2634,12 @@ echelon-splitmenu .splitmenu-menu > .menu-accel-container,
   border: 0 !important;
   border-left: 1px solid hsla(210, 4%, 10%, 0.14) !important;
   margin: 7px 0 7px !important;
+  padding: 0 !important;
   appearance: none !important;
   -moz-appearance: none !important;
+}
+.australis-appmenu-panel #PanelUI-footer-inner > toolbarseparator::before {
+  display: none !important;
 }
 .australis-appmenu-panel #PanelUI-footer-inner:hover > toolbarseparator {
   margin: 0 !important;
@@ -2623,8 +2648,12 @@ echelon-splitmenu .splitmenu-menu > .menu-accel-container,
   border: 0 !important;
   border-left: 1px solid hsla(210, 4%, 10%, 0.14) !important;
   margin: 7px 0 7px !important;
+  padding: 0 !important;
   appearance: none !important;
   -moz-appearance: none !important;
+}
+.australis-appmenu-panel #PanelUI-fxa-container > toolbarseparator::before {
+  display: none !important;
 }
 .australis-appmenu-panel #PanelUI-fxa-container:hover > toolbarseparator {
   margin: 0 !important;
