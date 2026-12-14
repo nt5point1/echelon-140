@@ -62,29 +62,22 @@ let g_echelonLayoutManager;
 		
 		initTabsOnTop()
 		{
-			try
+			const pref = "Echelon.Appearance.TabsOnTop";
+			if (Services.prefs.getPrefType(pref) == Services.prefs.PREF_INVALID)
 			{
-				this._applyTabsOnTopFromPrefs();
+				PrefUtils.trySetBoolPref(pref, true);
 			}
-			catch (e)
-			{
-				if (e.name == "NS_ERROR_UNEXPECTED") // preference does not exist
-				{
-					try
-					{
-						PrefUtils.trySetBoolPref("Echelon.Appearance.TabsOnTop", true);
-					}
-					catch (e) {}
-				}
-			}
-			
-			Services.prefs.addObserver("Echelon.Appearance.TabsOnTop", this._applyTabsOnTopFromPrefs.bind(this));
+			this._applyTabsOnTopFromPrefs();
+			Services.prefs.addObserver(pref, this._applyTabsOnTopFromPrefs.bind(this));
 		}
 		
-		setTabsOnTop(state)
+		toggleTabsOnTop()
 		{
-			PrefUtils.trySetBoolPref("Echelon.Appearance.TabsOnTop", state);
-			this._applyTabsOnTopState(state);
+			if (PrefUtils.tryGetIntPref("Echelon.Appearance.Style") < ECHELON_LAYOUT_AUSTRALIS)
+			{
+				const pref = "Echelon.Appearance.TabsOnTop";
+				PrefUtils.trySetBoolPref(pref, !PrefUtils.tryGetBoolPref(pref));
+			}
 		}
 		
 		_applyTabsOnTopFromPrefs()
@@ -379,7 +372,7 @@ let g_echelonLayoutManager;
 	waitForElement("#toolbar-context-menu").then((prefsItem) => {
 		let echelonTabsOnTopItem = window.MozXULElement.parseXULToFragment(`
 			<menuitem id="toolbar-context-echelonTabsOnTop"
-						oncommand="g_echelonLayoutManager.setTabsOnTop(Boolean(this.getAttribute('checked')))"
+						autocheck="false"
 						type="checkbox"
 						label="${strings.GetStringFromName("tabs_on_top_label")}" 
 						accesskey="${strings.GetStringFromName("tabs_on_top_accesskey")}"/>
@@ -387,25 +380,14 @@ let g_echelonLayoutManager;
 		`);
 
 		waitForElement("#toolbar-context-echelonOptions").then(e => {
-			prefsItem.insertBefore(echelonTabsOnTopItem, e); // 372
-
-			let isTabsOnTop = PrefUtils.tryGetBoolPref("Echelon.Appearance.TabsOnTop");
-			let contextMenuItem = document.querySelector("#toolbar-context-echelonTabsOnTop");
-			if (contextMenuItem)
+			prefsItem.insertBefore(echelonTabsOnTopItem, e);
+			let contextMenuItem = document.getElementById("toolbar-context-echelonTabsOnTop");
+			contextMenuItem.addEventListener("command", () => g_echelonLayoutManager.toggleTabsOnTop());
+			if (PrefUtils.tryGetBoolPref("Echelon.Appearance.TabsOnTop"))
 			{
-					contextMenuItem.addEventListener("command", function() {
-					g_echelonLayoutManager.setTabsOnTop(Boolean(this.getAttribute("checked")));
-				});
-				if (isTabsOnTop == true)
-				{
-					contextMenuItem.setAttribute("checked", "true");
-				}
-				else
-				{
-					contextMenuItem.removeAttribute("checked");
-				}
+				contextMenuItem.setAttribute("checked", "true");
 			}
-			contextMenuItem.parentNode.addEventListener("popupshowing", g_echelonLayoutManager.onCustomizePopupShowing);
+			prefsItem.addEventListener("popupshowing", g_echelonLayoutManager.onCustomizePopupShowing);
 		});
 	});
 

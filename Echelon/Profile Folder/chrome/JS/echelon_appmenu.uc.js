@@ -698,7 +698,7 @@ let g_echelonFirefoxButton = null;
 								"id": "appmenu_toggleTabsOnTop",
 								"data-l10n-id": "tabs_on_top",
 								"type": "checkbox",
-								"oncommand": "g_echelonLayoutManager.setTabsOnTop(Boolean(this.getAttribute('checked')))"
+								"autocheck": "false"
 							}),
 							elm("xul:menuitem", {
 								"id": "appmenu_toolbarLayout",
@@ -758,6 +758,7 @@ let g_echelonFirefoxButton = null;
 			
 			this.menuEl.appendChild(elementSet);
 			parent.appendChild(this.menuEl);
+			this.onUpdateTabsOnTop(PrefUtils.tryGetBoolPref("Echelon.Appearance.TabsOnTop"));
 
 			this.updateStrings();
 			this.menuEl.addEventListener("popupshowing", this.updateStrings.bind(this));
@@ -770,10 +771,7 @@ let g_echelonFirefoxButton = null;
 				appmenu_customize: () => openPreferences(),
 				appmenu_preferences: () => openPreferences(),
 				appmenu_echelonOptions: () => launchEchelonOptions(),
-				appmenu_toggleTabsOnTop: () => {
-					const el = document.getElementById("appmenu_toggleTabsOnTop");
-					g_echelonLayoutManager.setTabsOnTop(Boolean(el.getAttribute("checked")));
-				},
+				appmenu_toggleTabsOnTop: () => g_echelonLayoutManager.toggleTabsOnTop(),
 				appmenu_toolbarLayout: () => goDoCommand("cmd_CustomizeToolbars"),
 				appmenu_help: () => openHelpLink("firefox-help"),
 				appmenu_openHelp: () => openHelpLink("firefox-help"),
