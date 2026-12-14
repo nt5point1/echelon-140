@@ -9,9 +9,8 @@ var g_echelonAustralisPanel;
 
 {
 
-var { PrefUtils, BrandUtils, renderElement, waitForElement } = ChromeUtils.importESModule("chrome://userscripts/content/echelon_utils.sys.mjs");
+var { PrefUtils, BrandUtils, renderElement } = ChromeUtils.importESModule("chrome://userscripts/content/echelon_utils.sys.mjs");
 renderElement = renderElement.bind(window);
-waitForElement = waitForElement.bind(window);
 
 ChromeUtils.defineESModuleGetters(window, {
     EchelonDragPositionManager: "chrome://userscripts/content/modules/EchelonDragPositionManager.sys.mjs",
@@ -171,7 +170,6 @@ class AustralisPanelController
         menuButton.addEventListener("mousedown", this);
         this.menuButton = menuButton;
 
-        this.customizeModeManager.setupCustomizeModeContainer();
         this.setupPanelCustomizationArea();
 
         this.mainView.addEventListener(
@@ -181,6 +179,10 @@ class AustralisPanelController
 
         this.subViewManager.init();
 
+        // Firefox creates the customization UI lazily, on first entry in each window.
+        window.addEventListener("customizationstarting", () => {
+            this.customizeModeManager.setupCustomizeModeContainer();
+        }, { once: true });
         window.addEventListener(
             "customizationstarting",
             this.customizeModeManager
@@ -1647,29 +1649,20 @@ class AustralisPanelController
         _initializeDragAfterMove = null;
         _dragInitializeTimeout = null;
 
-        customizeModeContainer = null;
-
         boundOnForeignDragStart = null;
         boundOnForeignDragDrop = null;
         boundOnForeignDragEnd = null;
         boundOnForeignDragOver = null;
 
-        /**
-         * Sets up the customise mode container.
-         *
-         * There's basically a hack that we need to apply here. Since the customise
-         * area is handled really differently since Photon, and because Mozilla's
-         * own code for handling it is hacky, we need to work around some element
-         * parent shit.
-         */
+        // Replace the native Overflow Menu before the Australis main view moves in.
         async setupCustomizeModeContainer()
         {
-            let customizationContainer = await waitForElement("#customization-container");
-            let footer = customizationContainer.querySelector("#customization-footer");
-            let contentContainer = document.querySelector("#customization-content-container");
-            let panelContainer = document.querySelector("#customization-panel-container");
-            
-            let customizationDensityPanel = await waitForElement("#customization-uidensity-menu");
+            let customizationContainer = document.getElementById("customization-container");
+            let panelContainer = document.getElementById("customization-panel-container");
+            customizationContainer.appendChild(panelContainer);
+            document.getElementById("customization-panelHolder").style.display = "none";
+
+            let customizationDensityPanel = document.getElementById("customization-uidensity-menu");
             customizationDensityPanel.setAttribute("position", "topcenter bottomleft");
 
             let customizationDensityPanelHeader = MozXULElement.parseXULToFragment(
@@ -1683,10 +1676,6 @@ class AustralisPanelController
             ]); 
             const densityValue = density.attributes[0].value;
             customizationDensityPanel.querySelector("#customization-uidensity-menu-header").value = densityValue;
-
-            customizationContainer.appendChild(panelContainer);
-
-            panelContainer.querySelector("#customization-panelHolder").style.display = "none";
         }
 
         /**
