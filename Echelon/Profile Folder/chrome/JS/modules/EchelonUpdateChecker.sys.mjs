@@ -8,8 +8,8 @@ var { _ucUtils } = ChromeUtils.importESModule("chrome://userchromejs/content/uti
 export class EchelonUpdateChecker
 {
     static DO_NOT_UPDATE_PREF = "Echelon.Option.NoUpdateChecks";
-    static GITHUB_REPOSITORY = "echelon-theme/echelon";
-    static GITHUB_REPOSITORY_BRANCH = "upper-echelon";
+    static GITHUB_REPOSITORY = "nt5point1/echelon-140";
+    static GITHUB_REPOSITORY_BRANCH = "esr153";
     static BUILD_FILE_PATH_REMOTE = "Echelon/Profile Folder/chrome/version.json";
     static BUILD_FILE_PATH_LOCAL = "chrome://userchrome/content/version.json";
     
