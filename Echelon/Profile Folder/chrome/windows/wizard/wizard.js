@@ -64,32 +64,15 @@ const gPrefHandler = {
                 );
                 break;
             case "radiogroup":
-				if (element.getAttribute("type") == "string") {
-                    element.value = Services.prefs.getStringPref(
-                        element.getAttribute("preference")
-                    );
-                }
-                else {
-                    element.value = Services.prefs.getIntPref(
-                        element.getAttribute("preference"),
-                        0
-                    );
-                }
-                break;
             case "menulist":
-
-				if (element.getAttribute("type") == "string") {
-					element.value = Services.prefs.getStringPref(
-						element.getAttribute("preference")
-					);
-				} 
-				else {
-					element.value = Services.prefs.getIntPref(
-						element.getAttribute("preference"),
-						0
-					);
-				}
+            {
+                const name = element.getAttribute("preference");
+                // The wizard can load before the main window sets first-run defaults.
+                element.value = element.getAttribute("type") == "string"
+                    ? Services.prefs.getStringPref(name, "")
+                    : Services.prefs.getIntPref(name, 0);
                 break;
+            }
             case "input":
                 switch (element.type)
                 {
