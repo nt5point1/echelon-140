@@ -6,14 +6,14 @@
 // ==/UserScript===
 
 function chromeMargin() {
-    let hiddenTitlebar = Services.appinfo.drawInTitlebar;
+    // Popups keep their native titlebar even when normal windows draw tabs in it.
+    let root = document.documentElement;
+    if (AppConstants.platform != "win" || root.getAttribute("tabsintitlebar") != "true")
+        return;
+
     let style = PrefUtils.tryGetIntPref("Echelon.Appearance.Style");
-    let platform = AppConstants.platform;
-    
-    if (platform == "win" && hiddenTitlebar == true) {
-        let margin = style < ECHELON_LAYOUT_FF14 ? "0,1,1,1" : "0,2,2,2";
-        document.documentElement.setAttribute("chromemargin", margin);
-    }
+    let margin = style < ECHELON_LAYOUT_FF14 ? "0,1,1,1" : "0,2,2,2";
+    root.setAttribute("chromemargin", margin);
 }
 
 const echelonStyle = {
