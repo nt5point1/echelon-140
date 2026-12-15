@@ -61,7 +61,6 @@ function setDefaultSettings() {
         ["Echelon.Appearance.TabsOnTop", "bool", true],
         ["Echelon.Appearance.disableChrome", "bool", true],
         ["Echelon.Homepage.HideCustomSnippets", "bool", false],
-        ["Echelon.Option.HideUnifiedExtensions", "bool", false],
         ["Echelon.Option.Branding", "string", "firefox"],
 
         // General Browser Tweaks

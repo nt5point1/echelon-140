@@ -17,10 +17,6 @@ window {
   color-scheme: light !important;
 }
 
-:root:not([customizing])[echelon-option-hideunifiedextensions] #unified-extensions-button {
-  display: none !important;
-}
-
 :root {
   --inactive-titlebar-opacity: 1 !important;
 }

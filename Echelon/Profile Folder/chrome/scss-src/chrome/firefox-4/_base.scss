@@ -16,10 +16,3 @@
 window {
     color-scheme: light !important;
 }
-
-// hide unified extensions
-:root:not([customizing])[echelon-option-hideunifiedextensions] {
-    #unified-extensions-button {
-        display: none !important;
-    }
-}
