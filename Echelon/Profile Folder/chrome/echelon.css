@@ -6061,7 +6061,7 @@ xul|dialog[inbrowserwindow] {
 :root[echelon-style-6][lwtheme=true] #titlebar #titlebar-content .titlebar-buttonbox-container {
   visibility: collapse !important;
 }
-:root[echelon-style-6][lwtheme=true] #titlebar > * {
+:root[echelon-style-6][lwtheme=true] #titlebar > *:where(:not([collapsed])) {
   visibility: visible !important;
 }
 :root[echelon-style-6][lwtheme=true][tabsintitlebar][sizemode=normal][echelon-system-style=winxp] #titlebar-content {

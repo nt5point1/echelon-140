@@ -15,7 +15,8 @@
             }
         }
 
-        > * {
+        // the tab strip is collapsed in popup windows
+        > *:where(:not([collapsed])) {
             visibility: visible !important;
         }
     }
