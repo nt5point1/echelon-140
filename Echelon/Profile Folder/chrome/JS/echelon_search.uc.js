@@ -5,7 +5,9 @@
 // @include			main
 // ==/UserScript==
 
-const { SearchService } = ChromeUtils.importESModule("moz-src:///toolkit/components/search/SearchService.sys.mjs");
+// Newer versions dropped Services.search for a module of its own.
+const SearchService = Services.search
+	?? ChromeUtils.importESModule("moz-src:///toolkit/components/search/SearchService.sys.mjs").SearchService;
 
 class EchelonSearchManager
 {
@@ -62,9 +64,11 @@ class EchelonSearchManager
 		const newLogo = PrefUtils.tryGetBoolPref("Echelon.Appearance.NewLogo");
 		const replacements = style == ECHELON_LAYOUT_AUSTRALIS || (style == ECHELON_LAYOUT_FF14 && newLogo)
 			? this.REPLACEMENTS_NEW : this.REPLACEMENTS;
-		const src = replacements[engine.id] ?? await engine.getIconURL();
+		const src = replacements[engine.id] ?? (engine.getIconURL ? await engine.getIconURL() : engine.iconURI?.spec);
 		if (revision != this.revision)
 			return;
+		// Otherwise Firefox's own translation can overwrite the engine name.
+		textbox.removeAttribute("data-l10n-id");
 		textbox.placeholder = engine.name;
 		if (src)
 			icon.setAttribute("src", src);

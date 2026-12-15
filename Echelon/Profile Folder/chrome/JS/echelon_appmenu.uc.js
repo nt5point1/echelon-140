@@ -282,8 +282,7 @@ let g_echelonFirefoxButton = null;
 					splitmenu(
 						{
 							"id": "appmenu_newTab",
-							"data-l10n-id": "new_tab",
-							"onclick": "BrowserOpenTab()"
+							"data-l10n-id": "new_tab"
 						},
 						[
 							elm("xul:menuitem", {
@@ -491,8 +490,7 @@ let g_echelonFirefoxButton = null;
 							elm("xul:menuitem", {
 								"data-l10n-id": "work_offline",
 								"type": "checkbox",
-								"observes": "workOfflineMenuitemState",
-								"oncommand": "BrowserOffline.toggleOflineStatus();"
+								"command": "cmd_toggleOfflineStatus"
 							})
 						])
 					]),
@@ -769,7 +767,25 @@ let g_echelonFirefoxButton = null;
 			});
 			this.initialized = true;
 			
+			// DevTools adds its items to the Tools menu only once it has loaded.
+			const openDevTool = id => {
+				const { require } = ChromeUtils.importESModule("resource://devtools/shared/loader/Loader.sys.mjs");
+				require("resource://devtools/client/framework/devtools-browser.js");
+				document.getElementById(id)?.doCommand();
+			};
+			const quit = () => Services.startup.quit(Ci.nsIAppStartup.eAttemptQuit);
+
+			// Firefox 140+ blocks inline event handlers in the browser window, so
+			// everything in this menu needs a real listener.
 			const menuHandlers = {
+				appmenu_newTab: () => document.getElementById("cmd_newNavigatorTab").doCommand(),
+				appmenu_pageInspect: () => openDevTool("menu_devToolbox"),
+				appmenu_browserToolbox: () => openDevTool("menu_browserToolbox"),
+				appmenu_browserConsole: () => openDevTool("menu_browserConsole"),
+				appmenu_responsiveDesignMode: () => openDevTool("menu_responsiveUI"),
+				"appmenu-quit": quit,
+				"appmenu-echelon-update": quit,
+				appmenu_unsortedBookmarks: () => PlacesCommandHook.showPlacesOrganizer("UnfiledBookmarks"),
 				appmenu_bookmarks: () => PlacesCommandHook.showPlacesOrganizer("AllBookmarks"),
 				appmenu_history: () => PlacesCommandHook.showPlacesOrganizer("History"),
 				appmenu_fullScreen: () => BrowserCommands.fullScreen(),
@@ -790,11 +806,54 @@ let g_echelonFirefoxButton = null;
 			for (const [id, handler] of Object.entries(menuHandlers)) {
 				const el = document.getElementById(id);
 				if (el) {
+					// Older versions still run the inline handler, which would act twice.
+					el.removeAttribute("oncommand");
 					if (el.localName === "hbox") {
 						el.addEventListener("click", handler);
 					} else {
 						el.addEventListener("command", handler);
 					}
+				}
+			}
+
+			const showPlaces = createView => event => {
+				const popup = event.currentTarget;
+				if (event.target == popup && !popup.parentNode._placesView)
+					createView(event);
+			};
+			const popupHandlers = {
+				appmenu_bookmarksPopup: {
+					popupshowing: showPlaces(event => new PlacesMenu(event, `place:parent=${PlacesUtils.bookmarks.menuGuid}`)),
+					command: event => BookmarksEventHandler.onCommand(event),
+					click: event => BookmarksEventHandler.onClick(event, event.currentTarget.parentNode._placesView),
+					mouseup: event => BookmarksEventHandler.onMouseUp(event)
+				},
+				appmenu_bookmarksToolbarPopup: {
+					popupshowing: showPlaces(event => new PlacesMenu(event, `place:parent=${PlacesUtils.bookmarks.toolbarGuid}`))
+				},
+				appmenu_historyMenupopup: {
+					popupshowing: showPlaces(event => new HistoryMenu(event)),
+					command: event => event.currentTarget.parentNode._placesView?._onCommand(event),
+					click: event => checkForMiddleClick(event.currentTarget, event),
+					mouseup: event => BookmarksEventHandler.onMouseUp(event)
+				},
+				appmenu_customizeMenu: {
+					popupshowing: event => {
+						const insertPoint = document.getElementById("appmenu_toggleTabsOnTop").previousSibling;
+						// Moved into ToolbarContextMenu in newer versions.
+						if (typeof onViewToolbarsPopupShowing == "function")
+							onViewToolbarsPopupShowing(event, insertPoint);
+						else
+							ToolbarContextMenu.onViewToolbarsPopupShowing(event, insertPoint);
+					}
+				}
+			};
+
+			for (const [id, handlers] of Object.entries(popupHandlers)) {
+				const popup = document.getElementById(id);
+				for (const [type, handler] of Object.entries(handlers)) {
+					popup.removeAttribute("on" + type);
+					popup.addEventListener(type, handler);
 				}
 			}
 		}
@@ -919,6 +978,7 @@ let g_echelonFirefoxButton = null;
 		
 		onUpdateTabsOnTop(state)
 		{
+			if (!this.menuEl) return;
 			let tabsOnTopButton = this.menuEl.querySelector("#appmenu_toggleTabsOnTop");
 			
 			if (state == true)

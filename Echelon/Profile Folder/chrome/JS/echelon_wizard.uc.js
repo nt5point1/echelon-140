@@ -91,7 +91,10 @@ function setDefaultSettings() {
         ["nocturne.translucent.navbar", "bool", false, ["nocturne"]],
         ["nocturne.ui.ff68downloadicons", "bool", false, ["nocturne"]],
         ["nocturne.ui.oldurlbar", "bool", false, ["nocturne"]],
-        ["nocturne.aero.fog", "int", 0, ["nocturne"]]
+        ["nocturne.aero.fog", "int", 0, ["nocturne"]],
+
+        // marble exclusives
+        ["browser.proton.enabled", "bool", true, ["marble"]]
     ];
 
     const suffixes = { bool: "BoolPref", int: "IntPref", string: "StringPref" };
