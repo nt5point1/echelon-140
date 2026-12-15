@@ -10,7 +10,8 @@ let snippets = PrefUtils.tryGetBoolPref("Echelon.Homepage.HideCustomSnippets");
 let product = BrandUtils.getBrandingKey("brandShortName");
 let SearchService = null;
 try {
-    ({ SearchService } = ChromeUtils.importESModule("moz-src:///toolkit/components/search/SearchService.sys.mjs"));
+    SearchService = Services.search
+        ?? ChromeUtils.importESModule("moz-src:///toolkit/components/search/SearchService.sys.mjs").SearchService;
 } catch (e) {
     console.error("Echelon: couldn't load SearchService", e);
 }
@@ -120,7 +121,6 @@ function createHomePage() {
     if (SearchService)
     {
         SearchService.getDefault().then(engine => {
-            window.engine = engine;
             const engineName = engine.name ?? engine._name;
 
             /* Only Google has a logo. Others use placeholder. */
@@ -169,7 +169,7 @@ function getMainWindow() {
 function bindHomeHandlers() {
     const on = (id, evt, fn) => document.getElementById(id)?.addEventListener(evt, fn);
     const win = getMainWindow;
-    on("searchForm", "submit", (e) => onSearchSubmit(e));
+    on("searchForm", "submit", onSearchSubmit);
     on("restorePreviousSession", "click", () => restoreLastSession());
     on("setupSyncLink", "click", () => win().openPreferences("sync"));
     on("pairDeviceLink", "click", () => win().gSync.openConnectAnotherDevice());
@@ -281,14 +281,15 @@ function updateHomepageStyle() {
     document.title = homeBundle.formatStringFromName("title_format", [BrandUtils.getBrandingKey("brandFullName")]);
 }
 
-function onSearchSubmit(e)
+async function onSearchSubmit(e)
 {
-	if (window.engine && document.getElementById("searchText").value != "")
-	{
-		location.href = window.engine.getSubmission(document.getElementById("searchText").value)._uri.spec;
-	}
+    e.preventDefault();
+    const query = document.getElementById("searchText").value;
+    if (!query || !SearchService)
+        return;
 
-	e.preventDefault();
+    const engine = await SearchService.getDefault();
+    location.href = engine.getSubmission(query).uri.spec;
 }
 
 if (location.href.startsWith("about:newtab"))
