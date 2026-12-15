@@ -249,6 +249,12 @@
     align-items: unset !important;
 }
 
+/* The toolbar centers its items, which leaves the splitter 0px tall */
+#urlbar-search-splitter {
+    align-self: stretch !important;
+    z-index: 1 !important;
+}
+
 #urlbar-container {
     min-height: var(--urlbar-min-height) !important;
     padding-block: 0 !important;

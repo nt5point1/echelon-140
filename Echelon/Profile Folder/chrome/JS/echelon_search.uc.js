@@ -92,15 +92,71 @@ class EchelonSearchManager
 		}	
 	}
 
+	/*
+	 * Firefox only adds the splitter that resizes the search bar when it is right
+	 * next to the address bar. Echelon has the reload button in between.
+	 */
+	static patchSplitter()
+	{
+		const updateSplitter = window.UpdateUrlbarSearchSplitterState;
+
+		// Without a saved width, the first drag would start at the default width
+		// rather than the one the search bar has been stretched to.
+		const startAtCurrentWidth = () => {
+			document.getElementById("urlbar-search-splitter")?.addEventListener("mousedown", () => {
+				const searchbar = document.getElementById("search-container");
+				if (!searchbar.hasAttribute("width"))
+				{
+					const width = Math.round(searchbar.getBoundingClientRect().width);
+					searchbar.setAttribute("width", width);
+					searchbar.style.width = width + "px";
+					searchbar.getBoundingClientRect(); // apply it before the splitter reads it
+				}
+			}, true);
+		};
+
+		window.UpdateUrlbarSearchSplitterState = () => {
+			const urlbar = document.getElementById("urlbar-container");
+			const searchbar = document.getElementById("search-container");
+			const reload = document.getElementById("stop-reload-button");
+
+			document.getElementById("urlbar-search-splitter")?.remove();
+			if (document.documentElement.hasAttribute("customizing")
+			|| !searchbar || !reload
+			|| urlbar.nextElementSibling != reload
+			|| reload.nextElementSibling != searchbar)
+			{
+				updateSplitter();
+				startAtCurrentWidth();
+				return;
+			}
+
+			const splitter = document.createXULElement("splitter");
+			splitter.id = "urlbar-search-splitter";
+			splitter.setAttribute("resizebefore", "none");
+			splitter.setAttribute("resizeafter", "sibling");
+			splitter.setAttribute("skipintoolbarset", "true");
+			splitter.setAttribute("overflows", "false");
+			splitter.className = "chromeclass-toolbar-additional";
+			searchbar.before(splitter);
+			startAtCurrentWidth();
+		};
+	}
+
 	static init()
 	{
+		this.patchSplitter();
 		const refresh = this.updateSearchBox.bind(this);
 		PrefUtils.observe(window, "Echelon.Appearance.Style", refresh);
 		PrefUtils.observe(window, "Echelon.Appearance.NewLogo", refresh);
 		const listener = {
 			onWidgetAfterDOMChange(node) {
-				if (node.id == "search-container" && node.ownerDocument == document)
+				if (node.ownerDocument != document)
+					return;
+				if (node.id == "search-container")
 					refresh();
+				if (["search-container", "stop-reload-button", "urlbar-container"].includes(node.id))
+					window.UpdateUrlbarSearchSplitterState();
 			},
 		};
 		CustomizableUI.addListener(listener);

@@ -59,6 +59,11 @@ waitForElement("#tabbrowser-arrowscrollbox").then(e => {
         }
     }
 
+    // The opening animation only plays if the tab's initial width was computed
+    // before Firefox sets "fadein". Nothing else does that when the address bar
+    // is already focused, e.g. when opening a tab from the new tab page.
+    e.addEventListener("TabOpen", event => event.target.getBoundingClientRect());
+
     let observer = new MutationObserver(updateTabs);
     observer.observe(e, { childList: true });
     updateTabs();

@@ -41,6 +41,11 @@
 	@import "darkmode";
 }
 
+/* ::::: Dark popups (any dark theme) ::::: */
+:root[lwtheme-brighttext] {
+	@import "darkpanels";
+}
+
 /* ::::: Echelon Branding ::::: */
 @import "chrome://branding/content/branding.css";
 

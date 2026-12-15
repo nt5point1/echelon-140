@@ -135,6 +135,34 @@
     filter: invert(1) !important;
 }
 
+/* ::::: Identity box (Firefox 4 and 5) ::::: */
+
+// The gloss is a separate gradient on top of these colors.
+&:not([echelon-style-2]) #urlbar #identity-box {
+    #identity-icon-box {
+        color: var(--echelon-dark-text) !important;
+        background-color: #33373b !important;
+
+        // White glow behind the icon
+        &::before {
+            opacity: .2 !important;
+        }
+    }
+
+    &.verifiedDomain #identity-icon-box {
+        background-color: #3c5066 !important;
+    }
+
+    &.verifiedIdentity #identity-icon-box {
+        background-color: hsl(92, 32%, 30%) !important;
+    }
+}
+
+// Permission icons, every style
+#urlbar #identity-box #notification-popup-box {
+    background-color: transparent !important;
+}
+
 /* ::::: Identity box (Firefox 6 to 10) ::::: */
 
 &[echelon-style-2]:not([echelon-style-5]) #urlbar #identity-box #identity-icon-box {
