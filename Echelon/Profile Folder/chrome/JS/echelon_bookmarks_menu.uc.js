@@ -263,6 +263,14 @@
         oldPanelHeader.querySelector("#editBookmarkPanelRemoveButton")
             .addEventListener("command", () => StarUI.removeBookmarkButtonCommand());
 
+        // On the first open Firefox has already set these on the elements we're replacing.
+        for (const id of ["editBookmarkPanelTitle", "editBookmarkPanelRemoveButton"])
+        {
+            const l10n = panel.querySelector("#" + id)?.dataset;
+            if (l10n?.l10nId)
+                document.l10n.setAttributes(oldPanelHeader.querySelector("#" + id), l10n.l10nId, JSON.parse(l10n.l10nArgs || "null"));
+        }
+
         if (editBookmarkPanelHeader && editBookmarkPanelContent)
         {
             editBookmarkPanelHeader.remove();

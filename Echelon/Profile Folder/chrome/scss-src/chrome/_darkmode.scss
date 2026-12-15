@@ -1,0 +1,236 @@
+/*
+ * Dark theme for Firefox 4 to 29, with the colors of the old Echelon dark mode.
+ * Firefox never had one in these versions. Firefox 56 does: see firefox-56/tweaks/compacttheme.
+ */
+
+& {
+    --echelon-dark-frame: hsl(210, 10%, 16%);
+    --echelon-dark-toolbar: hsl(210, 8%, 24%);
+    --echelon-dark-toolbar-highlight: #474b50;
+    --echelon-dark-text: #e9eaec;
+    --echelon-dark-text-inactive: #cdced0;
+
+    --toolbar-background-color: var(--echelon-dark-toolbar) !important;
+    --toolbar-highlight-top: var(--echelon-dark-toolbar-highlight) !important;
+    --toolbar-border-color: rgba(0, 0, 0, .75) !important;
+
+    --urlbar-background-color: #1d2125 !important;
+    --urlbar-background-color-hover: #2c3238 !important;
+    --urlbar-background-color-focused: #0d0f11 !important;
+    --urlbar-border-color: #15171a !important;
+    --urlbar-border-color-hover: #000 !important;
+    --urlbar-border-color-focused: #000 !important;
+    --urlbar-shadow-normal: 0 1px 0 #4e5357 !important;
+}
+
+#navigator-toolbox {
+    background-color: var(--echelon-dark-frame) !important;
+
+    &::after {
+        background-color: hsl(210, 13%, 11%) !important;
+    }
+}
+
+#main-menubar > menu:not([_moz-menuactive="true"], [disabled="true"]) {
+    color: var(--echelon-dark-text) !important;
+}
+
+#nav-bar,
+#PersonalToolbar,
+#TabsToolbar {
+    color: var(--echelon-dark-text) !important;
+}
+
+/* ::::: Address and search bar ::::: */
+
+#urlbar,
+#searchbar,
+#urlbar-input,
+.urlbar-input,
+.searchbar-textbox {
+    color: #fcfcfc !important;
+}
+
+#urlbar-input::placeholder,
+.urlbar-input::placeholder,
+.searchbar-textbox::placeholder {
+    color: #999 !important;
+}
+
+// The dropdown keeps its light look, so it needs its own text color back.
+#urlbar .urlbarView {
+    color: black !important;
+}
+
+/* ::::: Tabs ::::: */
+
+#TabsToolbar .tabbrowser-tab {
+    color: var(--echelon-dark-text) !important;
+
+    &:not([selected], [multiselected]) {
+        color: var(--echelon-dark-text-inactive) !important;
+    }
+}
+
+&:not([echelon-style-6]) #TabsToolbar .tabbrowser-tab:is([selected], [multiselected]) .tab-background {
+    background-image: linear-gradient(#5e6469, var(--echelon-dark-toolbar-highlight) 50%) !important;
+}
+
+&[echelon-style-6] #TabsToolbar .tab-background[selected] {
+    .tab-background-middle {
+        background-image: url("chrome://echelon/content/dark/tab-active-middle.png"),
+                          linear-gradient(transparent 2px, #505559 2px, var(--echelon-dark-toolbar-highlight)),
+                          none !important;
+    }
+
+    .tab-background-start,
+    .tab-background-end {
+        &::before {
+            background-image: linear-gradient(transparent 2px, #505559 2px, var(--echelon-dark-toolbar-highlight)) !important;
+        }
+    }
+
+    .tab-background-start::after {
+        background-image: url("chrome://echelon/content/dark/tab-stroke-start.png") !important;
+    }
+
+    .tab-background-end::after {
+        background-image: url("chrome://echelon/content/dark/tab-stroke-end.png") !important;
+    }
+}
+
+/* ::::: Toolbar buttons ::::: */
+
+// Firefox 4 to 10: glassy buttons
+&:not([echelon-style-5]) {
+    --toolbarbutton-background: linear-gradient(rgba(255, 255, 255, .5), rgba(255, 255, 255, .17) 49%, rgba(255, 255, 255, .08) 51%, transparent) !important;
+    --toolbarbutton-border-color: rgba(0, 0, 0, .2) rgba(0, 0, 0, .25) rgba(0, 0, 0, .5) !important;
+    --toolbarbutton-shadow-normal: 0 0 0 1px rgba(255, 255, 255, .2) inset, 0 0 0 2px rgba(255, 255, 255, .05) inset, 0 1px 0 rgba(0, 0, 0, .15) !important;
+    --toolbarbutton-shadow-hot: 0 0 0 1px rgba(255, 255, 255, .3) inset, 0 0 0 1.5px rgba(255, 255, 255, .1) inset, 0 1px 0 rgba(0, 0, 0, .1), 0 0 3px hsla(190, 90%, 80%, .25) !important;
+    --toolbarbutton-shadow-active: 0 0 6.5px rgba(0, 0, 0, .4) inset, 0 0 2px rgba(0, 0, 0, .4) inset, 0 1px 0 #4e5357 !important;
+}
+
+// Firefox 14 and 29: flat buttons
+&[echelon-style-5] {
+    #navigator-toolbox > #nav-bar .toolbarbutton-1:not(.unified) {
+        &:not([disabled="true"], #back-button.unified-with-urlbar):hover {
+            background-image: linear-gradient(hsla(0, 0%, 100%, .3), hsla(0, 0%, 100%, .1)) !important;
+            --toolbarbutton-border-color: #25282b !important;
+        }
+
+        &:not([disabled="true"], #back-button.unified-with-urlbar):is(:hover:active, [open]) {
+            background-image: linear-gradient(hsla(0, 0%, 100%, .4), hsla(0, 0%, 100%, .1)) !important;
+            --toolbarbutton-border-color: #000 !important;
+        }
+
+        &#back-button.unified-with-urlbar {
+            background-image: linear-gradient(#767a7c, #3f444a) !important;
+            box-shadow: 0 1px 0 hsla(0, 0%, 100%, .3) inset, 0 0 0 1px hsla(0, 0%, 100%, .3) inset, 0 0 0 1px rgba(7, 7, 7, .75), 0 1px 0 hsla(210, 54%, 20%, .35) !important;
+        }
+    }
+}
+
+// Placeholder icon of pages without one: a dark dashed square from Firefox 8 up.
+&[echelon-style-3]:not([echelon-style-6]) #TabsToolbar .tab-icon-image:not([src]) {
+    filter: invert(1) !important;
+}
+
+/* ::::: Identity box (Firefox 6 to 10) ::::: */
+
+&[echelon-style-2]:not([echelon-style-5]) #urlbar #identity-box #identity-icon-box {
+    color: var(--echelon-dark-text) !important;
+    background-image: linear-gradient(hsl(214, 6%, 23%), hsl(210, 9%, 18%)) !important;
+    border-inline-end-color: rgba(0, 0, 0, .5) !important;
+
+    &:hover {
+        background-image: linear-gradient(hsl(214, 6%, 30%), hsl(210, 9%, 24%)) !important;
+    }
+
+    &:hover:active,
+    &[open="true"] {
+        background-image: linear-gradient(hsl(214, 6%, 16%), hsl(210, 9%, 12%)) !important;
+    }
+}
+
+&[echelon-style-2]:not([echelon-style-5]) #urlbar #identity-box.verifiedDomain #identity-icon-box {
+    background-image: linear-gradient(#52687d, #2a3846) !important;
+}
+
+&[echelon-style-2]:not([echelon-style-5]) #urlbar #identity-box.verifiedIdentity #identity-icon-box {
+    background-image: linear-gradient(hsl(92, 30%, 35%), hsl(92, 35%, 22%)) !important;
+}
+
+/* ::::: Bookmarks toolbar ::::: */
+
+#PersonalToolbar {
+    toolbarbutton.bookmark-item:not(.subviewbutton),
+    .toolbarbutton-1 {
+        &,
+        &:not([disabled="true"]):is(:hover, :hover:active, [open="true"]) {
+            color: var(--echelon-dark-text) !important;
+        }
+    }
+}
+
+/* ::::: Close buttons: light X when idle ::::: */
+
+&:not([echelon-style-6]) #TabsToolbar .tab-close-button:not(:hover, :hover:active) {
+    filter: invert(1) !important;
+}
+
+&[echelon-style-6] #TabsToolbar .tab-close-button:not(:hover, :hover:active) {
+    background-position-x: -48px !important;
+}
+
+// Firefox 29 paints its own white highlight on the toolbar.
+&[echelon-style-6] #nav-bar {
+    background-image: linear-gradient(var(--echelon-dark-toolbar-highlight), var(--echelon-dark-toolbar)) !important;
+}
+
+/* ::::: Aero glass ::::: */
+
+// Leave the frame unpainted so the glass shows, as without a theme. Windows XP, 8 and 10 looks have no glass.
+@media (-moz-windows-compositor) {
+    &:not([echelon-system-style="winxp"], [echelon-system-style="win8"], [echelon-system-style="win10"]) {
+        &,
+        body,
+        #navigator-toolbox {
+            background-color: transparent !important;
+        }
+
+        #navigator-toolbox {
+            border-top: 0 !important;
+            box-shadow: none !important;
+            padding-top: 0 !important;
+        }
+
+        #titlebar {
+            visibility: visible !important;
+            background-color: transparent !important;
+        }
+
+        &[sizemode="normal"] :is(#nav-bar, #PersonalToolbar) {
+            border-inline: 1px solid var(--toolbar-border-color) !important;
+            background-clip: padding-box !important;
+        }
+
+        // Dark fog behind the Firefox 29 tabs, so their text stays readable.
+        &[echelon-style-6] #navigator-toolbox {
+            position: relative !important;
+
+            &::before {
+                order: 1001 !important;
+                content: "" !important;
+                display: flex !important;
+                position: absolute !important;
+                pointer-events: none !important;
+                top: var(--fog-position) !important;
+                width: -moz-available !important;
+                height: 0 !important;
+                margin: 0 60px !important;
+                box-shadow: 0 0 30px 30px rgba(17, 27, 37, .45) !important;
+                z-index: -1 !important;
+            }
+        }
+    }
+}

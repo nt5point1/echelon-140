@@ -1,0 +1,293 @@
+/* Old look for about:addons. Shared rules: ../common/in-content.css */
+@-moz-document url("about:addons") {
+
+/* ::::: Both ::::: */
+
+:root[echelon-system-style]:not([echelon-style-7]) {
+    & moz-page-nav-button { --e-nav-icon-padding: 5px; }
+    & #category-discover { --e-nav-icon: url("chrome://userchrome/content/pages/addons/images/category-discover.png"); --e-nav-icon-padding: 0; }
+    & #category-extension { --e-nav-icon: url("chrome://userchrome/content/pages/addons/images/category-extensions.png"); --e-nav-icon-padding: 0; }
+    & :is(#category-theme, #category-xul-theme) { --e-nav-icon: url("chrome://userchrome/content/pages/addons/images/category-themes.png"); --e-nav-icon-padding: 0; }
+    & #category-plugin { --e-nav-icon: url("chrome://userchrome/content/pages/addons/images/category-plugins.png"); --e-nav-icon-padding: 0; }
+    & #category-locale { --e-nav-icon: url("chrome://userchrome/content/pages/addons/images/category-languages.png"); --e-nav-icon-padding: 0; }
+
+    & #full {
+        display: flex !important;
+    }
+
+    & #sidebar {
+        overflow: visible !important;
+        z-index: 1 !important;
+    }
+
+    & #content {
+        flex: 1 !important;
+        min-width: 0 !important;
+    }
+
+    & .sticky-container {
+        display: flex !important;
+        align-items: center !important;
+        box-sizing: border-box !important;
+    }
+
+    & .main-heading {
+        order: -1 !important;
+        flex: 1 !important;
+        align-items: center !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: none !important;
+    }
+
+    & .main-search {
+        padding: 0 !important;
+        margin-inline-start: 18px !important;
+    }
+
+    & :is(.search-label, .header-name, search-addons > moz-button, .addon-badge, .card-heading-image) {
+        display: none !important;
+    }
+
+    & #main {
+        max-width: none !important;
+        margin: 0 !important;
+    }
+
+    /* Flat list instead of cards */
+    & #main[current-view="list"] :is(.list-section-heading, .view-footer, recommended-addon-list) {
+        display: none !important;
+    }
+
+    & #main .section, & #main[current-view="list"] section {
+        margin: 0 !important;
+    }
+
+    & .addon.card {
+        margin: 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        opacity: 1 !important;
+    }
+
+    /* These replace the hidden previews of the themes */
+    & addon-list:is([type="theme"], [type="xul-theme"]) .addon.card {
+        padding-inline-start: 70px !important;
+        background: url("chrome://userchrome/content/pages/addons/images/category-themes.png") 18px 12px no-repeat !important;
+    }
+
+    & img[src="chrome://global/skin/icons/plugin.svg"] {
+        content: url("chrome://userchrome/content/pages/addons/images/category-plugins.png") !important;
+    }
+
+    & .addon-name {
+        line-height: normal !important;
+        overflow: hidden !important;
+    }
+
+    & .more-options-button {
+        --e-button-width: auto;
+        --e-button-padding: 0 8px;
+    }
+
+    /* A button instead of the switch */
+    & .extension-enable-button {
+        --e-toggle-off: "Enable";
+        --e-toggle-on: "Disable";
+        --e-toggle-width: 70px;
+        --e-toggle-height: var(--button-min-height);
+        --e-toggle-font: message-box;
+        --e-toggle-border: var(--e-button-border, var(--button-border));
+        --e-toggle-border-color: var(--e-button-border-color, var(--button-border-color));
+        --e-toggle-border-color-hover: var(--e-button-border-color-hover, var(--button-border-color-hover));
+        --e-toggle-radius: var(--button-border-radius);
+        --e-toggle-image: var(--e-button-image, none);
+        --e-toggle-shadow: var(--e-button-shadow, none);
+        --e-toggle-shadow-hover: var(--e-button-shadow-hover, none);
+        --e-toggle-dot-size: auto;
+        --e-toggle-dot-margin: 0;
+        --toggle-dot-transform-x: 0 !important;
+        --toggle-dot-background-color: transparent !important;
+        --toggle-dot-background-color-on-pressed: transparent !important;
+        --toggle-background-color: var(--button-background-color) !important;
+        --toggle-background-color-hover: var(--e-button-color-hover, var(--button-background-color-hover)) !important;
+        --toggle-background-color-active: var(--button-background-color-active) !important;
+        --toggle-background-color-pressed: var(--button-background-color) !important;
+        --toggle-background-color-pressed-hover: var(--e-button-color-hover, var(--button-background-color-hover)) !important;
+        --toggle-background-color-pressed-active: var(--button-background-color-active) !important;
+    }
+
+    & :is(.extension-enable-button, .theme-enable-button, .addon-name-container .more-options-button) {
+        --button-min-height: 22px !important;
+        --button-padding: 0 8px !important;
+        min-width: 70px !important;
+        margin-inline-start: 8px !important;
+    }
+}
+
+/* ::::: Firefox 4 to 14 ::::: */
+
+:root[echelon-system-style]:not([echelon-style-6]) {
+    & #content {
+        display: flex !important;
+        flex-direction: column !important;
+        height: 100vh !important;
+        box-sizing: border-box !important;
+        padding: 0 28px 28px 0 !important;
+    }
+
+    & .sticky-container {
+        position: static !important;
+        min-height: 62px !important;
+    }
+
+    & .back-button {
+        position: absolute !important;
+        inset-inline-start: 28px !important;
+        z-index: 2 !important;
+    }
+
+    & #main {
+        flex: 1 !important;
+        min-height: 0 !important;
+        overflow: hidden auto !important;
+        box-sizing: border-box !important;
+        padding: 30px !important;
+        background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, .75)) rgba(255, 255, 255, .35) !important;
+        border: 1px solid #c3cedf !important;
+        border-radius: 5px !important;
+
+        &:is([current-view="list"], [current-view="detail"], [current-view="discover"]) {
+            padding: 0 !important;
+        }
+    }
+
+    & .addon.card {
+        padding: 12px 18px !important;
+        border: 0 !important;
+        border-top: 1px solid rgba(255, 255, 255, .1) !important;
+        border-bottom: 1px solid rgba(0, 0, 0, .1) !important;
+    }
+
+    & :is(.addon-name, .disco-addon-name) {
+        font-size: 150% !important;
+        font-weight: bold !important;
+    }
+
+    & .addon-name-container .more-options-button {
+        --e-button-label: "Settings";
+        --e-button-icon: none;
+    }
+
+    & .page-options-menu .more-options-button {
+        --e-button-label: url("chrome://userchrome/content/pages/addons/images/utilities.png");
+        --e-button-label-end: url("chrome://userchrome/content/pages/common/images/dropdown.png");
+        --e-button-icon: none;
+    }
+}
+
+/* ::::: Firefox 29 ::::: */
+
+:root[echelon-system-style][echelon-style-6]:not([echelon-style-7]) {
+    & #category-extension { --e-nav-icon: url("chrome://userchrome/content/pages/addons/images/category-extensions.svg"); }
+
+    & .sticky-container {
+        padding: 20px 48px !important;
+    }
+
+    & #main {
+        padding: 10px 48px 28px !important;
+    }
+
+    & .addon.card {
+        padding: 12px 18px !important;
+        border: 0 !important;
+        border-bottom: 1px solid #c1c1c1 !important;
+    }
+
+    & .addon-name {
+        font-size: 14px !important;
+        font-weight: 600 !important;
+        color: #333 !important;
+    }
+
+    & .more-options-button {
+        --e-button-label: url("chrome://userchrome/content/pages/addons/images/utilities.png");
+        --e-button-label-end: url("chrome://userchrome/content/pages/common/images/dropdown.png");
+        --e-button-icon: none;
+    }
+
+    & :is(.extension-enable-button, .theme-enable-button, .addon-name-container .more-options-button) {
+        --button-min-height: 28px !important;
+        --e-toggle-width: 60px;
+        min-width: 0 !important;
+    }
+}
+
+/* ::::: Inside the widgets ::::: */
+
+.button-background {
+    gap: 4px !important;
+
+    &::before {
+        content: var(--e-button-label, none) !important;
+    }
+
+    & > img {
+        display: var(--e-button-icon, block) !important;
+    }
+
+    &:not(.badged)::after {
+        content: var(--e-button-label-end, none) !important;
+    }
+}
+
+.button-background:is([type~="icon"], [type~="ghost"]):not(.labelled) {
+    width: var(--e-button-width, var(--button-size-icon)) !important;
+    padding: var(--e-button-padding, var(--button-padding-icon)) !important;
+
+    &[size="small"] {
+        width: var(--e-button-width, var(--button-size-icon-small)) !important;
+    }
+}
+
+/* The menu buttons are flat in Firefox */
+.button-background[type~="ghost"] {
+    background-color: var(--button-background-color) !important;
+    background-image: var(--e-button-image, none) !important;
+    border: var(--e-button-border, var(--button-border)) !important;
+    border-color: var(--e-button-border-color, var(--button-border-color)) !important;
+    box-shadow: var(--e-button-shadow, none) !important;
+}
+
+/* Only the switches of the add-on list get a label, the rest stay switches */
+.toggle-button {
+    width: var(--e-toggle-width, var(--toggle-width)) !important;
+    height: var(--e-toggle-height, var(--toggle-height)) !important;
+    font: var(--e-toggle-font, inherit) !important;
+    color: #000 !important;
+    border: var(--e-toggle-border, var(--toggle-border-width) solid var(--toggle-border-color)) !important;
+    border-color: var(--e-toggle-border-color, var(--toggle-border-color)) !important;
+    border-radius: var(--e-toggle-radius, var(--toggle-border-radius)) !important;
+    background-image: var(--e-toggle-image, none) !important;
+    box-shadow: var(--e-toggle-shadow, none) !important;
+
+    &:hover {
+        border-color: var(--e-toggle-border-color-hover, var(--toggle-border-color)) !important;
+        box-shadow: var(--e-toggle-shadow-hover, none) !important;
+    }
+
+    &::before {
+        content: var(--e-toggle-off, "") !important;
+        width: var(--e-toggle-dot-size, var(--toggle-dot-width)) !important;
+        height: var(--e-toggle-dot-size, var(--toggle-dot-height)) !important;
+        margin: var(--e-toggle-dot-margin, var(--toggle-dot-margin)) !important;
+    }
+
+    &[aria-pressed="true"]::before {
+        content: var(--e-toggle-on, "") !important;
+    }
+}
+
+}

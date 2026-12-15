@@ -43,3 +43,14 @@
     PrefUtils.observe(window, "Echelon.Appearance.Homepage.Style", reloadStyledPages);
     PrefUtils.observe(window, "Echelon.Appearance.NewLogo", reloadStyledPages);
 }
+
+// Firefox's own pages that Echelon styles (see userContent.css) need the style attributes too.
+{
+    const { EchelonThemeManager } = ChromeUtils.importESModule("chrome://modules/content/EchelonThemeManager.sys.mjs");
+
+    window.addEventListener("DOMContentLoaded", (e) => {
+        const url = e.target.documentURI?.split(/[?#]/)[0];
+        if (url == "about:preferences" || url == "about:addons")
+            new EchelonThemeManager().init(e.target.documentElement, { style: true });
+    }, true);
+}

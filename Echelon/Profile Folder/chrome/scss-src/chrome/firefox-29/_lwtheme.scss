@@ -1,4 +1,9 @@
 &[lwtheme="true"] {
+    // The white highlight line stands out on translucent themes.
+    #nav-bar {
+        box-shadow: none !important;
+    }
+
     #titlebar {
         visibility: hidden !important;
 
@@ -83,6 +88,37 @@
                             }
                         }
                     }
+                }
+            }
+        }
+    }
+
+    // Same for themes without a header image (plain colors or additional backgrounds only).
+    // The selected tab overlaps the toolbar: if it is see-through, the toolbar's edge shows as a line below it.
+    // A theme can have several backgrounds, hence the long lists: unused values are ignored.
+    &:not([lwtheme-image], [theme-image-in-toolbox], [default-dark-theme]) {
+        #tabbrowser-tabs:not([movingtab]) .tab-background[selected] {
+            .tab-background-middle {
+                background-color: var(--lwt-accent-color) !important;
+                background-image: url("chrome://echelon/content/firefox-29/tabbrowser/tab-active-middle.png"),
+                                  linear-gradient(transparent, transparent 2px, rgba(254,254,254,0.72) 2px, rgba(254,254,254,0.72) 2px, rgba(250,250,250,0.88) 3px, rgba(250,250,250,0.88) 3px, rgba(254,254,254,0.72) 4px, rgba(254,254,254,0.72) 4px, rgba(253,253,253,0.45)),
+                                  var(--lwt-additional-images, none) !important;
+                background-position: 0 0, 0 0, var(--lwt-background-alignment, right top) !important;
+                background-repeat: repeat-x, repeat-x, var(--lwt-background-tiling, no-repeat) !important;
+                background-size: auto 100%, auto 100%, var(--echelon-lwt-background-size, auto) !important;
+                background-attachment: scroll, scroll, fixed, fixed, fixed, fixed, fixed, fixed, fixed, fixed, fixed, fixed !important;
+            }
+
+            .tab-background-start,
+            .tab-background-end {
+                &::before {
+                    background-color: var(--lwt-accent-color) !important;
+                    background-image: linear-gradient(transparent, transparent 2px, rgba(254,254,254,0.72) 2px, rgba(254,254,254,0.72) 2px, rgba(250,250,250,0.88) 3px, rgba(250,250,250,0.88) 3px, rgba(254,254,254,0.72) 4px, rgba(254,254,254,0.72) 4px, rgba(253,253,253,0.45)),
+                                      var(--lwt-additional-images, none) !important;
+                    background-position: 0 0, var(--lwt-background-alignment, right top) !important;
+                    background-repeat: repeat-x, var(--lwt-background-tiling, no-repeat) !important;
+                    background-size: auto 100%, var(--echelon-lwt-background-size, auto) !important;
+                    background-attachment: scroll, fixed, fixed, fixed, fixed, fixed, fixed, fixed, fixed, fixed, fixed !important;
                 }
             }
         }

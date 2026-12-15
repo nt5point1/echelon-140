@@ -118,9 +118,50 @@ let lang = Services.locale.requestedLocale;
         if (!mainView || !mainView.__echelonIdentity)
             return;   // our markup isn't installed yet
 
-        // ...the rest of your existing updateProtocal body, unchanged.
-        // (It used to live inside the .then(); keep its contents as they are,
-        //  minus the `let mainView = ...` line, which is now above.)
+        const $ = (id) => mainView.querySelector("#" + id);
+
+        if (lang != Services.locale.requestedLocale)
+        {
+            lang = Services.locale.requestedLocale;
+            strings = Services.strings.createBundle("chrome://echelon/locale/properties/urlbar.properties");
+        }
+
+        let encryptionLabel = "";
+        let supplemental = "";
+
+        if (gIdentityHandler._uriHasHost)
+        {
+            encryptionLabel = strings.GetStringFromName("identity.unencrypted");
+            $("identity-popup-content-host").setAttribute("value", gIdentityHandler.getHostForDisplay());
+            $("identity-popup-connectedToLabel2").setAttribute("value", strings.GetStringFromName("identity.unverifiedsite2"));
+
+            if (gIdentityHandler._isSecureConnection)
+            {
+                encryptionLabel = strings.GetStringFromName("identity.encrypted2");
+                $("identity-popup-connectedToLabel").setAttribute("value", strings.GetStringFromName("identity.connectedTo"));
+                $("identity-popup-runByLabel").setAttribute("value", strings.GetStringFromName("identity.runBy"));
+                $("identity-popup-content-owner").setAttribute("value", strings.GetStringFromName("identity.unknown"));
+                $("identity-popup-content-verifier").setAttribute("value", gIdentityHandler._identityIcon.tooltipText);
+            }
+
+            if (gIdentityHandler._isEV)
+            {
+                let iData = gIdentityHandler.getIdentityData();
+                $("identity-popup-content-owner").setAttribute("value", iData.subjectOrg);
+                supplemental = [iData.city, [iData.state, iData.country].filter(Boolean).join(", ")]
+                    .filter(Boolean).join("\n");
+            }
+        }
+
+        if (gIdentityHandler._isSecureInternalUI)
+        {
+            $("identity-popup-brandName").setAttribute("value", BrandUtils.getBrandingKey("brandShortName"));
+            $("identity-popup-chromeLabel").textContent =
+                strings.formatStringFromName("identity.chrome", [BrandUtils.getBrandingKey("brandFullName")]);
+        }
+
+        $("identity-popup-content-supplemental").textContent = supplemental;
+        $("identity-popup-encryption-label").textContent = encryptionLabel;
     }
 
     function customizeIdentityPanel(panel)

@@ -1,0 +1,142 @@
+/* Old look for about:preferences. Shared rules: ../common/in-content.css */
+@-moz-document url("about:preferences"), url-prefix("about:preferences#"), url-prefix("about:preferences?") {
+
+/* ::::: Firefox 4 to 14 ::::: */
+
+:root[echelon-system-style]:not([echelon-style-6]) {
+    /* The rest of the categories are new and keep their own icon */
+    & moz-page-nav-button { --e-nav-icon-padding: 5px; }
+    & #category-general { --e-nav-icon: url("chrome://userchrome/content/pages/preferences/images/Options.png"); --e-nav-icon-padding: 0; --e-nav-icon-fit: none; }
+    & #category-home { --e-nav-icon: url("chrome://userchrome/content/pages/preferences/images/prefs_home.png"); --e-nav-icon-padding: 0; }
+    & #category-search { --e-nav-icon: url("chrome://userchrome/content/pages/preferences/images/prefs_search.png"); --e-nav-icon-padding: 0; }
+    & #category-privacy { --e-nav-icon: url("chrome://userchrome/content/pages/preferences/images/Privacy-32.png"); --e-nav-icon-padding: 0; }
+    & #category-sync { --e-nav-icon: url("chrome://userchrome/content/pages/preferences/images/sync-32.png"); --e-nav-icon-padding: 0; }
+
+    & .main-content {
+        overflow: hidden !important;
+        padding-inline: 0 !important;
+    }
+
+    & .pane-container {
+        display: flex !important;
+        flex-direction: column !important;
+        box-sizing: border-box !important;
+        width: 100% !important;
+        max-width: none !important;
+        height: 100% !important;
+        margin: 0 !important;
+        padding-inline-end: 28px !important;
+        padding-block-end: 28px !important;
+    }
+
+    & #search-container {
+        position: static !important;
+        display: flex !important;
+        justify-content: flex-end !important;
+        width: auto !important;
+        margin: 0 !important;
+        padding: 18px 0 !important;
+    }
+
+    & #searchInput {
+        width: 264px !important;
+    }
+
+    & #mainPrefPane {
+        flex: 1 !important;
+        min-height: 0 !important;
+        width: auto !important;
+        max-width: none !important;
+        overflow: hidden auto !important;
+        box-sizing: border-box !important;
+        padding: 30px !important;
+        background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, .75)) rgba(255, 255, 255, .35) !important;
+        border: 1px solid #c3cedf !important;
+        border-radius: 5px !important;
+    }
+
+    & button:not(.arrowhead) {
+        appearance: none !important;
+        font: message-box !important;
+        color: #000 !important;
+        background: var(--e-button-image) rgba(151, 152, 153, .05) padding-box !important;
+        border: 1px solid !important;
+        border-color: var(--e-button-border-color) !important;
+        border-radius: 4.5px !important;
+        box-shadow: var(--e-button-shadow) !important;
+
+        &:not([disabled]):hover {
+            background-color: var(--e-button-color-hover) !important;
+            border-color: var(--e-button-border-color-hover) !important;
+            box-shadow: var(--e-button-shadow-hover) !important;
+        }
+
+        &:not([disabled]):hover:active {
+            background-color: transparent !important;
+            border-color: var(--e-button-border-color-active) !important;
+            box-shadow: var(--e-button-shadow-active) !important;
+        }
+    }
+
+    & .checkbox-check:not([native]) {
+        appearance: auto !important;
+        -moz-default-appearance: checkbox !important;
+    }
+
+    & .radio-check {
+        appearance: auto !important;
+        -moz-default-appearance: radio !important;
+    }
+
+    & menulist {
+        appearance: auto !important;
+        -moz-default-appearance: menulist !important;
+        min-height: 25px !important;
+        padding: 0 !important;
+        color: #000 !important;
+    }
+
+    & #handlersView > richlistitem[selected] {
+        background-color: Highlight !important;
+        color: HighlightText !important;
+    }
+}
+
+/* ::::: Firefox 29 ::::: */
+
+:root[echelon-system-style][echelon-style-6]:not([echelon-style-7]) {
+    & moz-page-nav-button { --e-nav-icon-padding: 4px; }
+    & #category-general { --e-nav-icon: url("chrome://userchrome/content/pages/preferences/images/icons.svg#general"); --e-nav-icon-padding: 0; }
+    & #category-home { --e-nav-icon: url("chrome://userchrome/content/pages/preferences/images/home.svg"); --e-nav-icon-padding: 0; }
+    & #category-search { --e-nav-icon: url("chrome://userchrome/content/pages/preferences/images/icons.svg#search"); --e-nav-icon-padding: 0; }
+    & #category-privacy { --e-nav-icon: url("chrome://userchrome/content/pages/preferences/images/icons.svg#security"); --e-nav-icon-padding: 0; }
+    & #category-sync { --e-nav-icon: url("chrome://userchrome/content/pages/preferences/images/icons.svg#sync"); --e-nav-icon-padding: 0; }
+    & #helpButton { --e-nav-icon: url("chrome://userchrome/content/pages/preferences/images/help-glyph.svg"); }
+
+    & #search-container {
+        padding-top: 20px !important;
+    }
+
+    & #searchInput {
+        display: block !important;
+        width: 230px !important;
+        margin-inline-start: auto !important;
+    }
+
+    & .checkbox-check {
+        appearance: none !important;
+        width: 23px !important;
+        height: 23px !important;
+        border: 1px solid #c1c1c1 !important;
+        border-radius: 2px !important;
+        background: var(--e-check-image) #f1f1f1 !important;
+
+        &[checked] {
+            background: var(--e-checkbox-checked-image) !important;
+            -moz-context-properties: fill !important;
+            fill: #2292d0 !important;
+        }
+    }
+}
+
+}

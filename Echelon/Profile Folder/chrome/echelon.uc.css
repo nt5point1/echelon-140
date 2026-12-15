@@ -284,6 +284,7 @@ panelview {
 :root:not([echelon-style-6]) :is(menupopup[placespopup]) {
   appearance: auto !important;
   --panel-background: Menu !important;
+  color: MenuText !important;
   --panel-color: MenuText !important;
   --panel-padding: 0 !important;
   --panel-border-radius: 0 !important;
