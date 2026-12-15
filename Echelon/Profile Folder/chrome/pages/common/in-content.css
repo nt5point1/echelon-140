@@ -297,7 +297,7 @@ input:is([type="checkbox"], [type="radio"]) {
     background: var(--e-check-image, none) !important;
     box-shadow: var(--e-check-shadow, none) !important;
     -moz-context-properties: fill !important;
-    fill: #2292d0 !important;
+    fill: var(--e-check-fill, #2292d0) !important;
 
     &[type="radio"] {
         border-radius: 50% !important;

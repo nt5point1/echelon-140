@@ -233,6 +233,7 @@
 
     &::before {
         content: var(--e-button-label, none) !important;
+        filter: var(--e-button-label-filter, none) !important;
     }
 
     & > img {
@@ -241,6 +242,7 @@
 
     &:not(.badged)::after {
         content: var(--e-button-label-end, none) !important;
+        filter: var(--e-button-label-filter, none) !important;
     }
 }
 
@@ -267,7 +269,7 @@
     width: var(--e-toggle-width, var(--toggle-width)) !important;
     height: var(--e-toggle-height, var(--toggle-height)) !important;
     font: inherit !important;
-    color: #000 !important;
+    color: var(--e-toggle-color, #000) !important;
     border: var(--e-toggle-border, var(--toggle-border-width) solid var(--toggle-border-color)) !important;
     border-color: var(--e-toggle-border-color, var(--toggle-border-color)) !important;
     border-radius: var(--e-toggle-radius, var(--toggle-border-radius)) !important;

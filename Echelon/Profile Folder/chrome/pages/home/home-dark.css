@@ -1,0 +1,178 @@
+/*
+ * Dark homepage. Only applies while the page has "echelon-dark" (see pages/common/darkPages.js).
+ * All colors are in the three blocks below, the rules after them just use them. Newer styles
+ * also use the colors of the older ones, so their blocks only have what is different.
+ */
+/* Firefox 4 - 5 */
+:root[echelon-dark] {
+  --page-bg: #15171a;
+  --page-text: #e9eaec;
+  --link: hsl(207, 85%, 70%);
+  --link-focus: hsl(0, 85%, 72%);
+  --dim-text: hsl(210, 8%, 55%);
+  /* Line and glow under the search box */
+  --glow-line: hsla(210, 10%, 75%, .4);
+  --glow-near: hsla(210, 8%, 70%, .12);
+  --glow-far: hsla(210, 8%, 70%, .07);
+  --field-bg: #0d0f11;
+  --field-text: #fcfcfc;
+  --field-border: #3a3e43;
+  --field-border-focus: hsl(206, 70%, 52%);
+  --button-top: #474b50;
+  --button-bottom: #2f3337;
+  --button-active: #1d2125;
+  --button-border: #000;
+  --button-highlight: hsla(0, 0%, 100%, .14);
+  --button-text: #e9eaec;
+  --snippet-top: #2c3238;
+  --snippet-bottom: #1d2125;
+  --snippet-hover-top: #3a3f45;
+  --snippet-hover-bottom: #292d32;
+  --snippet-active: #0d0f11;
+  --snippet-text: hsl(210, 6%, 82%);
+}
+
+/* Firefox 6 - 28 */
+:root[echelon-dark][echelon-style-2] {
+  --page-light-top: hsla(210, 6%, 80%, .07);
+  --page-light-bottom: hsla(210, 6%, 80%, 0);
+  --field-border-focus: hsla(206, 90%, 58%, .75);
+  --button-top: hsla(210, 6%, 85%, .18);
+  --button-bottom: hsla(210, 6%, 85%, .06);
+  --button-icon: hsl(210, 6%, 75%);
+  --snippet-text: hsl(210, 6%, 78%);
+  /* Bar with the big buttons at the bottom */
+  --launcher-bg: hsla(0, 0%, 0%, .28);
+  --launcher-border: hsla(0, 0%, 0%, .5);
+  --launcher-highlight: hsla(210, 6%, 85%, .06);
+  --launcher-text: hsl(210, 6%, 72%);
+  --launcher-hover-bg: hsla(210, 6%, 85%, .08);
+  --launcher-hover-border: hsla(210, 6%, 85%, .16);
+  --launcher-active-bg: hsla(0, 0%, 0%, .3);
+  --launcher-separator: hsla(210, 6%, 85%, .2);
+}
+
+/* Firefox 29 and up */
+:root[echelon-dark][echelon-style-3] {
+  --page-bg: #1a1c1e;
+  --launcher-bg: hsla(0, 0%, 0%, .16);
+  --launcher-border: hsla(0, 0%, 0%, .35);
+  --launcher-highlight: hsla(0, 0%, 100%, .04);
+}
+
+/* === Every style === */
+/* "html" makes this win over the light page background of Firefox 29 and up */
+html:root[echelon-dark] {
+  color-scheme: dark !important;
+  background-color: var(--page-bg);
+  color: var(--page-text);
+}
+html:root[echelon-dark] a {
+  color: var(--link);
+}
+html:root[echelon-dark] #searchText {
+  background-color: var(--field-bg);
+  color: var(--field-text);
+  border-color: var(--field-border);
+  box-shadow: 0 1px 2px hsla(0, 0%, 0%, 0.3) inset;
+}
+html:root[echelon-dark] #searchText:focus {
+  border-color: var(--field-border-focus);
+}
+html:root[echelon-dark] #searchSubmit {
+  color: var(--button-text);
+}
+html:root[echelon-dark] #snippets {
+  color: var(--snippet-text);
+}
+
+/* === Firefox 4 - 5 === */
+:root[echelon-dark]:not([echelon-style-2]) a:focus {
+  color: var(--link-focus);
+}
+:root[echelon-dark]:not([echelon-style-2]) #searchSubmit {
+  background: linear-gradient(var(--button-top), var(--button-bottom));
+  border-color: var(--button-border);
+  box-shadow: 0 1px 0 var(--button-highlight) inset;
+}
+:root[echelon-dark]:not([echelon-style-2]) #searchSubmit:active {
+  background: var(--button-active);
+  box-shadow: 0 1px 2px hsla(0, 0%, 0%, 0.4) inset;
+}
+:root[echelon-dark]:not([echelon-style-2]) #contentContainer {
+  background-image: radial-gradient(ellipse farthest-side at center top, var(--glow-line), transparent 75%), radial-gradient(ellipse farthest-side at center top, var(--glow-near), transparent), radial-gradient(ellipse farthest-side at center top, var(--glow-far), transparent);
+}
+:root[echelon-dark]:not([echelon-style-2]) #snippets {
+  background: linear-gradient(var(--snippet-top), var(--snippet-bottom));
+  box-shadow: 0 1px 0 var(--button-highlight) inset, 0 -2px 0 hsla(0, 0%, 0%, 0.2) inset, 0 0 0 1px hsla(0, 0%, 0%, 0.45), 0 2px 4px hsla(0, 0%, 0%, 0.4);
+}
+:root[echelon-dark]:not([echelon-style-2]) #snippets:hover {
+  background: linear-gradient(var(--snippet-hover-top), var(--snippet-hover-bottom));
+}
+:root[echelon-dark]:not([echelon-style-2]) #snippets:hover:active {
+  background: var(--snippet-active);
+  box-shadow: 0 2px 3px hsla(0, 0%, 0%, 0.5) inset;
+}
+:root[echelon-dark]:not([echelon-style-2]) #restorePreviousSession {
+  color: var(--page-text);
+}
+:root[echelon-dark]:not([echelon-style-2]) #restorePreviousSession:hover {
+  background: linear-gradient(var(--snippet-hover-top), var(--snippet-hover-bottom));
+  box-shadow: 0 1px 0 var(--button-highlight) inset, 0 0 0 1px hsla(0, 0%, 0%, 0.45), 0 1px 2px hsla(0, 0%, 0%, 0.4);
+}
+:root[echelon-dark]:not([echelon-style-2]) #restorePreviousSession:hover:active {
+  background: var(--snippet-active);
+  box-shadow: 0 1px 3px hsla(0, 0%, 0%, 0.5) inset;
+}
+:root[echelon-dark]:not([echelon-style-2]) #bottomSection {
+  color: var(--dim-text);
+}
+
+/* === Firefox 6 and up === */
+:root[echelon-dark][echelon-style-2]:not([echelon-style-3]) body {
+  background-image: url("chrome://userchrome/content/pages/home/images/firefox-14/noise.png"), linear-gradient(var(--page-light-top), var(--page-light-bottom));
+}
+:root[echelon-dark][echelon-style-2] #searchSubmit {
+  background-image: linear-gradient(var(--button-top), var(--button-bottom));
+  border-color: var(--field-border);
+  box-shadow: 0 1px 0 hsla(0, 0%, 100%, 0.06) inset;
+}
+:root[echelon-dark][echelon-style-2] #launcher {
+  background-color: var(--launcher-bg);
+  border-top-color: var(--launcher-border);
+  box-shadow: 0 1px 0 var(--launcher-highlight) inset;
+}
+:root[echelon-dark][echelon-style-2] .launchButton {
+  color: var(--launcher-text);
+}
+:root[echelon-dark][echelon-style-2] .launchButton:hover {
+  background-color: var(--launcher-hover-bg);
+  border-color: var(--launcher-hover-border);
+}
+:root[echelon-dark][echelon-style-2] .launchButton:hover:active {
+  background-image: none;
+  background-color: var(--launcher-active-bg);
+  box-shadow: 0 1px 2px hsla(0, 0%, 0%, 0.3) inset;
+}
+:root[echelon-dark][echelon-style-2] #restorePreviousSessionSeparator {
+  background-image: linear-gradient(transparent, var(--launcher-separator), transparent);
+  background-position: center;
+}
+:root[echelon-dark][echelon-style-2] body[narrow] #restorePreviousSessionSeparator {
+  background-image: linear-gradient(to right, transparent, var(--launcher-separator), transparent);
+}
+
+/* Firefox 56 has an arrow instead of text on the search button */
+:root[echelon-dark][echelon-style-4] #searchSubmit {
+  background-image: url("chrome://userchrome/content/pages/home/images/firefox-56/search-arrow-go.svg"), linear-gradient(var(--button-top), var(--button-bottom)) !important;
+  fill: var(--button-icon);
+}
+:root[echelon-dark][echelon-style-4] {
+  /* These two are drawn in dark colors */
+}
+:root[echelon-dark][echelon-style-4] #searchLogoContainer,
+:root[echelon-dark][echelon-style-4] #aboutMozilla::before {
+  filter: invert(1);
+}
+
+/*# sourceMappingURL=home-dark.css.map */

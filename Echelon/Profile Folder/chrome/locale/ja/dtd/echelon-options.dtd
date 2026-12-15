@@ -27,6 +27,7 @@
 <!ENTITY general.appearance.os.ten "Windows 10">
 
 <!ENTITY general.appearance.blue "Use Aero blue style">
+<!ENTITY general.appearance.darkPages "Use dark pages with dark themes">
 <!ENTITY general.appearance.homepage "Homepage">
 <!ENTITY general.appearance.override "Override Echelon Presets">
 

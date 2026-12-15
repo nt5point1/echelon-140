@@ -26,6 +26,11 @@ export class EchelonThemeManager
 			PrefUtils.observe(win, "Echelon.Appearance.Style", refresh);
 		}
 
+		if (config?.dark)
+		{
+			this.initDark(config.dark == "always");
+		}
+
 		if (config?.bools && Array.isArray(config.bools))
 		{
 			for (const bool of config.bools)
@@ -35,6 +40,28 @@ export class EchelonThemeManager
 		}
 	}
 	
+	/*
+	 * Sets "echelon-dark" on a page while the browser theme is dark. Unless it is for a page
+	 * that should always follow the theme, the user has to turn dark pages on.
+	 */
+	initDark(always = false)
+	{
+		const pref = "Echelon.Appearance.DarkPages";
+		const win = this.root.ownerDocument.defaultView;
+		const browserWin = win.windowRoot?.ownerGlobal ?? win.browsingContext?.topChromeWindow;
+		const browserRoot = browserWin?.document.documentElement;
+		if (!browserRoot) return;
+
+		const update = () => this.root.toggleAttribute("echelon-dark",
+			(always || PrefUtils.tryGetBoolPref(pref)) && browserRoot.hasAttribute("lwtheme-brighttext"));
+
+		const observer = new browserWin.MutationObserver(update);
+		observer.observe(browserRoot, { attributeFilter: ["lwtheme-brighttext"] });
+		win.addEventListener("unload", () => observer.disconnect(), { once: true });
+		PrefUtils.observe(win, pref, update);
+		update();
+	}
+
 	refreshTheme()
 	{
 		let platform = PrefUtils.tryGetStringPref("Echelon.Appearance.systemStyle");

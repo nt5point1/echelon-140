@@ -1,0 +1,279 @@
+/*
+ * Dark Echelon Options. Only applies while the page has "echelon-dark", which here is
+ * always the case with a dark theme (see initDark in JS/modules/EchelonThemeManager.sys.mjs).
+ * All colors are in the block below.
+ */
+:root[echelon-dark] {
+    --page-bg: #15171a;
+    --page-text: #e9eaec;
+    --heading: #cdced0;
+    --section-title: hsl(210, 8%, 68%);
+    --text-shadow: 0 1px 0 hsla(0, 0%, 0%, .45);
+    --restart-note: hsl(12, 85%, 66%);
+    --link: hsl(207, 85%, 70%);
+
+    /* Sidebar */
+    --tab-text: hsla(210, 6%, 82%, .6);
+    --tab-text-hover: hsl(210, 6%, 88%);
+    --tab-text-selected: hsl(204, 86%, 60%);
+    --tab-hover-edge: hsla(210, 6%, 85%, .15);
+    --sidebar-shade: hsla(0, 0%, 0%, .28);
+    --sidebar-edge: hsla(0, 0%, 0%, .5);
+
+    /* Line under the section titles */
+    --line-light: hsla(210, 6%, 85%, .13);
+    --line-dark: hsla(0, 0%, 0%, .5);
+    --line-glow: hsla(0, 0%, 0%, .22);
+
+    /* Boxes, dropdowns and card names */
+    --box-bg: #1d2125;
+    --box-border: #33373b;
+    --box-highlight: hsla(210, 6%, 85%, .07);
+    --box-title: hsl(210, 8%, 62%);
+    --field-bg: #0d0f11;
+    --field-border: #474b50;
+    --button-top: #474b50;
+    --button-bottom: #2f3337;
+    --button-hover-top: #53585e;
+    --button-hover-bottom: #393d42;
+    --button-border: #000;
+    --menu-bg: #1d2125;
+    --menu-border: #000;
+    --menu-hover: hsla(210, 6%, 80%, .1);
+    --menu-selected: hsla(0, 0%, 0%, .35);
+}
+
+
+/* === Page === */
+
+:root[echelon-dark] {
+    color-scheme: dark !important;
+    color: var(--page-text) !important;
+    text-shadow: var(--text-shadow) !important;
+    background-color: var(--page-bg) !important;
+    background-image: url("chrome://echelon/content/firefox-29/customizableui/background-noise-toolbar.png") !important;
+    background-repeat: repeat !important;
+}
+
+/* Windows 8 and 10 with Firefox 29 and up are flat */
+:root[echelon-dark][echelon-system-style="win8"][echelon-style-6="true"],
+:root[echelon-dark][echelon-system-style="win10"][echelon-style-6="true"] {
+    --text-shadow: none;
+    background-image: none !important;
+}
+
+/* Image themes keep their image at the top */
+:root[echelon-dark][lwtheme-image] {
+    background-image: linear-gradient(to bottom, transparent, var(--page-bg) 75px), var(--lwt-header-image) !important;
+    background-repeat: no-repeat !important;
+}
+
+/* The gray icons are too dark */
+:root[echelon-dark] .header-image,
+:root[echelon-dark] .category:not([selected="true"]) .category-image,
+:root[echelon-dark] .dropdown-marker {
+    filter: brightness(1.7);
+}
+
+
+/* === Sidebar === */
+
+:root[echelon-dark] .options-categories {
+    background-image: linear-gradient(to left, var(--sidebar-edge) 1px, transparent 1px),
+        linear-gradient(to left, var(--sidebar-shade), transparent 12px) !important;
+}
+
+:root[echelon-dark] #options-sections {
+    background-image: linear-gradient(to right, var(--box-highlight) 1px, transparent 1px);
+}
+
+:root[echelon-dark] .category:not([selected="true"]) {
+    color: var(--tab-text);
+}
+
+:root[echelon-dark] .category:not([selected="true"]):hover {
+    color: var(--tab-text-hover);
+    background-image: linear-gradient(to left, var(--tab-hover-edge) 1px, transparent 1px);
+}
+
+:root[echelon-dark] .category[selected="true"] {
+    color: var(--tab-text-selected);
+}
+
+
+/* === Sections === */
+
+:root[echelon-dark] .options-header {
+    color: var(--heading) !important;
+}
+
+:root[echelon-dark] .header {
+    color: var(--section-title);
+    background: radial-gradient(50% 1px at 50% 100%, var(--line-dark) 0%, var(--line-dark) 60%, transparent 100%);
+}
+
+:root[echelon-dark] .section-content,
+:root[echelon-dark] .about-content {
+    background: radial-gradient(50% 1px at 50% 0%, var(--line-light) 0%, var(--line-light) 60%, transparent 100%),
+        radial-gradient(50% 20px at 50% 0%, var(--line-glow) 0%, transparent 100%);
+}
+
+:root[echelon-dark] label[needs-restart-label]::after {
+    color: var(--restart-note);
+}
+
+:root[echelon-dark] checkbox .checkbox-check {
+    background-color: var(--field-bg) !important;
+    border-color: var(--field-border) !important;
+    box-shadow: 0 1px 0 var(--box-highlight), inset 0 1px 1px hsla(0, 0%, 0%, .3);
+}
+
+
+/* === Preset cards === */
+
+:root[echelon-dark] .card-container .card .card-content .content {
+    background-color: transparent;
+    background-image: linear-gradient(var(--button-top), var(--button-bottom));
+    color: var(--page-text);
+}
+
+:root[echelon-dark] .card-container .card::before {
+    border-color: hsla(0, 0%, 0%, .6);
+    box-shadow: inset 0 0 0 1px var(--box-highlight);
+}
+
+:root[echelon-dark] .card-container .card:hover {
+    box-shadow: 0 0 8px hsla(204, 86%, 55%, .45);
+}
+
+:root[echelon-dark] .card-container .card:hover:active {
+    box-shadow: none;
+}
+
+
+/* === Dropdowns === */
+
+:root[echelon-dark] .menulist {
+    background-color: transparent;
+    background-image: linear-gradient(var(--button-top), var(--button-bottom));
+    border-color: var(--button-border);
+    box-shadow: 0 1px var(--box-highlight) inset, 0 1px 0 var(--box-highlight);
+}
+
+:root[echelon-dark] .menulist:hover {
+    background-image: linear-gradient(var(--button-hover-top), var(--button-hover-bottom));
+}
+
+:root[echelon-dark] .menulist[open] {
+    background-image: linear-gradient(var(--button-bottom), var(--button-bottom));
+}
+
+:root[echelon-dark] .menulist > label {
+    color: var(--page-text);
+    text-shadow: var(--text-shadow);
+}
+
+/* The arrow is an image of a light box */
+:root[echelon-dark] .menulist .list-arrow-image {
+    filter: brightness(.22);
+}
+
+:root[echelon-dark] .menulist .list-container {
+    background-color: var(--menu-bg) !important;
+    border-color: var(--menu-border) !important;
+    box-shadow: 0 0 0 1px var(--box-highlight) inset, 0 2px 8px hsla(0, 0%, 0%, .5) !important;
+}
+
+:root[echelon-dark] .menulist .list-container .item {
+    color: var(--page-text) !important;
+    text-shadow: var(--text-shadow) !important;
+}
+
+:root[echelon-dark] .menulist .list-container .item:hover {
+    background-image: none !important;
+    background-color: var(--menu-hover) !important;
+    border-color: var(--box-border) !important;
+    box-shadow: none !important;
+}
+
+:root[echelon-dark] .menulist .list-container .item:hover:active,
+:root[echelon-dark] .menulist .list-container .item[selected] {
+    background-image: none !important;
+    background-color: var(--menu-selected) !important;
+    border-color: var(--menu-border) !important;
+    box-shadow: none !important;
+}
+
+
+/* === About === */
+
+:root[echelon-dark] .about-header {
+    border-block-end-color: var(--box-border);
+}
+
+:root[echelon-dark] .about-section-content {
+    background-color: var(--box-bg);
+    border-color: var(--box-border);
+    box-shadow: 0 1px 4px hsla(0, 0%, 0%, .25);
+}
+
+:root[echelon-dark] .about-section {
+    border-color: var(--box-border) !important;
+    box-shadow: inset 0 1px 0 var(--box-highlight);
+}
+
+:root[echelon-dark] .about-section-header {
+    color: var(--box-title);
+}
+
+:root[echelon-dark] .about-content-header-text {
+    color: var(--page-text);
+    text-shadow: var(--text-shadow);
+}
+
+/* The little tabs on top of the boxes */
+:root[echelon-dark] .about-content-header-background-middle {
+    background-color: var(--box-bg);
+    background-image: linear-gradient(var(--box-border) 1px, transparent 1px);
+}
+
+:root[echelon-dark] .about-content-header-background-left::before,
+:root[echelon-dark] .about-content-header-background-right::before {
+    background-color: var(--box-bg);
+    background-image: none;
+}
+
+:root[echelon-dark] .about-content-header-background-left::after,
+:root[echelon-dark] .about-content-header-background-right::after {
+    filter: brightness(.36);
+}
+
+:root[echelon-dark] .credits-person {
+    color: var(--page-text);
+}
+
+:root[echelon-dark] a.credits-person {
+    color: var(--link);
+}
+
+
+/* === "Restart your browser" message === */
+
+:root[echelon-dark] .modal-container .modal {
+    background-color: var(--menu-bg);
+}
+
+:root[echelon-dark] .modal-container .page-header h2,
+:root[echelon-dark] .modal-container .header-description {
+    color: var(--page-text);
+    text-shadow: var(--text-shadow);
+}
+
+:root[echelon-dark] .modal-container .page-footer {
+    background: hsla(0, 0%, 0%, .2);
+    box-shadow: inset 0 1px 0 var(--box-highlight);
+}
+
+:root[echelon-dark] .modal-container .page-footer .page-footer-button {
+    box-shadow: inset 0 1px 0 hsla(0, 0%, 100%, .2);
+}

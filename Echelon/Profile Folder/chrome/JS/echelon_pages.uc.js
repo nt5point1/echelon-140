@@ -51,6 +51,6 @@
     window.addEventListener("DOMContentLoaded", (e) => {
         const url = e.target.documentURI?.split(/[?#]/)[0];
         if (url == "about:preferences" || url == "about:addons")
-            new EchelonThemeManager().init(e.target.documentElement, { style: true });
+            new EchelonThemeManager().init(e.target.documentElement, { style: true, dark: true });
     }, true);
 }

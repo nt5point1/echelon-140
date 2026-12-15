@@ -14,6 +14,7 @@ g_themeManager.init(
     document.documentElement,
     {
         style: true,
+        dark: "always",
         bools: [
             "Echelon.Appearance.Blue",
             "Echelon.Appearance.NewLogo"
