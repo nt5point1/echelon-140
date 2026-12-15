@@ -87,6 +87,7 @@
     }
 
     & .more-options-button {
+        flex-shrink: 0 !important;
         --e-button-width: auto;
         --e-button-padding: 0 8px;
     }
@@ -96,8 +97,7 @@
         --e-toggle-off: "Enable";
         --e-toggle-on: "Disable";
         --e-toggle-width: 70px;
-        --e-toggle-height: var(--button-min-height);
-        --e-toggle-font: message-box;
+        --e-toggle-height: 24px;
         --e-toggle-border: var(--e-button-border, var(--button-border));
         --e-toggle-border-color: var(--e-button-border-color, var(--button-border-color));
         --e-toggle-border-color-hover: var(--e-button-border-color-hover, var(--button-border-color-hover));
@@ -119,6 +119,7 @@
     }
 
     & :is(.extension-enable-button, .theme-enable-button, .addon-name-container .more-options-button) {
+        --button-font-size-small: 1em !important;
         --button-min-height: 22px !important;
         --button-padding: 0 8px !important;
         min-width: 70px !important;
@@ -220,7 +221,7 @@
 
     & :is(.extension-enable-button, .theme-enable-button, .addon-name-container .more-options-button) {
         --button-min-height: 28px !important;
-        --e-toggle-width: 60px;
+        --e-toggle-width: 70px;
         min-width: 0 !important;
     }
 }
@@ -243,7 +244,7 @@
     }
 }
 
-.button-background:is([type~="icon"], [type~="ghost"]):not(.labelled) {
+.button-background:not(.labelled):is([type~="icon"], :has(> img)) {
     width: var(--e-button-width, var(--button-size-icon)) !important;
     padding: var(--e-button-padding, var(--button-padding-icon)) !important;
 
@@ -265,7 +266,7 @@
 .toggle-button {
     width: var(--e-toggle-width, var(--toggle-width)) !important;
     height: var(--e-toggle-height, var(--toggle-height)) !important;
-    font: var(--e-toggle-font, inherit) !important;
+    font: inherit !important;
     color: #000 !important;
     border: var(--e-toggle-border, var(--toggle-border-width) solid var(--toggle-border-color)) !important;
     border-color: var(--e-toggle-border-color, var(--toggle-border-color)) !important;
