@@ -623,11 +623,13 @@ window {
   z-index: 0 !important;
 }
 #TabsToolbar .tabbrowser-tab:not([pinned]) {
-  max-width: var(--tab-max-width) !important;
   margin-inline: 0 !important;
 }
-#TabsToolbar .tabbrowser-tab:not([pinned])[visuallyselected] {
+#TabsToolbar .tabbrowser-tab:not([pinned])[visuallyselected]:not([dragtarget]) {
   position: relative !important;
+}
+#TabsToolbar .tabbrowser-tab:not([pinned], :where([movingtab] *)) {
+  max-width: var(--tab-max-width) !important;
 }
 #TabsToolbar .tabbrowser-tab:not([pinned], [fadein]) {
   max-width: 0.1px !important;
@@ -636,6 +638,9 @@ window {
 }
 #TabsToolbar .tabbrowser-tab[visuallyselected] {
   z-index: 2 !important;
+}
+#TabsToolbar .tabbrowser-tab[dragtarget] {
+  z-index: 3 !important;
 }
 #TabsToolbar .tabbrowser-tab .tab-content {
   padding: 0 var(--tab-inline-padding) !important;
@@ -5355,7 +5360,11 @@ xul|dialog[inbrowserwindow] {
 }
 :root[echelon-style-6] #TabsToolbar .tabbrowser-tab:not([pinned]) {
   min-width: 100px !important;
+}
+:root[echelon-style-6] #TabsToolbar .tabbrowser-tab:not([pinned]):not(:where([movingtab] *)) {
   max-width: var(--tab-max-width) !important;
+}
+:root[echelon-style-6] #TabsToolbar .tabbrowser-tab:not([pinned]):not([dragtarget]) {
   width: 0 !important;
 }
 :root[echelon-style-6] #TabsToolbar .tabbrowser-tab:not([pinned]):not([fadein]) {
