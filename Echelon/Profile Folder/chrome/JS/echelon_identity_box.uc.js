@@ -155,6 +155,11 @@ let lang = Services.locale.requestedLocale;
             }
         }
 
+        // Firefox's own pages only show the brand name and the "secure page" text.
+        let isChrome = !!gIdentityHandler._isSecureInternalUI;
+        $("identity-popup-encryption").hidden = isChrome;
+        $("echelon-identity-footer").hidden = isChrome;
+
         if (gIdentityHandler._isSecureInternalUI)
         {
             $("identity-popup-brandName").setAttribute("value", BrandUtils.getBrandingKey("brandShortName"));
