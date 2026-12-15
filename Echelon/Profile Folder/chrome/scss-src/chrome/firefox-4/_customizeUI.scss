@@ -131,6 +131,8 @@
     }
 
     #customization-content-container {
+        // Dark themes give the toolbox white text, which the palette items inherit.
+        color: black !important;
         background-color: white !important; //lwtheme causes ts to be transparent
         grid-area: 1 / 1 / 2 / 2 !important;
     }

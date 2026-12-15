@@ -11,6 +11,59 @@ xul|dialog[inbrowserwindow] {
 	}
 }
 
+// Subdialogs inherit the browser's preferred scheme, not its lwtheme attributes.
+@media (prefers-color-scheme: dark) {
+    :root[dialogroot] {
+        --background-color-canvas: #1d2125 !important;
+        --text-color: #e9eaec !important;
+        --text-color-deemphasized: #c3c6ca !important;
+        --focus-outline-color: hsl(206, 70%, 52%) !important;
+
+        // The dialog buttons live in a shadow tree and inherit these tokens.
+        --button-text-color: var(--text-color) !important;
+        --button-background-color: #383c40 !important;
+        --button-background-color-hover: #474b50 !important;
+        --button-background-color-active: #2c3238 !important;
+        --button-text-color-primary: #fff !important;
+        --button-background-color-primary: hsl(207, 55%, 40%) !important;
+        --button-background-color-primary-hover: hsl(207, 55%, 44%) !important;
+        --button-background-color-primary-active: hsl(207, 55%, 32%) !important;
+
+        &,
+        & * {
+            color-scheme: dark !important;
+        }
+
+        #commonDialog {
+            input {
+                appearance: none !important;
+                background-color: #0d0f11 !important;
+                border-color: #53575c !important;
+                color: var(--text-color) !important;
+            }
+
+            checkbox,
+            .checkbox-check {
+                appearance: none !important;
+            }
+
+            .checkbox-check {
+                width: 14px;
+                height: 14px;
+                background-color: #0d0f11;
+                border: 1px solid #878c92;
+                border-radius: 2px;
+            }
+
+            checkbox[checked] .checkbox-check {
+                -moz-context-properties: fill;
+                fill: #fff;
+                background: var(--button-background-color-primary) url("chrome://global/skin/icons/check.svg") center / contain no-repeat;
+            }
+        }
+    }
+}
+
 /* commonDialog icons */
 .message-icon {
     list-style-image: url("chrome://echelon/content/firefox-4/icons/information-32.png") !important;

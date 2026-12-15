@@ -1,10 +1,8 @@
-// Dark bookmark dialog, site information popup, Australis menu panel and the panel of
-// toolbar buttons like History, for any dark theme.
-
-#identity-popup,
-#editBookmarkPanel,
-#customizationui-widget-panel,
-#PanelUI-popup {
+// Match the arrow panels themselves, including panels created on demand, the address bar results,
+// and the menu panel of customize mode while it is dark (see _darkcustomize.scss).
+#urlbar .urlbarView,
+panel[type="arrow"],
+&[echelon-appearance-darkpages] #customization-panel-container {
     --echelon-panel-background: #1d2125;
     --echelon-panel-border: #3a3e43;
     --echelon-panel-text: #e9eaec;
@@ -31,12 +29,106 @@
     --arrowpanel-dimmed-further: var(--echelon-panel-active) !important;
     --arrowpanel-dimmed-even-further: var(--echelon-panel-active) !important;
     --panel-separator-color: var(--echelon-panel-separator) !important;
+    --button-text-color-ghost: var(--echelon-panel-text) !important;
+    --button-text-color-ghost-hover: var(--echelon-panel-text) !important;
+    --button-text-color-ghost-active: var(--echelon-panel-text) !important;
+    --button-background-color-ghost-hover: var(--echelon-panel-hover) !important;
+    --button-background-color-ghost-active: var(--echelon-panel-active) !important;
+
+    color: var(--echelon-panel-text) !important;
+
+    panelview > toolbarseparator,
+    .panel-subview-body > toolbarseparator {
+        appearance: none !important;
+        color: var(--echelon-panel-separator) !important;
+    }
 
     // native/_controls.scss makes every single element light
     &,
     & * {
         color-scheme: dark !important;
         accent-color: var(--echelon-panel-accent) !important;
+    }
+}
+
+// The border shorthand on :root otherwise resolves ThreeDShadow before inheritance.
+&:not([echelon-system-style="winxp"]) panel[type="arrow"],
+&[echelon-style-6] panel[type="arrow"] {
+    --arrowpanel-border: 1px solid var(--echelon-panel-border) !important;
+}
+
+#unified-extensions-panel {
+    .unified-extensions-item-message,
+    #unified-extensions-empty-state description {
+        color: hsl(210, 8%, 72%) !important;
+    }
+
+    #unified-extensions-manage-extensions:not(:hover, :active) {
+        background-color: var(--echelon-panel-footer) !important;
+    }
+}
+
+panel[type="arrow"] popupnotification {
+    --button-background-color-primary: var(--echelon-panel-selected) !important;
+    --button-background-color-primary-hover: hsl(207, 55%, 44%) !important;
+    --button-background-color-primary-active: hsl(207, 55%, 34%) !important;
+    --button-text-color-primary: white !important;
+    --button-text-color-primary-hover: white !important;
+    --button-text-color-primary-active: white !important;
+
+    .popup-notification-closebutton:not(:hover) {
+        filter: invert(1) !important;
+    }
+}
+
+#urlbar .urlbarView {
+    background-color: var(--echelon-panel-background) !important;
+    border-color: var(--echelon-panel-border) !important;
+    color: var(--echelon-panel-text) !important;
+
+    .urlbarView-row {
+        border-top-color: var(--echelon-panel-separator) !important;
+
+        &:not([selected]) .urlbarView-url {
+            color: #80c4ff !important;
+        }
+
+        .urlbarView-action,
+        .urlbarView-title-separator {
+            color: inherit !important;
+        }
+    }
+
+    .search-panel-header,
+    .search-panel-input-value,
+    .searchbar-engine-one-off-item {
+        color: var(--echelon-panel-text) !important;
+    }
+}
+
+// Firefox 56 paints the highlight on the inner row instead.
+&[echelon-style-7] #urlbar .urlbarView {
+    --urlbarView-highlight-color: var(--echelon-panel-text) !important;
+    --urlbarView-highlight-background: var(--echelon-panel-selected) !important;
+    --urlbarView-hover-background: var(--echelon-panel-hover) !important;
+    --urlbarView-hover-border-color: var(--echelon-panel-border) !important;
+
+    .urlbarView-favicon[src="chrome://global/skin/icons/search-glass.svg"],
+    .urlbarView-favicon[src="chrome://browser/skin/history.svg"] {
+        fill: currentColor !important;
+    }
+}
+
+&:not([echelon-style-7]) #urlbar .urlbarView-row {
+    &[row-selectable]:not([selected]):hover,
+    &[selected] {
+        background: var(--echelon-panel-hover) !important;
+        color: var(--echelon-panel-text) !important;
+        outline-color: var(--echelon-panel-border) !important;
+    }
+
+    &[selected] {
+        background-color: var(--echelon-panel-selected) !important;
     }
 }
 
@@ -126,9 +218,8 @@
 }
 
 #customizationui-widget-panel,
-#PanelUI-popup {
-    color: var(--echelon-panel-text) !important;
-
+#PanelUI-popup,
+&[echelon-appearance-darkpages] #customization-panel-container {
     :is(toolbarbutton, .subviewbutton, menuitem, menu):not([panel-multiview-anchor="true"]) {
         color: inherit !important;
     }
@@ -183,7 +274,8 @@
 // Firefox 4 to 8 with Aero blue: a glass frame around the panel.
 // _darkpanels.uc.scss has the same selector for the arrow, change both together.
 @media all and not (-moz-windows-classic) {
-    &[echelon-appearance-blue]:not([echelon-system-style="winxp"], [echelon-style-4]) :is(#identity-popup, #editBookmarkPanel, #customizationui-widget-panel, #PanelUI-popup) {
+    &[echelon-appearance-blue]:not([echelon-system-style="winxp"], [echelon-style-4]) panel[type="arrow"] {
+        --arrowpanel-border: none !important;
         --arrowpanel-background: linear-gradient(hsla(210, 6%, 75%, .5), hsla(210, 8%, 65%, .3) 20px, hsla(210, 8%, 60%, .22) 39px, transparent 41px), hsla(210, 8%, 20%, .85) !important;
         --arrowpanel-echelon-shadow: 0 0 0 1px hsla(210, 6%, 85%, .3) inset, 0 0 0 1px hsla(0, 0%, 0%, .75), 0 1px 3px 2px hsla(0, 0%, 0%, .65) !important;
         --arrowpanel-inner-background: var(--echelon-panel-background) !important;

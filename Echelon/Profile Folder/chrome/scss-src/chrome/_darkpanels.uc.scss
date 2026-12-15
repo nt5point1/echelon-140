@@ -13,7 +13,7 @@
 // Firefox 4 to 8 with Aero blue: the arrow is an image.
 // Same selector as the glass frame in _darkpanels.scss, change both together.
 @media all and not (-moz-windows-classic) {
-    &[echelon-appearance-blue]:not([echelon-system-style="winxp"], [echelon-style-4]) :is(#identity-popup, #editBookmarkPanel, #customizationui-widget-panel, #PanelUI-popup)::part(arrow) {
+    &[echelon-appearance-blue]:not([echelon-system-style="winxp"], [echelon-style-4]) panel[type="arrow"]::part(arrow) {
         filter: brightness(.45) !important;
     }
 }

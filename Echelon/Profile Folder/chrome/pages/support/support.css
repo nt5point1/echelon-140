@@ -2,6 +2,58 @@
     :root {
         font: message-box !important;
         color-scheme: light !important;
+        --support-box: #f0f0f0;
+        --support-border: #a0a0a0;
+        --support-text: #000;
+        --support-link: #06c;
+        --support-button: linear-gradient(#f2f2f2, #ebebeb 49%, #ddd 51%, #cfcfcf);
+        --support-button-hover: linear-gradient(#eaf6fd, #d9f0fc 49%, #bee6fd 51%, #a7d9f5);
+        --support-button-active: linear-gradient(#c4e5f6, #98d1ef);
+        --support-button-border: #707070;
+        --support-button-border-hover: #3c7fb1;
+        --support-button-shine: inset 0 0 0 1px hsla(0, 0%, 100%, .8);
+    }
+
+    @media (prefers-color-scheme: dark) and -moz-pref("Echelon.Appearance.DarkPages") {
+        :root {
+            color-scheme: dark !important;
+            --support-box: #1d2125;
+            --support-border: #3a3e43;
+            --support-text: #e9eaec;
+            --support-link: hsl(207, 85%, 70%);
+            --support-button: linear-gradient(#53575c, #43474c 49%, #383c40 51%, #33373b);
+            --support-button-hover: linear-gradient(#63686e, #53585e 49%, #474b50 51%, #414549);
+            --support-button-active: linear-gradient(#1d2125, #2c3238);
+            --support-button-border: #000;
+            --support-button-border-hover: #000;
+            --support-button-shine: inset 0 0 0 1px hsla(210, 6%, 88%, .12);
+        }
+
+        :root, body {
+            background: #15171a !important;
+            color: var(--support-text) !important;
+        }
+
+        hr {
+            border-color: var(--support-border) !important;
+        }
+
+        /* about:support colors codec rows and status cells separately from the table. */
+        #codec-table {
+            --codec-text-name-even: var(--support-box);
+            --codec-text-name-odd: #252a30;
+            --codec-text-other: var(--support-text);
+            --codec-text-supported: #b3ffe3;
+            --codec-text-unsupported: #ffdfe7;
+            --codec-bg-supported-even: #18362e;
+            --codec-bg-supported-odd: #204339;
+            --codec-bg-unsupported-even: #40272d;
+            --codec-bg-unsupported-odd: #4a3037;
+        }
+
+        button:focus-visible {
+            outline: 2px solid var(--support-link) !important;
+        }
     }
 
     body {
@@ -12,16 +64,32 @@
     }
 
     a {
-        color: #06c !important;
+        color: var(--support-link) !important;
     }
 
+    /* Draw the error pages' glossy buttons without native Windows colors. */
     button {
         all: revert !important;
-        appearance: button !important;
+        appearance: none !important;
+        color: var(--support-text) !important;
+        background: var(--support-button) padding-box !important;
+        border: 1px solid var(--support-button-border) !important;
+        border-radius: 3px !important;
+        box-shadow: var(--support-button-shine) !important;
         font-size: 13px !important;
         font-family: "MS Shell Dlg", sans-serif !important;
         min-height: 24px !important;
         padding-inline: 10px !important;
+    }
+
+    button:hover {
+        background-image: var(--support-button-hover) !important;
+        border-color: var(--support-button-border-hover) !important;
+    }
+
+    button:hover:active {
+        background-image: var(--support-button-active) !important;
+        box-shadow: none !important;
     }
 
     h1 {
@@ -33,21 +101,18 @@
         font-weight: revert !important;
     }
 
-    .action-box {
-        background-color: #F0F0F0 !important;
-        border: 1px solid #A0A0A0 !important;
+    .action-box, table {
+        background-color: var(--support-box) !important;
+        border: 1px solid var(--support-border) !important;
         border-radius: 0 !important;
     }
 
     table {
-        background-color: #F0F0F0 !important;
-        color: #000 !important;
-        border: 1px solid #A0A0A0 !important;
-        border-radius: 0 !important;
+        color: var(--support-text) !important;
     }
 
     th, td {
-        border: 1px dotted #A0A0A0 !important;
+        border: 1px dotted var(--support-border) !important;
         padding: 3px !important;
     }
 

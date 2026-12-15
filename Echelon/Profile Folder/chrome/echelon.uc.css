@@ -542,7 +542,7 @@ panelview {
   background-color: var(--echelon-panel-selected) !important;
 }
 @media all and not (-moz-windows-classic) {
-  :root[lwtheme-brighttext][echelon-appearance-blue]:not([echelon-system-style=winxp], [echelon-style-4]) :is(#identity-popup, #editBookmarkPanel, #customizationui-widget-panel, #PanelUI-popup)::part(arrow) {
+  :root[lwtheme-brighttext][echelon-appearance-blue]:not([echelon-system-style=winxp], [echelon-style-4]) panel[type=arrow]::part(arrow) {
     filter: brightness(0.45) !important;
   }
 }

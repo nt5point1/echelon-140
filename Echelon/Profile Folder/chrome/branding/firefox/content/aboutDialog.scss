@@ -3,6 +3,8 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 :root {
+    background-color: #F0F0F0;
+
     &:not([echelon-style-5][echelon-appearance-newlogo="true"]) {
         margin-bottom: 10px;
         min-width: 600px !important;
@@ -33,7 +35,7 @@
 }
 
 .text-link {
-    color: link !important;
+    color: #0066CC !important;
 
     text-decoration: none;
 
@@ -50,7 +52,8 @@
 }
 
 #bottomBox {
-    background-color: -moz-Dialog;
+    background-color: #F0F0F0;
+    color: #222222;
     padding: 15px 10px 0;
 }
 

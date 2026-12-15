@@ -2,5 +2,7 @@
 @import url("pages/preferences/preferences.css");
 @import url("pages/addons/addons.css");
 @import url("pages/common/in-content-dark.css");
-@import url("pages/support/support.css");
-@import url("chrome://userchrome/content/pages/errors/errors.css") supports(transition-behavior: allow-discrete); /* chrome:// because it uses -moz-pref(), which 128 does not have */
+/* -moz-pref() needs chrome:// sheets and Firefox 129 or later. Keep the light support pages on 128. */
+@import url("pages/support/support.css") supports(not (transition-behavior: allow-discrete));
+@import url("chrome://userchrome/content/pages/support/support.css") supports(transition-behavior: allow-discrete);
+@import url("chrome://userchrome/content/pages/errors/errors.css") supports(transition-behavior: allow-discrete);

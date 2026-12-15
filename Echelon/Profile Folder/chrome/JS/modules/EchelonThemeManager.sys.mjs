@@ -39,7 +39,7 @@ export class EchelonThemeManager
 			}
 		}
 	}
-	
+
 	/*
 	 * Sets "echelon-dark" on a page while the browser theme is dark. Unless it is for a page
 	 * that should always follow the theme, the user has to turn dark pages on.

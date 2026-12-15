@@ -46,6 +46,11 @@
 	@import "darkpanels";
 }
 
+/* ::::: Dark customize mode (any dark theme, with dark pages) ::::: */
+:root[lwtheme-brighttext][echelon-appearance-darkpages] {
+	@import "darkcustomize";
+}
+
 /* ::::: Echelon Branding ::::: */
 @import "chrome://branding/content/branding.css";
 
