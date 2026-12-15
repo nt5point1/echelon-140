@@ -1,5 +1,6 @@
 const { EchelonThemeManager } = ChromeUtils.importESModule("chrome://modules/content/EchelonThemeManager.sys.mjs");
 const { PrefUtils } = ChromeUtils.importESModule("chrome://userscripts/content/echelon_utils.sys.mjs");
+const { ToolbarLayoutManager } = ChromeUtils.importESModule("chrome://modules/content/ToolbarLayoutManager.sys.mjs");
 
 let currentPage = 1; // Default to the first page
 let pageStack = [];
@@ -77,6 +78,8 @@ const gPrefHandler = {
         switch (event.type)
         {
             case "CheckboxStateChange":
+                if (!event.target.hasAttribute("preference"))
+                    break;
                 Services.prefs.setBoolPref(
                     event.target.getAttribute("preference"),
                     event.target.checked
@@ -328,11 +331,29 @@ for (const i of Object.keys(ThemeUtils.sysStylePreset)) {
 
 gPrefHandler.init();
 
+// On the last page, as in Echelon 1
+document.querySelector("#page3 .page-content").appendChild(MozXULElement.parseXULToFragment(`
+    <checkbox id="reset-layout" label="Refresh toolbox layout (recommended)" checked="true" />
+`));
+
 document.querySelector(".echelon-wizard-titlebar-close").addEventListener("click",  function () {
     callMain("resetEchelonWizard");
 });
 
 document.querySelector(".echelon-wizard-finish-button").addEventListener("click", function () {
+    if (document.getElementById("reset-layout").checked)
+    {
+        try
+        {
+            ToolbarLayoutManager.applyDefaultLayout(getMainWindow());
+        }
+        catch (e)
+        {
+            // Not worth keeping the user stuck in the wizard
+            console.error("Echelon wizard: could not refresh the toolbar layout", e);
+        }
+    }
+
     PrefUtils.trySetBoolPref("Echelon.parameter.isFirstRunFinished", true);
     callMain("hideEchelonWizard");
 });

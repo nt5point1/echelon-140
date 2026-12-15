@@ -8,6 +8,8 @@
 let g_echelonLayoutManager;
 	
 {
+	const { ToolbarLayoutManager } = ChromeUtils.importESModule("chrome://modules/content/ToolbarLayoutManager.sys.mjs");
+
 	class LayoutManager
 	{
 		urlbarEl = null;
@@ -18,6 +20,7 @@ let g_echelonLayoutManager;
 			let toolboxRoot = await waitForElement("#navigator-toolbox");
 			toolboxRoot.addEventListener("customizationchange", this);
 			toolboxRoot.addEventListener("aftercustomization", this);
+			toolboxRoot.addEventListener("customizationstarting", this);
 			this.getFogPositionalValues();
 			this.initURLBarWidth();
 			this.refreshToolboxLayout();
@@ -207,6 +210,10 @@ let g_echelonLayoutManager;
 		{
 			switch (event.type)
 			{
+				// "Restore Defaults" is only available in customize mode.
+				case "customizationstarting":
+					ToolbarLayoutManager.updateDefaults(window);
+					break;
 				case "aftercustomization":
 				case "customizationchange":
 					this.refreshToolboxLayout();

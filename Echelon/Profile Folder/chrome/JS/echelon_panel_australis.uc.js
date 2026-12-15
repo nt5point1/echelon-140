@@ -10,6 +10,7 @@ var g_echelonAustralisPanel;
 {
 
 var { PrefUtils, BrandUtils, renderElement } = ChromeUtils.importESModule("chrome://userscripts/content/echelon_utils.sys.mjs");
+var { PANEL_LAYOUT } = ChromeUtils.importESModule("chrome://modules/content/ToolbarLayoutManager.sys.mjs");
 renderElement = renderElement.bind(window);
 
 ChromeUtils.defineESModuleGetters(window, {
@@ -58,22 +59,6 @@ function str(l10nId, ...extra)
         return "<" + l10nId + ">";
     }
 }
-
-const DEFAULT_PANEL_LAYOUT = [
-    "edit-controls",
-    "zoom-controls",
-    "new-window-button",
-    "privatebrowsing-button",
-    "save-page-button",
-    "print-button",
-    "history-panelmenu",
-    "fullscreen-button",
-    "find-button",
-    "preferences-button",
-    "echelon-button",
-    "add-ons-button",
-    "developer-button"
-];
 
 function getScrollbarWidth()
 {
@@ -519,7 +504,7 @@ class AustralisPanelController
     {
         CustomizableUI.beginBatchUpdate();
 
-        for (const widgetId of DEFAULT_PANEL_LAYOUT)
+        for (const widgetId of PANEL_LAYOUT)
         {
             CustomizableUI.addWidgetToArea(widgetId, "PanelUI-contents");
         }
