@@ -14,6 +14,11 @@
 
 &[lwtheme-brighttext] {
     --toolbarbutton-icon-fill: var(--toolbarbutton-icon-fill-inverted) !important;
+
+    // The palette of customize mode is a white page unless dark pages are on.
+    &:not([echelon-appearance-darkpages]) toolbarpaletteitem[place="palette"] {
+        --toolbarbutton-icon-fill: rgb(121, 124, 128) !important;
+    }
 }
 
 @include toolbar-icons((    

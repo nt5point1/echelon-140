@@ -22,11 +22,13 @@
 
 <!ENTITY general.appearance.os "System Style">
 <!ENTITY general.appearance.os.default "Default">
+<!ENTITY general.appearance.os.vistaSeven "Windows Vista/7">
 <!ENTITY general.appearance.os.xp "Windows XP">
 <!ENTITY general.appearance.os.eight "Windows 8">
 <!ENTITY general.appearance.os.ten "Windows 10">
 
 <!ENTITY general.appearance.blue "Use Aero blue style">
+<!ENTITY general.appearance.darkPages "Use dark pages with dark themes">
 <!ENTITY general.appearance.homepage "Homepage">
 <!ENTITY general.appearance.override "Override Echelon Presets">
 
@@ -41,12 +43,16 @@
 <!ENTITY behavior.branding.nightly "Nightly">
 <!ENTITY behavior.branding.newlogo "Use new Browser Logo">
 
+<!ENTITY behavior.appmenuTint.header "App Menu Button">
+<!ENTITY behavior.appmenuTint.enabled "Use a custom button color">
+<!ENTITY behavior.appmenuTint.color "Button color">
+
 <!ENTITY behavior.appearance.tabsOnTop "Tabs on Top">
 <!ENTITY behavior.appearance.hideTabManager "Show Tab Manager">
-<!ENTITY behavior.appearance.hideAddons "Hide unified extensions button (not recomended)">
 <!ENTITY behavior.appearance.hideToolbar "Hide Toolbars on Browser Pages">
 
 <!ENTITY behavior.homepage.disableSnippets "Disable custom homepage snippets">
+<!ENTITY behavior.homepage.modernTopSitesRows "Allow up to 4 Top Sites rows (Firefox 57 homepage)">
 
 <!ENTITY nativeControls.text "Native Controls">
 

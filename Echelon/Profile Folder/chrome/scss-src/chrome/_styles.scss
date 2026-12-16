@@ -36,5 +36,23 @@
 	@import "firefox-56/style";
 }
 
+/* ::::: Dark theme (Firefox 4 to 29, Firefox 56 has its own compact theme) ::::: */
+:root[default-dark-theme]:not([echelon-style-7]) {
+	@import "darkmode";
+}
+
+/* ::::: Dark popups (any dark theme) ::::: */
+:root[lwtheme-brighttext] {
+	@import "darkpanels";
+}
+
+/* ::::: Dark customize mode (any dark theme, with dark pages) ::::: */
+:root[lwtheme-brighttext][echelon-appearance-darkpages] {
+	@import "darkcustomize";
+}
+
 /* ::::: Echelon Branding ::::: */
 @import "chrome://branding/content/branding.css";
+
+/* ::::: Browser version compatibility ::::: */
+@import "compat";

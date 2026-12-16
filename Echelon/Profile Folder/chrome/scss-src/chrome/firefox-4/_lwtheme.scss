@@ -5,9 +5,10 @@
     }
 
     #navigator-toolbox {
+        background-color: var(--lwt-accent-color) !important;
         background-image: var(--lwt-additional-images) !important;
-        background-repeat: no-repeat, var(--lwt-background-tiling) !important;
-        background-position: right top, var(--lwt-background-alignment) !important;
+        background-repeat: var(--lwt-background-tiling, no-repeat) !important;
+        background-position: var(--lwt-background-alignment, right top) !important;
 
         border-top: 0 !important;
         box-shadow: none !important;

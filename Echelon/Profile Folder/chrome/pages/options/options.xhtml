@@ -4,6 +4,7 @@
 <?xml-stylesheet href="chrome://global/content/xul.css" type="text/css"?>
 <?xml-stylesheet href="chrome://userchrome/content/framework/apathum/styles/style.css" type="text/css"?>
 <?xml-stylesheet href="chrome://userchrome/content/pages/options/styles.css" type="text/css"?>
+<?xml-stylesheet href="chrome://userchrome/content/pages/options/options-dark.css" type="text/css"?>
 
 <!DOCTYPE window SYSTEM "chrome://echelon/locale/dtd/echelon-options.dtd">
 
@@ -16,10 +17,6 @@
 	<head>
 		<html:link rel="shortcut icon" href="chrome://userchrome/content/pages/options/images/icon.png"/>
 	</head>
-
-	<script>
-		var { AppConstants } = ChromeUtils.importESModule("resource://gre/modules/AppConstants.sys.mjs");
-	</script>
 
 	<html:body>
 		<vbox class="modal-container" hidden="true">
@@ -99,10 +96,11 @@
 										</echelon-menulist>
 									</hbox>
 									<checkbox label="&general.appearance.blue;" preference="Echelon.Appearance.Blue"/>
+									<checkbox label="&general.appearance.darkPages;" preference="Echelon.Appearance.DarkPages"/>
 								</vbox>
 							</vbox>
 							<vbox class="content-section">
-								<label class="header" value="&general.appearance.presets;" needs-restart-label="&requires.restart;" />
+								<label class="header" value="&general.appearance.presets;" />
 								<vbox class="section-content">
 									<radiogroup preference="Echelon.Appearance.Preset" class="card-container" id="preset-container" flex="1">
 
@@ -167,11 +165,20 @@
 								</vbox>
 							</vbox>
 							<vbox class="content-section">
+								<label class="header" value="&behavior.appmenuTint.header;" />
+								<vbox class="section-content">
+									<checkbox label="&behavior.appmenuTint.enabled;" preference="Echelon.Appearance.AppmenuTint.Enabled"/>
+									<hbox class="appmenu-tint-container" align="center" flex="1">
+										<label value="&behavior.appmenuTint.color;" flex="1"/>
+										<html:input type="color" preference="Echelon.Appearance.AppmenuTint.Color"/>
+									</hbox>
+								</vbox>
+							</vbox>
+							<vbox class="content-section">
 								<label class="header" value="Toolbar" />
 								<vbox class="section-content">
 									<checkbox label="&behavior.appearance.tabsOnTop;" preference="Echelon.Appearance.TabsOnTop" echelon-style-disabled="6"/>
 									<checkbox label="&behavior.appearance.hideTabManager;" preference="browser.tabs.tabmanager.enabled" echelon-style-disabled="5"/>
-									<checkbox label="&behavior.appearance.hideAddons;" preference="Echelon.Option.HideUnifiedExtensions"/>
 									<checkbox label="&behavior.appearance.hideToolbar;" preference="Echelon.Appearance.disableChrome" echelon-style-disabled="6"/>
 								</vbox>
 							</vbox>
@@ -179,6 +186,7 @@
 								<label class="header" value="Homepage" />
 								<vbox class="section-content">
 									<checkbox label="&behavior.homepage.disableSnippets;" preference="Echelon.Homepage.HideCustomSnippets"/>
+									<checkbox label="&behavior.homepage.modernTopSitesRows;" preference="Echelon.ActivityStream.modernTopSitesRows"/>
 								</vbox>
 							</vbox>
 						</vbox>
@@ -197,15 +205,14 @@
 								<label class="about-header-update" />
 							</vbox>
 						</vbox>
-						<hbox class="options-header view-credits-button">
+						<hbox id="view-credits" class="options-header view-credits-button" role="button" tabindex="0" aria-controls="contributors">
 							<hbox class="view-credits-container">
 								<image class="header-image" />
-								<label class="header-text" value="View Contributors" />
+								<label class="header-text" />
 							</hbox>
 						</hbox>
 						<vbox class="about-content" flex="1">
-							<!-- <vbox id="contributors" class="about-content-container">
-							</vbox> -->
+							<vbox id="contributors" class="about-content-container" hidden="true"></vbox>
 							<vbox id="browserInfo" class="about-content-container">
 								<vbox class="about-content-section">
 									<stack class="about-content-header">

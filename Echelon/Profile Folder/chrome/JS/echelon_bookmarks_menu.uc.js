@@ -9,95 +9,127 @@
     var { waitForElement } = ChromeUtils.importESModule("chrome://userscripts/content/echelon_utils.sys.mjs");
     waitForElement = waitForElement.bind(window);
 
-    waitForElement("#bookmarks-menu-button").then(e => {
-        let menupopup = e.querySelector("#BMB_bookmarksPopup");
+    const BMB_ID = "bookmarks-menu-button";
 
-        e.classList.add("unified");
-        e.classList.add("echelon-unified-bookmarks-menu-button");
+    /**
+     * Applies the old-style split bookmarks button. Safe to call repeatedly:
+     * every step checks the current state first, so it can also be used to
+     * repair the button if Firefox re-renders it.
+     */
+    function customizeBookmarksButton(e)
+    {
+        if (!e)
+            return;
 
-        e.querySelector(".toolbarbutton-icon").remove();
-        e.querySelector(".toolbarbutton-text").remove();
+        let ours = e.querySelector(":scope > .toolbarbutton-menubutton-button");
 
-        let bookmarksMenuButton = MozXULElement.parseXULToFragment(
-        `
-            <toolbarbutton class="box-inherit toolbarbutton-1 toolbarbutton-menubutton-button" label="Bookmarks" flex="1" allowevents="1" tooltiptext="Bookmark this page"></toolbarbutton>
-            <dropmarker id="bookmarks-menu-button-dropmarker" type="menu-button" class="toolbarbutton-1 toolbarbutton-menubutton-dropmarker" anonid="dropmarker" label="Bookmarks">
-                <image class="dropmarker-icon" />
-            </dropmarker>
-        `);
-        e.append(bookmarksMenuButton);
+        // Remove Firefox's own icon and label (but never ours, and never anything in the popup).
+        e.querySelectorAll(".toolbarbutton-icon, .toolbarbutton-text").forEach(n => {
+            if (n.closest("menupopup") || (ours && ours.contains(n)))
+                return;
+            n.remove();
+        });
 
-        e.querySelector(".toolbarbutton-menubutton-button").onclick = function(){BookmarkingUI._echelonBookmarkButton();};
+        e.classList.add("unified", "echelon-unified-bookmarks-menu-button");
 
-        function dropmarkerAttr() {
-            e.querySelector("dropmarker").removeAttribute("open");
+        if (!ours || !e.querySelector(":scope > #bookmarks-menu-button-dropmarker"))
+        {
+            // Start clean so re-applying never duplicates our pieces.
+            e.querySelectorAll(":scope > .toolbarbutton-menubutton-button, :scope > #bookmarks-menu-button-dropmarker")
+                .forEach(n => n.remove());
 
-            if (e.open == true && StarUI.panel.state == "closed") { 
-                e.querySelector("dropmarker").setAttribute("open", "true");
-            }
+            let fragment = MozXULElement.parseXULToFragment(
+            `
+                <toolbarbutton class="box-inherit toolbarbutton-1 toolbarbutton-menubutton-button" label="Bookmarks" flex="1" allowevents="1" tooltiptext="Bookmark this page"></toolbarbutton>
+                <dropmarker id="bookmarks-menu-button-dropmarker" type="menu-button" class="toolbarbutton-1 toolbarbutton-menubutton-dropmarker" anonid="dropmarker" label="Bookmarks">
+                    <image class="dropmarker-icon" />
+                </dropmarker>
+            `);
+
+            fragment.querySelector(".toolbarbutton-menubutton-button")
+                .addEventListener("click", () => BookmarkingUI._echelonBookmarkButton());
+
+            fragment.querySelector("#bookmarks-menu-button-dropmarker")
+                .addEventListener("click", () => {
+                    let menupopup = e.querySelector("#BMB_bookmarksPopup");
+                    if (!menupopup)
+                        return;
+
+                    // for some reason i cant fix the positioning of the panel, so were doing it the hacky way
+                    let content = menupopup.shadowRoot?.querySelector(".panel-arrowcontent");
+                    if (content)
+                    {
+                        let offset = parseInt(getComputedStyle(content).margin.slice(0, -2)) || 0;
+                        menupopup.style.removeProperty("margin-right");
+                        menupopup.setAttribute("position", "bottomleft topright");
+                        menupopup.style.marginRight = `-${e.clientWidth + offset}px`;
+                        menupopup.shadowRoot.querySelector(".panel-arrowbox")?.setAttribute("pack", "end");
+                    }
+                    e.openMenu(menupopup);
+                });
+
+            e.append(fragment);
         }
 
-        let observer = new MutationObserver(dropmarkerAttr);
-        observer.observe(e, { attributes: true, attributeFilter: ["open"] });
+        // Observers are set up once per node, not once per application.
+        if (!e.__echelonOpenObserver)
+        {
+            e.__echelonOpenObserver = new MutationObserver(() => {
+                let dropmarker = e.querySelector("dropmarker");
+                if (!dropmarker)
+                    return;
+                dropmarker.removeAttribute("open");
+                if (e.open == true && StarUI.panel.state == "closed")
+                    dropmarker.setAttribute("open", "true");
+            });
+            e.__echelonOpenObserver.observe(e, { attributes: true, attributeFilter: ["open"] });
+        }
 
-        waitForElement("#bookmarks-menu-button-dropmarker").then(dropmarker => {
-            function menupopupPosition() {
-                // for some reason i cant fix the positioning of the panel, so were doing it the hacky way
-                let button = document.querySelector("#bookmarks-menu-button");
-                let getOffset = getComputedStyle(menupopup.shadowRoot.querySelector(".panel-arrowcontent")).margin;
-                let offset = parseInt(getOffset.slice(0, -2)); 
+        // If Firefox wipes or re-renders the button's children, put our changes back.
+        if (!e.__echelonHealObserver)
+        {
+            e.__echelonHealObserver = new MutationObserver(() => customizeBookmarksButton(e));
+            e.__echelonHealObserver.observe(e, { childList: true });
+        }
+    }
 
-                menupopup.style.removeProperty(`margin-right`);
+    waitForElement("#" + BMB_ID, document, 60000).then(customizeBookmarksButton);
 
-                menupopup.setAttribute("position", "bottomleft topright");
-                menupopup.style.marginRight = `-${button.clientWidth + offset}px`;
+    // Re-apply when the button is moved or the node is replaced.
+    window.addEventListener("aftercustomization", () =>
+        customizeBookmarksButton(document.getElementById(BMB_ID)));
 
-                let arrowbox = menupopup.shadowRoot.querySelector(".panel-arrowbox");
-                arrowbox.setAttribute("pack", "end");
-            }
-
-            dropmarker.onclick = function() {
-                menupopupPosition();
-                e.openMenu(menupopup);
-            };
-        });
-    });
+    const bmbCuiListener = {
+        onWidgetAfterDOMChange(aNode)
+        {
+            // ownerDocument rather than ownerGlobal; the latter can be undefined here.
+            if (aNode.id == BMB_ID && aNode.ownerDocument == document)
+                customizeBookmarksButton(aNode);
+        },
+    };
+    CustomizableUI.addListener(bmbCuiListener);
+    window.addEventListener("unload", () => CustomizableUI.removeListener(bmbCuiListener), { once: true });
 
     Object.defineProperty(BookmarkingUI, "anchor", {
         get: function()
         {
-            let anchor = null;
-            let style = PrefUtils.tryGetIntPref("Echelon.Appearance.Style");
-            let action = PageActions.actionForID(PageActions.ACTION_ID_BOOKMARK);
-
-            if (anchor || style >= ECHELON_LAYOUT_AUSTRALIS) {
-                anchor = this.button;
-            } else {
-                anchor = BrowserPageActions.panelAnchorNodeForAction(action);
-            }
-
-            return anchor;
+            if (PrefUtils.tryGetIntPref("Echelon.Appearance.Style") >= ECHELON_LAYOUT_AUSTRALIS)
+                return this.star;
+            return BrowserPageActions.panelAnchorNodeForAction(PageActions.actionForID(PageActions.ACTION_ID_BOOKMARK));
         }
     });
 
     Object.defineProperty(BookmarkingUI, "star", {
         get: function()
         {
-            let star = null;
-            let style = PrefUtils.tryGetIntPref("Echelon.Appearance.Style");
-            
-            delete this.button;
-            let widgetGroup = CustomizableUI.getWidget(this.BOOKMARK_BUTTON_ID);
-
-            if (star || style >= ECHELON_LAYOUT_AUSTRALIS) {
-                star = (this.button = widgetGroup.forWindow(window).node);
-            } else {
-                star = (this.star = document.getElementById(this.STAR_ID));
-            }
-
-            return star;
+            if (PrefUtils.tryGetIntPref("Echelon.Appearance.Style") >= ECHELON_LAYOUT_AUSTRALIS)
+                return CustomizableUI.getWidget(this.BOOKMARK_BUTTON_ID).forWindow(window).node;
+            return document.getElementById(this.STAR_ID);
         }
     });
+
+    // The active star moves between the URL bar and the bookmarks widget.
+    PrefUtils.observe(window, "Echelon.Appearance.Style", () => BookmarkingUI._updateStar());
 
     Object.defineProperty(BookmarkingUI, "notifier", {
         get: function()
@@ -199,6 +231,71 @@
         }, 1000);
     };
 
+    /**
+     * Swaps the new-style edit bookmark panel header for the old one.
+     * Safe to call more than once for the same panel.
+     */
+    function customizeEditBookmarkPanel(panel)
+    {
+        if (!panel || panel.__echelonCustomized)
+            return;
+        panel.__echelonCustomized = true;
+
+        let editBookmarkPanelHeader = panel.querySelector(".panel-header");
+        let editBookmarkPanelContent = panel.querySelector("#editBookmarkPanelContent");
+        let oldPanelHeader = MozXULElement.parseXULToFragment(
+        `
+            <box id="editBookmarkPanelHeader" align="center">
+                <vbox align="center">
+                    <image id="editBookmarkPanelStarIcon"/>
+                </vbox>
+                <vbox>
+                    <label id="editBookmarkPanelTitle" value=""/>
+                    <description id="editBookmarkPanelDescription"/>
+                    <hbox>
+                        <button id="editBookmarkPanelRemoveButton" class="editBookmarkPanelHeaderButton" accesskey="R" label=""/>
+                    </hbox>
+                </vbox>
+            </box>
+        `);
+
+        // Wire it up before inserting; a fragment is empty once it's appended.
+        oldPanelHeader.querySelector("#editBookmarkPanelRemoveButton")
+            .addEventListener("command", () => StarUI.removeBookmarkButtonCommand());
+
+        // On the first open Firefox has already set these on the elements we're replacing.
+        for (const id of ["editBookmarkPanelTitle", "editBookmarkPanelRemoveButton"])
+        {
+            const l10n = panel.querySelector("#" + id)?.dataset;
+            if (l10n?.l10nId)
+                document.l10n.setAttributes(oldPanelHeader.querySelector("#" + id), l10n.l10nId, JSON.parse(l10n.l10nArgs || "null"));
+        }
+
+        if (editBookmarkPanelHeader && editBookmarkPanelContent)
+        {
+            editBookmarkPanelHeader.remove();
+            panel.querySelector("#editBookmarkHeaderSeparator")?.remove();
+            editBookmarkPanelContent.insertBefore(oldPanelHeader, editBookmarkPanelContent.firstChild);
+        }
+
+        for (const elem of panel.querySelectorAll("menulist"))
+        {
+            elem.setAttribute("native", "true");
+        }
+
+        waitForElement(".panel-footer #editBookmarkPanelRemoveButton", document, 30000).then(e => {
+            if (!e)
+                return;
+
+            let cancelButton = window.MozXULElement.parseXULToFragment(`
+                <button id="editBookmarkPanelCancelButton" class="footer-button" data-l10n-id="bookmark-panel-cancel-button" slot="primary" label="Cancel"></button>
+            `);
+            cancelButton.querySelector("#editBookmarkPanelCancelButton")
+                .addEventListener("click", () => panel.hidePopup());
+            e.replaceWith(cancelButton);
+        });
+    }
+
     let mainPopupSet = document.getElementById("mainPopupSet");
     if (mainPopupSet)
     {
@@ -214,47 +311,23 @@
         </hbox>
         `);
         mainPopupSet.append(bookmarkedAnimationContainer);
-
-        waitForElement("#editBookmarkPanel").then(panel => {
-            let editBookmarkPanelHeader = panel.querySelector(".panel-header");
-            let editBookmarkPanelContent = panel.querySelector("#editBookmarkPanelContent")
-            let oldPanelHeader = MozXULElement.parseXULToFragment(
-            `
-                <box id="editBookmarkPanelHeader" align="center">
-                    <vbox align="center">
-                        <image id="editBookmarkPanelStarIcon"/>
-                    </vbox>
-                    <vbox>
-                        <label id="editBookmarkPanelTitle" value=""/>
-                        <description id="editBookmarkPanelDescription"/>
-                        <hbox>
-                            <button id="editBookmarkPanelRemoveButton" class="editBookmarkPanelHeaderButton" oncommand="StarUI.removeBookmarkButtonCommand();" accesskey="R" label=""/>
-                        </hbox>
-                    </vbox>
-                </box>
-            `);
-
-            if (editBookmarkPanelHeader) {
-                editBookmarkPanelHeader.remove();
-                panel.querySelector("#editBookmarkHeaderSeparator").remove();
-                editBookmarkPanelContent.insertBefore(oldPanelHeader, editBookmarkPanelContent.firstChild);
-            }
-
-            let menulists = panel.querySelectorAll("menulist");
-            for (const elem of menulists) {
-                elem.setAttribute("native", "true");
-            }
-
-            waitForElement(".panel-footer #editBookmarkPanelRemoveButton").then(e => {
-                let cancelButton = window.MozXULElement.parseXULToFragment(`
-                    <button id="editBookmarkPanelCancelButton" class="footer-button" data-l10n-id="bookmark-panel-cancel-button" slot="primary" label="Cancel"></button>
-                `);
-                e.replaceWith(cancelButton);
-
-                waitForElement(".panel-footer #editBookmarkPanelCancelButton").then(el => {
-                    el.onclick = function(){panel.hidePopup()};
-                });
-            });
-        });
     }
+
+    waitForElement("#editBookmarkPanel", document, 30000).then(customizeEditBookmarkPanel);
+
+    // Fallback: if the panel wasn't there yet (or gets rebuilt), customize it on first open.
+    document.addEventListener("popupshowing", (e) => {
+        if (e.target.id == "editBookmarkPanel")
+            customizeEditBookmarkPanel(e.target);
+
+        // The arrow bookmarks popups don't pass their height limit down to the list inside,
+        // so long lists ran off the screen instead of scrolling.
+        let container = e.target.localName == "menupopup" &&
+            e.target.shadowRoot?.querySelector(".panel-arrowcontainer");
+        if (container)
+        {
+            container.style.maxHeight = "100%";
+            container.querySelector(".panel-arrowcontent").style.minHeight = "0";
+        }
+    }, true);
 }

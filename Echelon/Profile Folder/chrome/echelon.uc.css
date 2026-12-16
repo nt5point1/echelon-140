@@ -190,6 +190,10 @@ panelview {
 :is([echelon-style-6]) :is(menupopup[placespopup][is=places-popup-arrow])[orient=vertical]::part(innerarrowcontent) {
   flex-direction: column;
 }
+:is(panel):not([type=autocomplete-richlistbox]).panel-no-padding::part(arrowcontainer),
+:is([echelon-style-6]) :is(menupopup[placespopup][is=places-popup-arrow]).panel-no-padding::part(arrowcontainer) {
+  max-height: 100%;
+}
 :is(panel):not([type=autocomplete-richlistbox]).panel-no-padding::part(arrowcontent), :is(panel):not([type=autocomplete-richlistbox]).panel-no-padding::part(innerarrowcontent),
 :is([echelon-style-6]) :is(menupopup[placespopup][is=places-popup-arrow]).panel-no-padding::part(arrowcontent),
 :is([echelon-style-6]) :is(menupopup[placespopup][is=places-popup-arrow]).panel-no-padding::part(innerarrowcontent) {
@@ -280,6 +284,7 @@ panelview {
 :root:not([echelon-style-6]) :is(menupopup[placespopup]) {
   appearance: auto !important;
   --panel-background: Menu !important;
+  color: MenuText !important;
   --panel-color: MenuText !important;
   --panel-padding: 0 !important;
   --panel-border-radius: 0 !important;
@@ -358,10 +363,12 @@ panelview {
   padding: 0 !important;
   box-shadow: none !important;
   background-image: url("chrome://echelon/content/firefox-4/autoscroll.png") !important;
-  background-position: right top !important;
 }
 :root[echelon-system-style=winxp] .autoscroller {
   background-image: url("chrome://echelon/content/firefox-4/xp/autoscroll.png") !important;
+}
+.autoscroller {
+  background-position: right top !important;
 }
 .autoscroller[scrolldir=NS] {
   background-position: right center !important;
@@ -434,10 +441,12 @@ panelview {
 /* ::::: Firefox 29 ::::: */
 :root[echelon-style-6] {
   --arrowscrollbox-image: url("chrome://echelon/content/firefox-29/tabbrowser/tab-arrow-left.png") !important;
-  --tabbrowser-arrowbox-inline-padding: 15px !important;
 }
 :root[echelon-style-6][echelon-system-style=winxp] {
   --arrowscrollbox-image: url("chrome://echelon/content/firefox-8/tabbrowser/tab-arrow-left-inverted.png") !important;
+}
+:root[echelon-style-6] {
+  --tabbrowser-arrowbox-inline-padding: 15px !important;
 }
 
 /* ::::: Firefox 56 ::::: */
@@ -521,6 +530,21 @@ panelview {
 :root[echelon-style-7] panel[type=arrow][arrowposition=end_after]:-moz-locale-dir(ltr),
 :root[echelon-style-7] #BMB_bookmarksPopup[arrowposition=end_after]:-moz-locale-dir(ltr) {
   transform-origin: left calc(100% - 20px) !important;
+}
+
+/* ::::: Dark popups (any dark theme) ::::: */
+:root[lwtheme-brighttext] #editBookmarkPanel menulist::part(icon) {
+  -moz-context-properties: fill !important;
+  fill: currentColor !important;
+}
+:root[lwtheme-brighttext] #editBookmarkPanel input::selection {
+  color: white !important;
+  background-color: var(--echelon-panel-selected) !important;
+}
+@media all and not (-moz-windows-classic) {
+  :root[lwtheme-brighttext][echelon-appearance-blue]:not([echelon-system-style=winxp], [echelon-style-4]) panel[type=arrow]::part(arrow) {
+    filter: brightness(0.45) !important;
+  }
 }
 
 /*# sourceMappingURL=echelon.uc.css.map */

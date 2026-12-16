@@ -1,5 +1,6 @@
 const { EchelonThemeManager } = ChromeUtils.importESModule("chrome://modules/content/EchelonThemeManager.sys.mjs");
-const { PrefUtils, VersionUtils } = ChromeUtils.importESModule("chrome://userscripts/content/echelon_utils.sys.mjs");
+const { PrefUtils } = ChromeUtils.importESModule("chrome://userscripts/content/echelon_utils.sys.mjs");
+const { ToolbarLayoutManager } = ChromeUtils.importESModule("chrome://modules/content/ToolbarLayoutManager.sys.mjs");
 
 let currentPage = 1; // Default to the first page
 let pageStack = [];
@@ -11,6 +12,32 @@ g_themeManager.init(
         style: true
     }
 );
+
+/**
+ * windowRoot.ownerGlobal is undefined on newer Firefox, so find the main
+ * browser window some other way.
+ */
+function getMainWindow()
+{
+    return windowRoot?.ownerGlobal
+        ?? window.browsingContext?.topChromeWindow
+        ?? Services.wm.getMostRecentWindow("navigator:browser");
+}
+
+/**
+ * Calls a function that echelon_wizard.uc.js defines on the main window.
+ */
+function callMain(name, ...args)
+{
+    const win = getMainWindow();
+    const fn = win?.[name];
+    if (typeof fn != "function")
+    {
+        console.error(`Echelon wizard: ${name} is not available on the main window`);
+        return;
+    }
+    return fn.apply(win, args);
+}
 
 const gPrefHandler = {
     updatePref: function PrefHandler_updatePref(element)
@@ -24,32 +51,14 @@ const gPrefHandler = {
                 );
                 break;
             case "radiogroup":
-				if (element.getAttribute("type") == "string") {
-                    element.value = Services.prefs.getStringPref(
-                        element.getAttribute("preference")
-                    );
-                }
-                else {
-                    element.value = Services.prefs.getIntPref(
-                        element.getAttribute("preference"),
-                        0
-                    );
-                }
-                break;
             case "menulist":
-
-				if (element.getAttribute("type") == "string") {
-					element.value = Services.prefs.getStringPref(
-						element.getAttribute("preference")
-					);
-				} 
-				else {
-					element.value = Services.prefs.getIntPref(
-						element.getAttribute("preference"),
-						0
-					);
-				}
+            {
+                const name = element.getAttribute("preference");
+                element.value = element.getAttribute("type") == "string"
+                    ? Services.prefs.getStringPref(name, "")
+                    : Services.prefs.getIntPref(name, 0);
                 break;
+            }
             case "input":
                 switch (element.type)
                 {
@@ -69,6 +78,8 @@ const gPrefHandler = {
         switch (event.type)
         {
             case "CheckboxStateChange":
+                if (!event.target.hasAttribute("preference"))
+                    break;
                 Services.prefs.setBoolPref(
                     event.target.getAttribute("preference"),
                     event.target.checked
@@ -94,20 +105,28 @@ const gPrefHandler = {
                         }
                         break;
                 }
+                break; // was missing: "input" used to fall through into "command"
             }
             case "command":
-				if (event.target.parentElement.parentElement.getAttribute("type") == "string") {
-					Services.prefs.setStringPref(
-						event.target.parentElement.parentElement.getAttribute("preference"),
-						event.target.parentElement.parentElement.value
-					)
-				} else {
-					Services.prefs.setIntPref(
-						event.target.parentElement.parentElement.getAttribute("preference"),
-						Number(event.target.parentElement.parentElement.value)
-					);
-				};
+            {
+                // Only react to commands from inside a radiogroup/menulist that has a pref.
+                let owner = event.target.closest?.("radiogroup[preference], menulist[preference]");
+                if (!owner)
+                    break;
+
+                let name = owner.getAttribute("preference");
+                if (owner.getAttribute("type") == "string")
+                {
+                    Services.prefs.setStringPref(name, owner.value);
+                }
+                else
+                {
+                    let n = Number(owner.value);
+                    if (!Number.isNaN(n))
+                        Services.prefs.setIntPref(name, n);
+                }
                 break;
+            }
         }
     },
 
@@ -126,15 +145,13 @@ const gPrefHandler = {
         {
             this.updatePref(pref);
         }
-        Services.prefs.addObserver(null, this);
+        PrefUtils.observe(window, "Echelon.Appearance.", this);
         document.addEventListener("CheckboxStateChange", this);
         document.addEventListener("input", this);
         document.addEventListener("command", this);
         document.addEventListener("updateRadioGroup", this)
     }
 };
-
-gPrefHandler.init();
 
 function showPage(pageNumber, pushToStack = true) {
     var pageId = 'page' + pageNumber;
@@ -234,28 +251,28 @@ class ThemeUtils
             "value": "winxp",
             "name": "Windows XP",
             "platform": ["win"],
-            "defaultTheme": "true",
+            "defaultTheme": true,
             "visibleOnly": "both"
         },
         1: { // Windows 7
             "value": "win",
             "name": "Windows 7",
             "platform": ["win"],
-            "defaultTheme": "true",
+            "defaultTheme": true,
             "visibleOnly": "both"
         },
         2: { // Windows 8
             "value": "win8",
             "name": "Windows 8",
             "platform": ["win"],
-            "defaultTheme": "true",
+            "defaultTheme": true,
             "visibleOnly": "australis"
         },
         3: { // Windows 10
             "value": "win10",
             "name": "Windows 10",
             "platform": ["win"],
-            "defaultTheme": "true",
+            "defaultTheme": true,
             "visibleOnly": "australis"
         },
     };
@@ -280,6 +297,7 @@ for (const i of Object.keys(ThemeUtils.stylePreset)) {
     presetContainer.appendChild(MozXULElement.parseXULToFragment(presetCard));
 
     document.querySelectorAll("#preset-container .card")[i].addEventListener("click",  function () {
+        PrefUtils.trySetIntPref("Echelon.Appearance.Preset", Number(ThemeUtils.stylePreset[i].preset));
         showPage(2);
     });
 }
@@ -301,6 +319,7 @@ for (const i of Object.keys(ThemeUtils.sysStylePreset)) {
     homepageContainer.appendChild(MozXULElement.parseXULToFragment(presetCard));
 
     homepageContainer.querySelectorAll(".card")[i].addEventListener("click",  function () {
+        PrefUtils.trySetStringPref("Echelon.Appearance.systemStyle", ThemeUtils.sysStylePreset[i].value);
         PrefUtils.trySetBoolPref("Echelon.Appearance.Blue", ThemeUtils.sysStylePreset[i].defaultTheme);
         showPage(3);
     });
@@ -310,70 +329,31 @@ for (const i of Object.keys(ThemeUtils.sysStylePreset)) {
     }
 }
 
-function onClose() {
-	// If the user closes the window prematurely, then reset the CustomizableUI layout.
-	// This is done to not startle the user and make them think their original layout is lost.
-	// EchelonLayoutTemplateManager.applyLayout(window.opener, previousCustomizableUiLayout);
-	// PrefUtils.trySetStringPref("browser.uiCustomization.state");
+gPrefHandler.init();
 
-	// Notify the user that this action can be rectified in the future:
-	let root = windowRoot.ownerGlobal;
-	let notificationBox = windowRoot.ownerGlobal.gBrowser.getNotificationBox();
-
-	notificationBox.appendNotification(
-		"echelon-setup-closed",
-		{
-			label: "You can restart the Echelon Wizard by restarting Firefox or clicking here.",
-			image: "chrome://echelon/content/firefox-4/branding/echelon/icon16.png",
-			priority: "warning",
-			eventCallback: function() {
-				alert("hi");
-			}
-		},
-		[
-			{
-				isDefault: true,
-				accessKey: "E",
-				label: "Reopen Echelon Wizard",
-				callback: function() {
-					// Since the window is already closed by this point, we can't do much from
-					// within this callback. This hack just bounces the call over to a thread
-					// which can do things, from which we handle all the logic from there.
-					// I just threw the implementation for this event handler in
-					// echelon_boot.uc.js
-					root.dispatchEvent(new CustomEvent("echelon-reopen-wizard"));
-				}
-			}
-		]
-	);
-}
+// On the last page, as in Echelon 1
+document.querySelector("#page3 .page-content").appendChild(MozXULElement.parseXULToFragment(`
+    <checkbox id="reset-layout" label="Refresh toolbox layout (recommended)" checked="true" />
+`));
 
 document.querySelector(".echelon-wizard-titlebar-close").addEventListener("click",  function () {
-    windowRoot.ownerGlobal.resetEchelonWizard();
-    // onClose();
-
-    // Reset to First page
-    // Timeout is so the first page does not show
-    // while the closing animation is happening.
-    setTimeout(() => {
-        showPage(1);
-    }, 550);
+    callMain("resetEchelonWizard");
 });
 
-document.querySelector(".restart-later-button").addEventListener("click",  function () {
-    windowRoot.ownerGlobal.hideEchelonWizard();
-    document.querySelector("[data-modal='restart-needed']").visibility("hide");
+document.querySelector(".echelon-wizard-finish-button").addEventListener("click", function () {
+    if (document.getElementById("reset-layout").checked)
+    {
+        try
+        {
+            ToolbarLayoutManager.applyDefaultLayout(getMainWindow());
+        }
+        catch (e)
+        {
+            // Not worth keeping the user stuck in the wizard
+            console.error("Echelon wizard: could not refresh the toolbar layout", e);
+        }
+    }
 
-    setTimeout(() => {
-        showPage(1);
-    }, 550);
-});
-
-document.querySelector(".restart-now-button").addEventListener("click",  function () {
-    PrefUtils.trySetBoolPref("Echelon.parameter.isFirstRunFinished", "true");
-    windowRoot.ownerGlobal.UC_API.Runtime.restart(true);
-});
-
-document.querySelector(".echelon-wizard-finish-button").addEventListener("click",  function () {
-    document.querySelector("[data-modal='restart-needed']").visibility("show");
+    PrefUtils.trySetBoolPref("Echelon.parameter.isFirstRunFinished", true);
+    callMain("hideEchelonWizard");
 });

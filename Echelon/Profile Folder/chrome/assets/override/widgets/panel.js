@@ -11,7 +11,7 @@
         static get markup() {
             return `
             <html:link rel="stylesheet" href="chrome://global/skin/global.css"/>
-            <vbox class="panel-arrowcontainer" flex="1">
+            <vbox class="panel-arrowcontainer" flex="1" part="arrowcontainer">
                 <box class="panel-arrowbox" part="arrowbox">
                     <image class="panel-arrow" part="arrow"/>
                 </box>

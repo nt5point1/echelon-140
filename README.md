@@ -4,27 +4,18 @@
     
 </p>
 
-___
-
-This is a fork made to support latest versions of Firefox, to keep the theme working as intended, while no new features are gonna be added.
-
-Though, for the intended experience, consider using [Nocturne](https://github.com/raytek-cafe/Nocturne).
-
-Original description down below:
-___
-
 <h3 align="center">
-<b>This rewrite of Echelon is a work in progress. Features may change and might not be fully functional.</b>
+<b>Echelon 2.0 is in beta. If something looks off, please open an issue with your Firefox version, Echelon style and a screenshot.</b>
 </h3>
 
 <p align="center">
-  Echelon is a Mozilla Firefox (115-latest) theme that restores the look and feel of older versions.
+  Echelon is a theme for Mozilla Firefox (128 ESR to 153 ESR) that restores the look and feel of older versions.
 
   <img src="images/preview.png" alt="Echelon logo">
 </p>
 
 ## Coming from Echelon 1?
-Echelon versions before release 2.0 is no longer supported. The update checker may display an error message, if you wish to continue using Echelon 1, disable update checks on the Echelon Options window.
+Echelon versions before 2.0 are no longer supported. The update checker may display an error message. If you wish to continue using Echelon 1, disable update checks in the Echelon Options window.
 
 ## Screenshots
 | ![preview-1](images/preview-1.png) | ![preview-2](images/preview-2.png) |
@@ -32,11 +23,9 @@ Echelon versions before release 2.0 is no longer supported. The update checker m
 | ![preview-3](images/preview-3.png) | ![preview-4](images/preview-4.png) |
 
 # Installation
-Detailed instructions on how to install Echelon can be seen here:
+See the [installation guide](Echelon/README.md).
 
-[Instructions of installing Echelon](https://github.com/echelon-theme/echelon/wiki/Installation)
+# Credits
+This is a continuation of [Echelon](https://github.com/echelon-theme/echelon), with permission from its creator, Travis.
 
-# Developers
-* [Travis](https://github.com/travy-patty/)
-* [aubymori](https://github.com/aubymori) 
-* [Isabella Lulamoon](https://github.com/kawapure/)
+Credits can be found within Echelon Options About page upon opening Echelon.

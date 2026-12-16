@@ -305,6 +305,11 @@ checkbox {
         mask-image: linear-gradient(to bottom, black, transparent);
     }
 
+    &:not([checked]) + .appmenu-tint-container {
+        opacity: 0.5;
+        pointer-events: none;
+    }
+
     .checkbox-check {
         appearance: none;
         background-color: #FFF !important;
@@ -639,4 +644,40 @@ label:not(.header)[needs-restart-label]::after {
 
 .about-section-text {
 	margin: 0;
+}
+
+/* Contributors list */
+#contributors .about-content-header {
+	max-width: none;
+	align-self: flex-start;
+}
+
+.credits-row {
+	gap: 10px;
+	padding-inline-start: 13px;
+}
+
+.credits-picture {
+	width: 32px;
+	height: 32px;
+	border: 1px solid #B7C6D4;
+	border-radius: 2px;
+}
+
+.credits-person {
+	color: #000;
+	text-decoration: none;
+}
+
+.credits-person:hover {
+	text-decoration: underline;
+}
+
+.view-credits-button[aria-expanded="true"] .header-image {
+	transform: scaleX(-1);
+}
+
+.view-credits-button:focus-visible {
+	outline: 1px dotted currentColor;
+	outline-offset: -4px;
 }

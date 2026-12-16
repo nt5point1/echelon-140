@@ -9,9 +9,9 @@ var g_echelonAustralisPanel;
 
 {
 
-var { PrefUtils, BrandUtils, renderElement, waitForElement } = ChromeUtils.importESModule("chrome://userscripts/content/echelon_utils.sys.mjs");
+var { PrefUtils, BrandUtils, renderElement } = ChromeUtils.importESModule("chrome://userscripts/content/echelon_utils.sys.mjs");
+var { PANEL_LAYOUT } = ChromeUtils.importESModule("chrome://modules/content/ToolbarLayoutManager.sys.mjs");
 renderElement = renderElement.bind(window);
-waitForElement = waitForElement.bind(window);
 
 ChromeUtils.defineESModuleGetters(window, {
     EchelonDragPositionManager: "chrome://userscripts/content/modules/EchelonDragPositionManager.sys.mjs",
@@ -59,22 +59,6 @@ function str(l10nId, ...extra)
         return "<" + l10nId + ">";
     }
 }
-
-const DEFAULT_PANEL_LAYOUT = [
-    "edit-controls",
-    "zoom-controls",
-    "new-window-button",
-    "privatebrowsing-button",
-    "save-page-button",
-    "print-button",
-    "history-panelmenu",
-    "fullscreen-button",
-    "find-button",
-    "preferences-button",
-    "echelon-button",
-    "add-ons-button",
-    "developer-button"
-];
 
 function getScrollbarWidth()
 {
@@ -159,6 +143,10 @@ class AustralisPanelController
         this.contents = this.panel.querySelector("#PanelUI-contents");
         this.mainView = this.panel.querySelector("#PanelUI-mainView");
         this.refreshThemeDependentDisplayProperties();
+        PrefUtils.observe(window, "Echelon.Appearance.Style", () => {
+            if (PrefUtils.tryGetIntPref("Echelon.Appearance.Style") < ECHELON_LAYOUT_AUSTRALIS)
+                this.hide();
+        });
 
         this.shadowManager.init();
 
@@ -167,7 +155,6 @@ class AustralisPanelController
         menuButton.addEventListener("mousedown", this);
         this.menuButton = menuButton;
 
-        this.customizeModeManager.setupCustomizeModeContainer();
         this.setupPanelCustomizationArea();
 
         this.mainView.addEventListener(
@@ -177,6 +164,10 @@ class AustralisPanelController
 
         this.subViewManager.init();
 
+        // Firefox creates the customization UI lazily, on first entry in each window.
+        window.addEventListener("customizationstarting", () => {
+            this.customizeModeManager.setupCustomizeModeContainer();
+        }, { once: true });
         window.addEventListener(
             "customizationstarting",
             this.customizeModeManager
@@ -513,7 +504,7 @@ class AustralisPanelController
     {
         CustomizableUI.beginBatchUpdate();
 
-        for (const widgetId of DEFAULT_PANEL_LAYOUT)
+        for (const widgetId of PANEL_LAYOUT)
         {
             CustomizableUI.addWidgetToArea(widgetId, "PanelUI-contents");
         }
@@ -1361,7 +1352,7 @@ class AustralisPanelController
                 let anchorRect = anchor.getBoundingClientRect();
                 let mainViewRect = this._mainView.getBoundingClientRect();
                 let center = anchor.clientWidth / 2;
-                let direction = anchor.ownerGlobal.getComputedStyle(anchor).direction;
+                let direction = getComputedStyle(anchor).direction;
                 let edge;
                 if (direction == "ltr")
                 {
@@ -1378,7 +1369,7 @@ class AustralisPanelController
                 let cstyle = getComputedStyle(this._panel);
                 let exitSubViewGutterWidth = cstyle.getPropertyValue("--panel-ui-exit-subview-gutter-width");
                 let maxShift = mainViewRect.width - parseInt(exitSubViewGutterWidth);
-                let target = Math.min(maxShift, edge + center);
+                let target = Math.round(Math.min(maxShift, edge + center));
 
                 let neg = direction == "ltr" ? "-" : "";
                 this._mainView.style.transform = `translateX(${neg}${target}px)`;
@@ -1489,8 +1480,16 @@ class AustralisPanelController
             let heightMax = Math.max(
                 window.screen.height * (3/5), 
                 document.documentElement.clientHeight + 30
-            );
-            this._viewContainer.style.maxHeight = `calc(${heightMax}px + 16px)`;
+            ) + 16;
+
+            // Never grow past the bottom of the screen, or the footer gets cut off.
+            let containerRect = this._viewContainer.getBoundingClientRect();
+            let panelBottomEdge = this._panel.getBoundingClientRect().bottom - containerRect.bottom;
+            let spaceBelow = window.screen.availTop + window.screen.availHeight
+                - (window.mozInnerScreenY + containerRect.top) - panelBottomEdge;
+            heightMax = Math.floor(Math.min(heightMax, spaceBelow));
+
+            this._viewContainer.style.maxHeight = `${heightMax}px`;
             this.ignoreMutations = false;
         }
 
@@ -1588,7 +1587,6 @@ class AustralisPanelController
                 return height;
             }
 
-            let win = subview.ownerGlobal;
             let body = subview.querySelector(".panel-subview-body");
             let height = getFullHeight(body || subview);
 
@@ -1643,29 +1641,20 @@ class AustralisPanelController
         _initializeDragAfterMove = null;
         _dragInitializeTimeout = null;
 
-        customizeModeContainer = null;
-
         boundOnForeignDragStart = null;
         boundOnForeignDragDrop = null;
         boundOnForeignDragEnd = null;
         boundOnForeignDragOver = null;
 
-        /**
-         * Sets up the customise mode container.
-         *
-         * There's basically a hack that we need to apply here. Since the customise
-         * area is handled really differently since Photon, and because Mozilla's
-         * own code for handling it is hacky, we need to work around some element
-         * parent shit.
-         */
+        // Replace the native Overflow Menu before the Australis main view moves in.
         async setupCustomizeModeContainer()
         {
-            let customizationContainer = await waitForElement("#customization-container");
-            let footer = customizationContainer.querySelector("#customization-footer");
-            let contentContainer = document.querySelector("#customization-content-container");
-            let panelContainer = document.querySelector("#customization-panel-container");
-            
-            let customizationDensityPanel = await waitForElement("#customization-uidensity-menu");
+            let customizationContainer = document.getElementById("customization-container");
+            let panelContainer = document.getElementById("customization-panel-container");
+            customizationContainer.appendChild(panelContainer);
+            document.getElementById("customization-panelHolder").style.display = "none";
+
+            let customizationDensityPanel = document.getElementById("customization-uidensity-menu");
             customizationDensityPanel.setAttribute("position", "topcenter bottomleft");
 
             let customizationDensityPanelHeader = MozXULElement.parseXULToFragment(
@@ -1679,10 +1668,6 @@ class AustralisPanelController
             ]); 
             const densityValue = density.attributes[0].value;
             customizationDensityPanel.querySelector("#customization-uidensity-menu-header").value = densityValue;
-
-            customizationContainer.appendChild(panelContainer);
-
-            panelContainer.querySelector("#customization-panelHolder").style.display = "none";
         }
 
         /**
@@ -2130,8 +2115,18 @@ class AustralisPanelController
          */
         onDragOver(event)
         {
+            const bail = (why) => {
+                if (this._lastBail !== why)
+                {
+                    this._lastBail = why;
+                    console.log("[echelon dragover] stopped:", why,
+                        "| currentTarget:", event.currentTarget?.id,
+                        "| target:", event.target?.localName, event.target?.id);
+                }
+            };
+
             if (gCustomizeMode._isUnwantedDragDrop(event))
-                return;
+                return bail("_isUnwantedDragDrop");
 
             if (this._initializeDragAfterMove)
                 this._initializeDragAfterMove();
@@ -2140,7 +2135,7 @@ class AustralisPanelController
             let documentId = document.documentElement.id;
 
             if (!event.dataTransfer.mozTypesAt(0).length)
-                return;
+                return bail("no drag data");
 
             let draggedItemId = event.dataTransfer.mozGetDataAt(
                 this.DRAG_DATA_TYPE_PREFIX + documentId,
@@ -2151,13 +2146,16 @@ class AustralisPanelController
             let targetArea = gCustomizeMode._getCustomizableParent(event.currentTarget);
             let originArea = gCustomizeMode._getCustomizableParent(draggedWrapper);
 
-            // Do nothing if the target or origin are not customisable.
             if (!targetArea || !originArea)
-                return;
+                return bail(`no area (target=${targetArea?.id}, origin=${originArea?.id})`);
 
-            // Do nothing if the widget is not supported in the menu panel.
             if (!this._echelonIsSupportedWidget(draggedItemId))
-                return;
+                return bail("unsupported widget: " + draggedItemId);
+
+            if (!EchelonDragPositionManager.getManagerForArea(targetArea))
+                return bail("no position manager for " + targetArea.id);
+
+            this._lastBail = null;
 
             let targetAreaType = "menu-panel";
             let targetNode = this._echelonGetDragOverNode(

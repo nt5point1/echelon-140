@@ -2,11 +2,17 @@
     --urlbar-border-color: hsl(0,0%,90%) !important;
     --urlbar-border-color-hover: hsl(0,0%,80%) !important;
     --urlbar-border-color-focused: Highlight !important;
+    --backbutton-urlbar-overlap: 9px;
+
+    &:not([lwtheme]) {
+        --urlbar-field-inset: 1px;
+    }
 
     #searchbar:focus-within {
         box-shadow: 0 0 0 1px var(--urlbar-border-color-focused) inset !important;
     }
 
+    .urlbar-background,
     #urlbar-background,
     #searchbar {
         transition-property: border-color, box-shadow !important;
@@ -38,13 +44,10 @@
                     }
 
                     #urlbar-background,
+                    .urlbar-background,
                     .urlbar-input-container,
                     #urlbar-input-container {
                         clip-path: var(--urlbar-back-button-clip-path-win10) !important;
-                    }
-
-                    #identity-icon-box {
-                        padding-inline-start: 10px !important;
                     }
                 }
             }
@@ -65,7 +68,7 @@
                     box-shadow: inset -1px 0 0 var(--urlbar-border-color-focused), inset 0 1px 0 var(--urlbar-border-color-focused), inset 0 -1px 0 var(--urlbar-border-color-focused) !important;
                 }
 
-                #urlbar-background {                
+                #urlbar-background, .urlbar-background {
                     box-shadow: inset 0 1px 0 var(--urlbar-border-color-focused), inset 0 1px 0 var(--urlbar-border-color-focused), inset 0 -1px 0 var(--urlbar-border-color-focused) !important;
                 }
             }

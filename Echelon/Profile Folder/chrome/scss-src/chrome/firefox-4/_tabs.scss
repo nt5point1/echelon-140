@@ -55,15 +55,20 @@
         
         &:not([pinned]) {
             // min-width: 100px !important;
-            max-width: var(--tab-max-width) !important;
             margin-inline: 0 !important; // remove fucking pinned tab margin
             // transition: min-width 200ms ease-out,
             //             max-width 250ms ease-out,
             //             opacity 50ms ease-out 20ms !important;
 
-            &[visuallyselected] {
+            // Firefox 153 takes the dragged tab ("dragtarget") out of the row.
+            &[visuallyselected]:not([dragtarget]) {
                 position: relative !important;
             }
+        }
+
+        // Firefox 153 locks the width of every tab during a drag, so leave it alone then.
+        &:not([pinned], :where([movingtab] *)) {
+            max-width: var(--tab-max-width) !important;
         }
 
         &:not([pinned], [fadein]) {
@@ -79,6 +84,10 @@
 
         &[visuallyselected] { // make tab above outer border from navbar
             z-index: 2 !important;
+        }
+
+        &[dragtarget] {
+            z-index: 3 !important;
         }
 
         .tab-content {

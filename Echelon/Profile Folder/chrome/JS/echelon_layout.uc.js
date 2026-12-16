@@ -8,6 +8,8 @@
 let g_echelonLayoutManager;
 	
 {
+	const { ToolbarLayoutManager } = ChromeUtils.importESModule("chrome://modules/content/ToolbarLayoutManager.sys.mjs");
+
 	class LayoutManager
 	{
 		urlbarEl = null;
@@ -18,6 +20,7 @@ let g_echelonLayoutManager;
 			let toolboxRoot = await waitForElement("#navigator-toolbox");
 			toolboxRoot.addEventListener("customizationchange", this);
 			toolboxRoot.addEventListener("aftercustomization", this);
+			toolboxRoot.addEventListener("customizationstarting", this);
 			this.getFogPositionalValues();
 			this.initURLBarWidth();
 			this.refreshToolboxLayout();
@@ -36,9 +39,23 @@ let g_echelonLayoutManager;
 				this.titlebarElem.appendChild(document.querySelector("#TabsToolbar"));
 			}
 			
-			this.titlebarContent = document.createXULElement("hbox");
-			this.titlebarContent.id = "titlebar-content";
-			this.titlebarElem.insertBefore(this.titlebarContent, this.titlebarElem.firstChild);
+			this.titlebarContent =
+				this.titlebarElem.querySelector("#titlebar-content") ||
+				document.querySelector("#TabsToolbar #titlebar-content");
+
+			if (this.titlebarContent) {
+				this.titlebarElem.insertBefore(
+					this.titlebarContent,
+					this.titlebarElem.firstChild
+				);
+			} else {
+				this.titlebarContent = document.createXULElement("hbox");
+				this.titlebarContent.id = "titlebar-content";
+				this.titlebarElem.insertBefore(
+					this.titlebarContent,
+					this.titlebarElem.firstChild
+				);
+			}
 
 			let tabsBox = await waitForElement("#tabbrowser-tabs");
 			tabsBox.addEventListener("TabSelect", this.onTabSwitch.bind(this));
@@ -48,82 +65,54 @@ let g_echelonLayoutManager;
 		
 		initTabsOnTop()
 		{
-			try
-			{
-				this._applyTabsOnTopFromPrefs();
-			}
-			catch (e)
-			{
-				if (e.name == "NS_ERROR_UNEXPECTED") // preference does not exist
-				{
-					try
-					{
-						PrefUtils.trySetBoolPref("Echelon.Appearance.TabsOnTop", true);
-					}
-					catch (e) {}
-				}
-			}
-			
-			Services.prefs.addObserver("Echelon.Appearance.TabsOnTop", this._applyTabsOnTopFromPrefs.bind(this));
+			const update = this._applyTabsOnTopFromPrefs.bind(this);
+			update();
+			PrefUtils.observe(window, "Echelon.Appearance.TabsOnTop", update);
+			PrefUtils.observe(window, "Echelon.Appearance.Style", update);
 		}
 		
-		setTabsOnTop(state)
+		toggleTabsOnTop()
 		{
-			PrefUtils.trySetBoolPref("Echelon.Appearance.TabsOnTop", state);
-			this._applyTabsOnTopState(state);
+			if (PrefUtils.tryGetIntPref("Echelon.Appearance.Style") < ECHELON_LAYOUT_AUSTRALIS)
+			{
+				const pref = "Echelon.Appearance.TabsOnTop";
+				PrefUtils.trySetBoolPref(pref, !PrefUtils.tryGetBoolPref(pref, true));
+			}
 		}
 		
 		_applyTabsOnTopFromPrefs()
 		{
-			let newState = Services.prefs.getBoolPref("Echelon.Appearance.TabsOnTop");
-			this._applyTabsOnTopState(newState);
-		}
-		
-		/**
-		 * Applies the user's tabs on top preference.
-		 *
-		 * If the tabs are on top, then they are static and their layout cannot be changed. If they are
-		 * not on top, then tabs are a flexible toolbar via CustomizeUI.
-		 */
-		_applyTabsOnTopState(state)
-		{
-			/* Tabs on bottom is not supported on Australis. */
-			let style = PrefUtils.tryGetIntPref("Echelon.Appearance.Style");
-			if (style < ECHELON_LAYOUT_AUSTRALIS || state)
+			const saved = PrefUtils.tryGetBoolPref("Echelon.Appearance.TabsOnTop", true);
+			const onTop = saved || PrefUtils.tryGetIntPref("Echelon.Appearance.Style") >= ECHELON_LAYOUT_AUSTRALIS;
+			const tabs = document.getElementById("TabsToolbar");
+
+			if (onTop)
 			{
-				let tabsContainer = document.querySelector("#TabsToolbar");
-				let menubarContainer = document.querySelector("#toolbar-menubar");
-				document.querySelector("#titlebar").appendChild(menubarContainer);
-				
-				if (!tabsContainer)
+				if (tabs.parentNode != this.titlebarElem)
 				{
-					console.log("???", document);
-					return;
+					this.titlebarElem.appendChild(tabs);
 				}
-				
-				if (state == true)
+				document.documentElement.setAttribute("tabs-on-top", "true");
+			}
+			else
+			{
+				const bookmarks = document.getElementById("PersonalToolbar");
+				if (bookmarks.nextElementSibling != tabs)
 				{
-					document.querySelector("#titlebar").appendChild(tabsContainer);
-					document.documentElement.setAttribute("tabs-on-top", "true");
+					bookmarks.insertAdjacentElement("afterend", tabs);
 				}
-				else
-				{
-					document.querySelector("#PersonalToolbar").insertAdjacentElement("afterend", tabsContainer);
-					document.documentElement.removeAttribute("tabs-on-top");
-				}
-				
-				// In lieu of an actual global messaging system, we will just message directly to modules that need it:
-				// (this should be cleaned up in the future)
-				if (g_echelonFirefoxButton)
-				{
-					g_echelonFirefoxButton.onUpdateTabsOnTop(state);
-				}
+				document.documentElement.removeAttribute("tabs-on-top");
+			}
+
+			if (g_echelonFirefoxButton)
+			{
+				g_echelonFirefoxButton.onUpdateTabsOnTop(saved);
 			}
 
 			let menuitem = document.getElementById("toolbar-context-echelonTabsOnTop");
 			if (menuitem)
 			{
-				if (state == true)
+				if (saved)
 				{
 					menuitem.setAttribute("checked", "true");
 				}
@@ -221,6 +210,10 @@ let g_echelonLayoutManager;
 		{
 			switch (event.type)
 			{
+				// "Restore Defaults" is only available in customize mode.
+				case "customizationstarting":
+					ToolbarLayoutManager.updateDefaults(window);
+					break;
 				case "aftercustomization":
 				case "customizationchange":
 					this.refreshToolboxLayout();
@@ -365,7 +358,7 @@ let g_echelonLayoutManager;
 	waitForElement("#toolbar-context-menu").then((prefsItem) => {
 		let echelonTabsOnTopItem = window.MozXULElement.parseXULToFragment(`
 			<menuitem id="toolbar-context-echelonTabsOnTop"
-						oncommand="g_echelonLayoutManager.setTabsOnTop(Boolean(this.getAttribute('checked')))"
+						autocheck="false"
 						type="checkbox"
 						label="${strings.GetStringFromName("tabs_on_top_label")}" 
 						accesskey="${strings.GetStringFromName("tabs_on_top_accesskey")}"/>
@@ -373,25 +366,14 @@ let g_echelonLayoutManager;
 		`);
 
 		waitForElement("#toolbar-context-echelonOptions").then(e => {
-			prefsItem.insertBefore(echelonTabsOnTopItem, e); // 372
-
-			let isTabsOnTop = PrefUtils.tryGetBoolPref("Echelon.Appearance.TabsOnTop");
-			let contextMenuItem = document.querySelector("#toolbar-context-echelonTabsOnTop");
-			if (contextMenuItem)
+			prefsItem.insertBefore(echelonTabsOnTopItem, e);
+			let contextMenuItem = document.getElementById("toolbar-context-echelonTabsOnTop");
+			contextMenuItem.addEventListener("command", () => g_echelonLayoutManager.toggleTabsOnTop());
+			if (PrefUtils.tryGetBoolPref("Echelon.Appearance.TabsOnTop", true))
 			{
-					contextMenuItem.addEventListener("command", function() {
-					g_echelonLayoutManager.setTabsOnTop(Boolean(this.getAttribute("checked")));
-				});
-				if (isTabsOnTop == true)
-				{
-					contextMenuItem.setAttribute("checked", "true");
-				}
-				else
-				{
-					contextMenuItem.removeAttribute("checked");
-				}
+				contextMenuItem.setAttribute("checked", "true");
 			}
-			contextMenuItem.parentNode.addEventListener("popupshowing", g_echelonLayoutManager.onCustomizePopupShowing);
+			prefsItem.addEventListener("popupshowing", g_echelonLayoutManager.onCustomizePopupShowing);
 		});
 	});
 
@@ -401,9 +383,9 @@ let g_echelonLayoutManager;
 				<spacer id="titlebar-spacer" flex="1"/>
 				<hbox class="titlebar-buttonbox-container echelon-custom-buttonbox" skipintoolbarset="true">
 					<hbox class="titlebar-buttonbox">
-						<toolbarbutton class="titlebar-button titlebar-min" oncommand="window.minimize();" data-l10n-id="browser-window-minimize-button" tooltiptext="Minimize"></toolbarbutton>
-						<toolbarbutton class="titlebar-button titlebar-max" oncommand="window.maximize();" data-l10n-id="browser-window-maximize-button" tooltiptext="Maximize"></toolbarbutton>
-						<toolbarbutton class="titlebar-button titlebar-restore" oncommand="window.fullScreen ? BrowserCommands.fullScreen() : window.restore();" data-l10n-id="browser-window-restore-down-button" tooltiptext="Restore Down"></toolbarbutton>
+						<toolbarbutton class="titlebar-button titlebar-min" command="cmd_minimizeWindow" data-l10n-id="browser-window-minimize-button" tooltiptext="Minimize"></toolbarbutton>
+						<toolbarbutton class="titlebar-button titlebar-max" command="cmd_maximizeWindow" data-l10n-id="browser-window-maximize-button" tooltiptext="Maximize"></toolbarbutton>
+						<toolbarbutton class="titlebar-button titlebar-restore" command="cmd_restoreWindow" data-l10n-id="browser-window-restore-down-button" tooltiptext="Restore Down"></toolbarbutton>
 						<toolbarbutton class="titlebar-button titlebar-close" command="cmd_closeWindow" data-l10n-id="browser-window-close-button" tooltiptext="Close"></toolbarbutton>
 					</hbox>
 				</hbox>

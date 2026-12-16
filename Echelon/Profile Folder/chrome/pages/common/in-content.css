@@ -1,0 +1,333 @@
+/*
+ * Old look for about:preferences and about:addons, ported from the pre-153 Echelon.
+ *
+ * Most of these pages are moz-* widgets now. A selector can't reach into a widget from
+ * :root, so the looks are set as --e-* variables here and used inside the widgets at the
+ * bottom of this file. The fallback of each var() is Firefox's own value.
+ *
+ * Firefox 4 to 14: "Strata", the light blue look. Firefox 29: dark sidebar.
+ * Firefox 56 is left alone, its pages looked much like the current ones.
+ */
+@-moz-document url("about:addons"), url("about:preferences"), url-prefix("about:preferences#"), url-prefix("about:preferences?") {
+
+/* ::::: Both ::::: */
+
+:root[echelon-system-style]:not([echelon-style-7]) {
+    color-scheme: light !important;
+    font: message-box !important;
+    --page-nav-margin-inline-start: 0 !important;
+    --page-nav-gap: 0px !important;
+    --page-nav-button-gap: 0px !important;
+    --e-nav-heading: none;
+    --e-nav-gutter: auto;
+    --e-nav-hr: none;
+    --e-promo-image: none;
+    --e-heading-icon: none;
+    --border-radius-small: 3px !important;
+    --border-radius-medium: 4px !important;
+
+    & moz-page-nav {
+        margin-inline-start: 0 !important;
+        padding-inline-end: 0 !important;
+    }
+
+    /* Nocturne forces its accent on :root, so this has to go below it */
+    & > body {
+        --color-accent-primary: var(--e-accent) !important;
+        --border-color-selected: var(--e-accent) !important;
+        --focus-outline-color: var(--e-accent) !important;
+        --focus-outline: 2px solid var(--e-accent) !important;
+        --section-highlight-background-color: color-mix(in srgb, var(--e-accent) 12%, transparent) !important;
+    }
+
+    & moz-promo {
+        --promo-background-color: transparent !important;
+        --promo-border: 0 !important;
+        --promo-padding: 0 !important;
+    }
+
+    & moz-page-nav-button {
+        --page-nav-button-text-color: var(--e-nav-color) !important;
+        --page-nav-button-text-color-hover: var(--e-nav-color) !important;
+        --page-nav-button-text-color-active: var(--e-nav-color) !important;
+        --page-nav-button-indicator-color: var(--e-nav-color-selected) !important;
+    }
+}
+
+/* ::::: Firefox 4 to 14 ::::: */
+
+:root[echelon-system-style]:not([echelon-style-6]) {
+    color: #000 !important;
+    background: linear-gradient(to bottom, rgb(231,237,246) 3px, rgba(231,237,246,0) 156px),
+        linear-gradient(to left, rgba(255,255,255,.2), rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%, rgba(255,255,255,.2)),
+        linear-gradient(32deg, rgba(255,255,255,0) 19.5%, rgba(255,255,255,.1) 20%,
+            rgba(255,255,255,.1) 21.5%, rgba(255,255,255,.2) 22%, rgba(255,255,255,.2) 25.5%, rgba(255,255,255,.1) 26%,
+            rgba(255,255,255,.1) 27.5%, rgba(255,255,255,0) 28%, rgba(255,255,255,0) 49.5%, rgba(255,255,255,.1) 50%,
+            rgba(255,255,255,.1) 52.5%, rgba(255,255,255,.2) 53%, rgba(255,255,255,.2) 54.5%, rgba(255,255,255,.1) 55%,
+            rgba(255,255,255,.1) 57.5%, rgba(255,255,255,0) 58%, rgba(255,255,255,0) 87%, rgba(255,255,255,.2) 90%),
+        url("chrome://userchrome/content/pages/preferences/images/background-texture.png") rgb(204, 217, 234) !important;
+
+    --e-accent: #06c;
+    --link-color: #06c !important;
+    --link-color-hover: #06c !important;
+
+    --e-nav-color: #252f3b;
+    --e-nav-color-selected: #252f3b;
+    --e-nav-secondary: none;
+    --e-nav-height: 52px;
+    --e-nav-font-size: 150%;
+    --e-nav-icon-size: 32px;
+    --e-nav-border: 1px solid transparent;
+    --e-nav-radius: 5px 0 0 5px;
+    --e-nav-selected-background: rgba(255, 255, 255, .4);
+    --e-nav-selected-border: #c3cedf transparent #c3cedf #c3cedf;
+    --e-nav-selected-weight: normal;
+    --e-nav-indicator: none;
+
+    --e-button-image: linear-gradient(rgba(251, 252, 253, .95), rgba(246, 247, 248, .47) 49%, rgba(231, 232, 233, .45) 51%, rgba(225, 226, 229, .3));
+    --e-button-border: 1px solid;
+    --e-button-border-color: rgba(0, 0, 0, .12) rgba(0, 0, 0, .19) rgba(0, 0, 0, .38);
+    --e-button-shadow: 0 0 0 1px rgba(255, 255, 255, .3) inset, 0 0 0 2px rgba(255, 255, 255, .1) inset;
+    --e-button-color-hover: hsla(190, 60%, 70%, .5);
+    --e-button-border-color-hover: hsla(190, 50%, 65%, .8) hsla(190, 50%, 50%, .8) hsla(190, 50%, 40%, .8);
+    --e-button-shadow-hover: 0 0 0 1px rgba(255, 255, 255, .3) inset, 0 1px 0 rgba(0, 0, 0, .1), 0 0 3.5px hsl(190, 90%, 80%);
+    --e-button-border-color-active: rgba(0, 0, 0, .65) rgba(0, 0, 0, .55) rgba(0, 0, 0, .5);
+    --e-button-shadow-active: 0 0 6.5px rgba(0, 0, 0, .4) inset, 0 0 2px rgba(0, 0, 0, .4) inset;
+    --button-background-color: rgba(151, 152, 153, .05) !important;
+    --button-text-color: #000 !important;
+    --button-font-weight: normal !important;
+    --button-min-height: 26px !important;
+    --button-border-radius: 4.5px !important;
+
+    --input-text-min-height: 25px !important;
+    --input-text-background-color: rgba(255, 255, 255, .8) !important;
+    --e-input-border-color: rgba(0, 0, 0, .25) rgba(0, 0, 0, .32) rgba(0, 0, 0, .37);
+
+    --background-color-box: rgba(255, 255, 255, .4) !important;
+    --card-background-color: rgba(255, 255, 255, .4) !important;
+    --background-color-canvas: transparent !important;
+    --box-border: 1px solid #c3cedf !important;
+
+    & h1 {
+        font-size: 150% !important;
+        font-weight: bold !important;
+        color: #3f3f3f !important;
+    }
+
+    & moz-page-nav {
+        width: 246px !important;
+        margin-inline: 22px -1px !important;
+        padding-top: 100px !important;
+        box-sizing: border-box !important;
+        z-index: 1 !important;
+    }
+
+    @media (max-width: 950px) {
+        & moz-page-nav {
+            width: 56px !important;
+        }
+    }
+}
+
+/* ::::: Firefox 29 ::::: */
+
+:root[echelon-system-style][echelon-style-6]:not([echelon-style-7]) {
+    color: #424e5a !important;
+    background: #fbfbfb !important;
+    font-size: 14px !important;
+
+    --e-accent: #0a84ff;
+    --link-color: #0a84ff !important;
+    --link-color-hover: #0060df !important;
+
+    --e-nav-color: #c1c1c1;
+    --e-nav-color-selected: #f2f2f2;
+    --e-nav-group-end: auto;
+    --e-nav-height: 40px;
+    --e-nav-font-size: 13.5px;
+    --e-nav-icon-size: 24px;
+    --e-nav-border: 0;
+    --e-nav-border-start: 4px solid transparent;
+    --e-nav-border-start-selected: 4px solid #ff9500;
+    --e-nav-radius: 0;
+    --e-nav-selected-background: #343f48;
+    --e-nav-selected-weight: normal;
+    --e-nav-hover-background: #5e6972;
+    --e-nav-indicator: none;
+
+    --button-background-color: #fbfbfb !important;
+    --button-background-color-hover: #ebebeb !important;
+    --button-background-color-active: #dadada !important;
+    --button-border: 1px solid #c1c1c1 !important;
+    --button-border-color: #c1c1c1 !important;
+    --button-border-color-hover: #c1c1c1 !important;
+    --button-border-color-active: #c1c1c1 !important;
+    --button-text-color: #333 !important;
+    --button-text-color-hover: #333 !important;
+    --button-text-color-active: #333 !important;
+    --button-font-weight: 500 !important;
+    --button-min-height: 30px !important;
+    --button-border-radius: 2px !important;
+
+    --input-text-min-height: 30px !important;
+    --e-input-border-color: #c1c1c1;
+    --input-text-border-radius: 2px !important;
+
+    --background-color-canvas: #fbfbfb !important;
+    --box-border: 1px solid #c1c1c1 !important;
+    --box-border-radius: 2px !important;
+
+    --e-check-appearance: none;
+    --e-check-border: 1px solid #c1c1c1;
+    --e-check-image: linear-gradient(#fff, rgba(255, 255, 255, .8));
+    --e-check-shadow: 0 1px 1px 0 #fff, inset 0 2px 0 0 rgba(0, 0, 0, .03);
+    --e-checkbox-checked-image: url("chrome://userchrome/content/pages/preferences/images/check.svg") center / contain no-repeat, linear-gradient(#fff, rgba(255, 255, 255, .8));
+    --e-radio-checked-image: url("chrome://userchrome/content/pages/preferences/images/radio.svg") center / contain no-repeat, linear-gradient(#fff, rgba(255, 255, 255, .8));
+
+    & :is(moz-checkbox, moz-radio) {
+        --input-width: 23px !important;
+        --input-height: 23px !important;
+    }
+
+    & h1 {
+        font-size: 23px !important;
+        font-weight: lighter !important;
+        line-height: 1.2 !important;
+        color: #424e5a !important;
+    }
+
+    & moz-page-nav {
+        width: 181px !important;
+        padding-top: 39px !important;
+        box-sizing: border-box !important;
+        background-color: #424f5a !important;
+    }
+
+    @media (max-width: 950px) {
+        & moz-page-nav {
+            width: 52px !important;
+        }
+    }
+}
+
+/* ::::: Inside the widgets ::::: */
+
+/* Sidebar */
+.page-nav-heading-wrapper {
+    display: var(--e-nav-heading, flex) !important;
+}
+
+nav:has(> .primary-nav-group) {
+    flex: 1 !important;
+    scrollbar-gutter: var(--e-nav-gutter, stable) !important;
+
+    & > hr {
+        display: var(--e-nav-hr, block) !important;
+    }
+
+    & > #secondary-nav-group {
+        display: var(--e-nav-secondary, grid) !important;
+        margin-top: var(--e-nav-group-end, 0) !important;
+    }
+}
+
+:is(button, a):has(> .page-nav-icon) {
+    appearance: none !important;
+    box-sizing: border-box !important;
+    min-height: var(--e-nav-height, auto) !important;
+    font-size: var(--e-nav-font-size, inherit) !important;
+    border: var(--e-nav-border, 0) !important;
+    border-inline-start: var(--e-nav-border-start, var(--e-nav-border, 0)) !important;
+    border-radius: var(--e-nav-radius, var(--page-nav-button-border-radius)) !important;
+
+    &:hover:not([selected]) {
+        background-color: var(--e-nav-hover-background, var(--page-nav-button-background-color-hover)) !important;
+    }
+
+    &[selected] {
+        background-color: var(--e-nav-selected-background, var(--page-nav-button-background-color-selected)) !important;
+        border-color: var(--e-nav-selected-border, transparent) !important;
+        border-inline-start: var(--e-nav-border-start-selected, var(--e-nav-border, 0)) !important;
+        font-weight: var(--e-nav-selected-weight, var(--font-weight-semibold)) !important;
+    }
+
+    &::before {
+        display: var(--e-nav-indicator, block) !important;
+    }
+}
+
+.page-nav-icon {
+    width: var(--e-nav-icon-size, var(--icon-size)) !important;
+    height: var(--e-nav-icon-size, var(--icon-size)) !important;
+    padding: var(--e-nav-icon-padding, 0) !important;
+    box-sizing: border-box !important;
+    flex-shrink: 0 !important;
+    content: var(--e-nav-icon, normal) !important;
+    object-fit: var(--e-nav-icon-fit, fill) !important;
+    object-position: 0 0 !important;
+}
+
+/* Buttons and dropdowns */
+:is(.button-background:not([type~="ghost"], [type="primary"], [type="destructive"]), .select-wrapper) {
+    background-image: var(--e-button-image, none) !important;
+    background-clip: padding-box !important;
+    border: var(--e-button-border, var(--button-border)) !important;
+    border-color: var(--e-button-border-color, var(--button-border-color)) !important;
+    box-shadow: var(--e-button-shadow, none) !important;
+
+    :is(button:hover > &, &.select-wrapper:hover) {
+        background-color: var(--e-button-color-hover, var(--button-background-color-hover)) !important;
+        border-color: var(--e-button-border-color-hover, var(--button-border-color-hover)) !important;
+        box-shadow: var(--e-button-shadow-hover, none) !important;
+    }
+
+    button:hover:active > & {
+        background-color: var(--e-button-color-active, var(--button-background-color-active)) !important;
+        border-color: var(--e-button-border-color-active, var(--button-border-color-active)) !important;
+        box-shadow: var(--e-button-shadow-active, none) !important;
+    }
+}
+
+/* Checkboxes and radio buttons */
+input:is([type="checkbox"], [type="radio"]) {
+    appearance: var(--e-check-appearance, auto) !important;
+    box-sizing: border-box !important;
+    border: var(--e-check-border, initial) !important;
+    border-radius: 2px !important;
+    background: var(--e-check-image, none) !important;
+    box-shadow: var(--e-check-shadow, none) !important;
+    -moz-context-properties: fill !important;
+    fill: var(--e-check-fill, #2292d0) !important;
+
+    &[type="radio"] {
+        border-radius: 50% !important;
+    }
+
+    &:checked {
+        background: var(--e-checkbox-checked-image, none) !important;
+    }
+
+    &[type="radio"]:checked {
+        background: var(--e-radio-checked-image, none) !important;
+    }
+
+    &:disabled {
+        opacity: .5 !important;
+    }
+}
+
+/* Text fields */
+input:is([type="text"], [type="search"], [type="number"]) {
+    border-color: var(--e-input-border-color, var(--input-text-border-color)) !important;
+}
+
+/* Modern decorations */
+.container > .image-container {
+    display: var(--e-promo-image, flex) !important;
+}
+
+fieldset > legend .icon {
+    display: var(--e-heading-icon, inline) !important;
+}
+
+}

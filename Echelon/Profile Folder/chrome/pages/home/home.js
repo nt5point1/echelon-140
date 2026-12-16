@@ -1,12 +1,20 @@
 var { PrefUtils, BrandUtils } = ChromeUtils.importESModule("chrome://userscripts/content/echelon_utils.sys.mjs");
 let { PrivateBrowsingUtils } = ChromeUtils.importESModule("resource://gre/modules/PrivateBrowsingUtils.sys.mjs");
 let { SessionStore } = ChromeUtils.importESModule("resource:///modules/sessionstore/SessionStore.sys.mjs");
+var { AppConstants } = ChromeUtils.importESModule("resource://gre/modules/AppConstants.sys.mjs");
+const homeBundle = Services.strings.createBundle("chrome://echelon/locale/properties/home.properties");
 let root = document.documentElement;
 let style = PrefUtils.tryGetIntPref("Echelon.Appearance.Homepage.Style");
 let newLogo = PrefUtils.tryGetBoolPref("Echelon.Appearance.NewLogo");
 let snippets = PrefUtils.tryGetBoolPref("Echelon.Homepage.HideCustomSnippets");
 let product = BrandUtils.getBrandingKey("brandShortName");
-
+let SearchService = null;
+try {
+    SearchService = Services.search
+        ?? ChromeUtils.importESModule("moz-src:///toolkit/components/search/SearchService.sys.mjs").SearchService;
+} catch (e) {
+    console.error("Echelon: couldn't load SearchService", e);
+}
 function createHomePage() {
     let container = document.body;
 
@@ -18,7 +26,7 @@ function createHomePage() {
         </html:div>
 
         <html:div id="searchContainer">
-        <html:form method="get" name="searchForm" id="searchForm" onsubmit="onSearchSubmit(event)">
+        <html:form method="get" name="searchForm" id="searchForm" >
             <html:div id="searchLogoContainer"><img id="searchEngineLogo" /></html:div>
             <html:div id="searchInputContainer">
             <html:input type="text" name="q" value="" id="searchText" maxlength="256" placeholder="" />
@@ -40,7 +48,7 @@ function createHomePage() {
         </html:div>
 
         <html:div id="launcher">
-            <html:button id="restorePreviousSession" onclick="restoreLastSession()">${homeBundle.GetStringFromName("restoreLastSessionButton")}</html:button>
+            <html:button id="restorePreviousSession" >${homeBundle.GetStringFromName("restoreLastSessionButton")}</html:button>
         </html:div>
         </html:div>
 
@@ -49,8 +57,8 @@ function createHomePage() {
                 <html:a href="http://www.mozilla.com/about/">${homeBundle.GetStringFromName("aboutMozilla")}</html:a>
             </html:div>
             <html:div id="syncLinksContainer">
-                <html:a onclick="windowRoot.ownerGlobal.openPreferences('sync');" class="sync-link" id="setupSyncLink">${homeBundle.GetStringFromName("syncSetup")}</html:a>
-                <html:a onclick="windowRoot.ownerGlobal.gSync.openConnectAnotherDevice();" class="sync-link" id="pairDeviceLink">${homeBundle.GetStringFromName("pairDevice")}</html:a>
+                <html:a  class="sync-link" id="setupSyncLink">${homeBundle.GetStringFromName("syncSetup")}</html:a>
+                <html:a  class="sync-link" id="pairDeviceLink">${homeBundle.GetStringFromName("pairDevice")}</html:a>
             </html:div>
         </html:div>
     `
@@ -66,10 +74,9 @@ function createHomePage() {
             <html:img id="brandLogo"/>
 
             <html:div id="searchContainer">
-                <html:form name="searchForm" id="searchForm" onsubmit="onSearchSubmit(event)">
+                <html:form name="searchForm" id="searchForm" >
                 <html:div id="searchLogoContainer"><img id="searchEngineLogo"/></html:div>
-                <html:input type="text" name="q" value="" id="searchText" maxlength="256"
-                        autofocus="autofocus" />
+                <html:input type="text" name="q" value="" id="searchText" maxlength="256"/>
                 <html:input id="searchSubmit" type="submit" value="${homeBundle.GetStringFromName("searchEngineButton")}"/>
                 </html:form>
             </html:div>
@@ -85,14 +92,14 @@ function createHomePage() {
             <html:div class="spacer"/>
 
             <html:div id="launcher">
-            <html:button class="launchButton" id="downloads" onclick="windowRoot.ownerGlobal.DownloadsPanel.showDownloadsHistory();">${homeBundle.GetStringFromName("downloadsButton")}</html:button>
-            <html:button class="launchButton" id="bookmarks" onclick="windowRoot.ownerGlobal.PlacesCommandHook.showPlacesOrganizer('UnfiledBookmarks');">${homeBundle.GetStringFromName("bookmarksButton")}</html:button>
-            <html:button class="launchButton" id="history" onclick="windowRoot.ownerGlobal.PlacesCommandHook.showPlacesOrganizer('History');">${homeBundle.GetStringFromName("historyButton")}</html:button>
-            <html:button class="launchButton" id="addons" onclick="windowRoot.ownerGlobal.BrowserAddonUI.openAddonsMgr('addons://list/extension');">${homeBundle.GetStringFromName("addonsButton")}</html:button>
-            <html:button class="launchButton" id="sync" onclick="windowRoot.ownerGlobal.openPreferences('sync');">${homeBundle.GetStringFromName("syncButton")}</html:button>
-            <html:button class="launchButton" id="settings" onclick="windowRoot.ownerGlobal.openPreferences();">${homeBundle.GetStringFromName("settingsButton")}</html:button>
+            <html:button class="launchButton" id="downloads" >${homeBundle.GetStringFromName("downloadsButton")}</html:button>
+            <html:button class="launchButton" id="bookmarks" >${homeBundle.GetStringFromName("bookmarksButton")}</html:button>
+            <html:button class="launchButton" id="history" >${homeBundle.GetStringFromName("historyButton")}</html:button>
+            <html:button class="launchButton" id="addons" >${homeBundle.GetStringFromName("addonsButton")}</html:button>
+            <html:button class="launchButton" id="sync" >${homeBundle.GetStringFromName("syncButton")}</html:button>
+            <html:button class="launchButton" id="settings" >${homeBundle.GetStringFromName("settingsButton")}</html:button>
             <html:div id="restorePreviousSessionSeparator"/>
-            <html:button class="launchButton" id="restorePreviousSession" onclick="restoreLastSession()">${homeBundle.GetStringFromName("restoreLastSessionButton")}</html:button>
+            <html:button class="launchButton" id="restorePreviousSession" >${homeBundle.GetStringFromName("restoreLastSessionButton")}</html:button>
             </html:div>
 
             <html:a id="aboutMozilla" href="http://www.mozilla.com/about/"/>
@@ -105,27 +112,32 @@ function createHomePage() {
 
     document.head.appendChild(MozXULElement.parseXULToFragment(stylesheet));
     container.appendChild(MozXULElement.parseXULToFragment(homeFragment));
+	bindHomeHandlers();
 
     // Set links on snippets
     document.querySelector("#defaultSnippet1 a").href = "https://www.mozilla.org/firefox/features/?utm_source=snippet&utm_medium=snippet&utm_campaign=default+feature+snippet";
     document.querySelector("#defaultSnippet2 a").href = "https://addons.mozilla.org/firefox/?utm_source=snippet&utm_medium=snippet&utm_campaign=addons";
 
-    Services.search.getDefault().then(engine => {
-		window.engine = engine;
-		
-		/* Only Google has a logo. Others use placeholder. */
-		if (engine._name != "Google" && style > 4)
-		{
-			document.getElementById("searchEngineLogo").hidden = true;
-			document.getElementById("searchText").placeholder = engine._name;
-		}
+    if (SearchService)
+    {
+        SearchService.getDefault().then(engine => {
+            const engineName = engine.name ?? engine._name;
 
-        if (style == 4)
-        {
-            document.getElementById("searchText").placeholder = homeBundle.GetStringFromName("searchEngineButton");
-            document.getElementById("searchSubmit").value = "▶";
-        }
-	});
+            /* Only Google has a logo. Others use placeholder. */
+            if (engineName != "Google" && style > 4)
+            {
+                document.getElementById("searchEngineLogo").hidden = true;
+                document.getElementById("searchText").placeholder = engineName;
+            }
+        }).catch(e => console.error("Echelon: default search engine unavailable", e));
+    }
+
+    // This doesn't need the engine, so it shouldn't depend on the lookup above.
+    if (style == 4)
+    {
+        document.getElementById("searchText").placeholder = homeBundle.GetStringFromName("searchEngineButton");
+        document.getElementById("searchSubmit").value = "▶";
+    }
 
     if (style >= 3) {
         let brandLogo = document.createElement("div");
@@ -148,7 +160,26 @@ function createHomePage() {
     fitToWidth();
     window.addEventListener("resize", fitToWidth);  
 }
+function getMainWindow() {
+    return windowRoot?.ownerGlobal
+        ?? window.browsingContext?.topChromeWindow
+        ?? Services.wm.getMostRecentWindow("navigator:browser");
+}
 
+function bindHomeHandlers() {
+    const on = (id, evt, fn) => document.getElementById(id)?.addEventListener(evt, fn);
+    const win = getMainWindow;
+    on("searchForm", "submit", onSearchSubmit);
+    on("restorePreviousSession", "click", () => restoreLastSession());
+    on("setupSyncLink", "click", () => win().openPreferences("sync"));
+    on("pairDeviceLink", "click", () => win().gSync.openConnectAnotherDevice());
+    on("downloads", "click", () => win().DownloadsPanel.showDownloadsHistory());
+    on("bookmarks", "click", () => win().PlacesCommandHook.showPlacesOrganizer("UnfiledBookmarks"));
+    on("history", "click", () => win().PlacesCommandHook.showPlacesOrganizer("History"));
+    on("addons", "click", () => win().BrowserAddonUI.openAddonsMgr("addons://list/extension"));
+    on("sync", "click", () => win().openPreferences("sync"));
+    on("settings", "click", () => win().openPreferences());
+}
 function insertCustomSnippets()
 {
     let defaultSnippetsElt = document.getElementById("defaultSnippets");
@@ -250,14 +281,15 @@ function updateHomepageStyle() {
     document.title = homeBundle.formatStringFromName("title_format", [BrandUtils.getBrandingKey("brandFullName")]);
 }
 
-function onSearchSubmit(e)
+async function onSearchSubmit(e)
 {
-	if (window.engine && document.getElementById("searchText").value != "")
-	{
-		location.href = window.engine.getSubmission(document.getElementById("searchText").value)._uri.spec;
-	}
+    e.preventDefault();
+    const query = document.getElementById("searchText").value;
+    if (!query || !SearchService)
+        return;
 
-	e.preventDefault();
+    const engine = await SearchService.getDefault();
+    location.href = engine.getSubmission(query).uri.spec;
 }
 
 if (location.href.startsWith("about:newtab"))

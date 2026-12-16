@@ -28,13 +28,29 @@
 		visibility: collapse !important;
 	}
 
-	// maximized behavior
+	// Use the toolbar buttons only when the Firefox button shares their row.
+	&[tabs-on-top]:not([tabsintitlebar="true"][sizemode="normal"]) #titlebar-content,
+	&[tabs-on-top][chromehidden~="toolbar"] #titlebar-content,
 	&[tabsintitlebar="true"]:not([sizemode="maximized"])[tabs-on-top] #toolbar-menubar,
 	&[tabs-on-top] #TabsToolbar:not(.browser-titlebar),
-	&[tabs-on-top] #titlebar-content,
 	&[tabs-on-top] #toolbar-menubar:not([inactive="true"]) + #TabsToolbar {
 		.titlebar-buttonbox-container {
 			visibility: collapse !important;
+		}
+	}
+
+	&[tabsintitlebar="true"]:not([chromehidden~="toolbar"]) {
+		&[sizemode="normal"],
+		&[sizemode="maximized"]:not([tabs-on-top]) {
+			:is(#toolbar-menubar, #TabsToolbar) .titlebar-buttonbox-container {
+				display: none !important;
+			}
+		}
+
+		// With the tabs below the navigation bar, the titlebar spans the window.
+		&[sizemode="maximized"]:not([tabs-on-top]) #titlebar {
+			grid-template-areas: "firefox-button" "menu-bar" !important;
+			grid-auto-columns: auto !important;
 		}
 	}
 
@@ -57,14 +73,21 @@
 
 	// grid area for maximized layout
 	&[sizemode="maximized"] {
+		// The tab bar spans the full width under the Firefox button and the menu bar.
 		#titlebar {
 			display: grid !important;
-			grid-template-areas: "firefox-button menu-bar" "firefox-button tabbar" !important;
+			grid-template-areas: "firefox-button menu-bar" "tabbar tabbar" !important;
 			grid-auto-columns: min-content auto !important;
 		}
 
 		#titlebar-content {
 			grid-area: firefox-button !important;
+		}
+
+		// With the native titlebar, the Firefox button and caption buttons are hidden with visibility: collapse,
+		// which still sizes the min-content column and indents the menu bar; drop the column entirely.
+		&:not([tabsintitlebar="true"]) #titlebar-content {
+			display: none !important;
 		}
 
 		#toolbar-menubar {
@@ -74,6 +97,12 @@
 
 		#TabsToolbar {
 			grid-area: tabbar !important;
+		}
+
+		// A hidden menu bar has no height, so the tab bar takes its cell beside the Firefox button.
+		// Fx 153 may write inactive as a bare attribute, so match its presence.
+		&[tabs-on-top] #toolbar-menubar[inactive]:not([customizing]) + #TabsToolbar {
+			grid-area: menu-bar !important;
 		}
 	}
 }

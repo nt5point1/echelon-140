@@ -1,0 +1,30 @@
+/* Firefox 57 drew light form controls. A dark browser theme would otherwise
+   give the light page dark native fields; activity-stream-dark.css opts back in. */
+:root {
+  color-scheme: light;
+}
+
+/* Firefox 57 dispatched clicks on the button even over its icon. */
+.contentSearchOneOffItem > img {
+  pointer-events: none;
+}
+
+/* Chrome documents otherwise draw a missing-image frame over CSS icons. */
+img.empty-state-icon:not([src]),
+img.info-option-icon:not([src]) {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E");
+}
+
+.prefs-pane select[name="topSitesCount"] {
+  background-color: #FFF;
+  border: 1px solid #D7D7DB;
+  border-radius: 2px;
+  color: inherit;
+  font: inherit;
+  padding: 4px 8px;
+  width: 100%;
+}
+
+.prefs-pane select[name="topSitesCount"]:is(:hover, :focus):enabled {
+  border-color: #0060DF;
+}

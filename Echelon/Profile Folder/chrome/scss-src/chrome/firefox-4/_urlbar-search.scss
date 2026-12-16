@@ -249,20 +249,26 @@
     align-items: unset !important;
 }
 
+/* The toolbar centers its items, which leaves the splitter 0px tall */
+#urlbar-search-splitter {
+    align-self: stretch !important;
+    z-index: 1 !important;
+}
+
 #urlbar-container {
     min-height: var(--urlbar-min-height) !important;
     padding-block: 0 !important;
     margin-inline-end: 0 !important;
 
     &:hover {
-        #urlbar-background {
+        #urlbar-background, .urlbar-background {
             background-color: var(--urlbar-background-color-hover) !important;
             border-color: var(--urlbar-border-color-hover) !important;
         }
     }
     
     &[focused="true"] {
-        #urlbar-background {                
+        #urlbar-background, .urlbar-background {
             background-color: var(--urlbar-background-color-focused) !important;
             border-color: var(--urlbar-border-color-focused) !important;
         }
@@ -290,9 +296,9 @@
     height: auto !important;
 }
 
+.urlbar-background,
 #urlbar-background,
 #searchbar {
-    height: var(--urlbar-min-height) !important;
     padding: 2px !important;
     border: 1px solid;
     border-color: var(--urlbar-border-color) !important;
@@ -310,7 +316,7 @@
     #urlbar-container.unified-refresh-button {
         margin-inline-end: 0 !important;
 
-        #urlbar-background {
+        #urlbar-background, .urlbar-background {
             border-top-right-radius: 0 !important;
             border-bottom-right-radius: 0 !important;
             border-inline-end: 0 !important;

@@ -2,6 +2,7 @@
     --toolbarbutton-width: 30px !important;
     --toolbarbutton-height: 24px !important;
     --toolbarbutton-outer-padding: 1px 3px !important;
+    --toolbarbutton-padding-outer: 1px 3px !important; // Fx 153 name
     
     --toolbarbutton-background: rgba(151, 152, 153, 0.05) linear-gradient(rgba(251, 252, 253, 0.95), rgba(246, 247, 248, 0.47) 49%, rgba(231, 232, 233, 0.45) 51%, rgba(225, 226, 229, 0.3));
     --toolbarbutton-border-radius: 4.5px !important;
@@ -67,6 +68,7 @@
 
     &:not(.unified-extensions-item-action-button) .toolbarbutton-icon {
         --toolbarbutton-inner-padding: 0 !important;
+        --toolbarbutton-padding-inner: 0 !important; // Fx 153 name
         --toolbarbutton-border-radius: 0 !important;
         background-color: transparent !important;
         width: var(--toolbarbutton-icon-width) !important;
@@ -172,6 +174,7 @@
     
             .toolbarbutton-1 {
                 --toolbarbutton-outer-padding: 0 !important;
+                --toolbarbutton-padding-outer: 0 !important; // Fx 153 name
             }
     
             .toolbarbutton-menubutton-button {
@@ -192,6 +195,7 @@
 
                 .dropmarker-icon {
                     --toolbarbutton-inner-padding: 0 !important;
+                    --toolbarbutton-padding-inner: 0 !important; // Fx 153 name
                     --toolbarbutton-border-radius: 0 !important;
                     background-color: transparent !important;
                     width: var(--toolbarbutton-icon-width) !important;

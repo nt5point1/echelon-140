@@ -56,6 +56,10 @@ $panelGridItem: "& > toolbarbutton, *:not(" + $wideItems + ", .panel-customizati
             cursor: auto;
             outline-offset: -5px;
             vertical-align: top;
+            // Firefox 29 baseline-aligned grid items at the icon's bottom edge. The
+            // placeholder child's 2px top padding put its icon 2px lower than a
+            // button's, which lifted the whole placeholder 2px above the row.
+            margin-top: -2px;
         }
 
         &[customizing] > .panel-customization-placeholder {
@@ -65,10 +69,11 @@ $panelGridItem: "& > toolbarbutton, *:not(" + $wideItems + ", .panel-customizati
     }
 
     .panel-customization-placeholder-child {
-        // margin: 6px 0 0;
-        // padding: 2px 6px;
-        // border: 1px solid transparent;
-        padding: 0 !important;
+        // Firefox 29 sized the placeholder like a grid button including its
+        // top margin, so the outline spans the whole row.
+        margin: 6px 0 0 !important;
+        padding: 2px 6px !important;
+        border: 1px solid transparent !important;
     }
 
     #PanelUI-contents-scroller {
@@ -135,7 +140,9 @@ $panelGridItem: "& > toolbarbutton, *:not(" + $wideItems + ", .panel-customizati
             -moz-appearance: none !important;
             flex-direction: column;
             width: $menu-panel-button-width !important;
-            height: calc(51px + 2.2em) !important;
+            // Whole pixels, like old Firefox: otherwise icons and labels jump by a pixel
+            // while the panel slides to a subview.
+            height: calc(51px + round(up, 2.2em, 1px)) !important;
         }
 
         #{$panelGridItem} {
@@ -146,17 +153,32 @@ $panelGridItem: "& > toolbarbutton, *:not(" + $wideItems + ", .panel-customizati
             // outside of customise mode:
             display: inline-flex;
 
-            .toolbarbutton-multiline-text,
-            .toolbarbutton-menubutton-button > .toolbarbutton-multiline-text {
-                line-height: 1.2;
-                max-height: 2.4em;
-            }
+            // Firefox 29 and 56 centred the button contents (toolkit's box-pack) and
+            // let the label grow only up to two lines, leaving space above the icon.
+            justify-content: center;
 
             .toolbarbutton-text,
             .toolbarbutton-multiline-text {
+                flex: 1;
+                line-height: 1.1;
+                max-height: round(up, 2.2em, 1px);
+                overflow: clip;
+                overflow-clip-margin: 2px;
                 text-align: center;
-                margin: 2px 0 0 !important;
+                margin: 2px 0 1px !important;
                 white-space: normal;
+
+                // Firefox draws the text in this box and crops it to the line height, which
+                // cut the tails off letters like "g". The label itself does the clipping.
+                &::before {
+                    overflow: visible !important;
+                }
+
+                // Firefox 56 loosened the label to 1.2 line-height / 2.4em.
+                @at-root :root[echelon-style-7] & {
+                    line-height: 1.2;
+                    max-height: round(up, 2.4em, 1px);
+                }
             }
 
             .toolbarbutton-menubutton-button > .toolbarbutton-multiline-text {
@@ -241,7 +263,7 @@ $panelGridItem: "& > toolbarbutton, *:not(" + $wideItems + ", .panel-customizati
                 min-width: $menu-panel-button-width !important;
                 max-width: $menu-panel-button-width !important;
                 padding: .5em !important;
-                height: calc(2.2em + 4px) !important;
+                height: calc(round(2.2em, 1px) + 4px) !important;
                 max-height: none !important;
 
                 align-self: horizontal !important;
@@ -371,9 +393,9 @@ $panelGridItem: "& > toolbarbutton, *:not(" + $wideItems + ", .panel-customizati
     #PanelUI-customize,
     #PanelUI-quit {
         margin: 0;
-        padding: 11px 0;
+        padding-block: 10px !important; // overridden by toolkit's toolbarbutton padding
         box-sizing: border-box;
-        min-height: 40px;
+        min-height: 2em;
         appearance: none !important;
         -moz-appearance: none !important;
         -moz-default-appearance: none !important;
@@ -382,6 +404,12 @@ $panelGridItem: "& > toolbarbutton, *:not(" + $wideItems + ", .panel-customizati
         border-radius: 0;
         transition: background-color;
         flex-direction: row;
+
+        // Firefox 56 footer rows: padding 11px 0, min-height 40px.
+        @at-root :root[echelon-style-7] & {
+            padding-block: 11px !important;
+            min-height: 40px;
+        }
     }
 
     .addon-banner-item > .toolbarbutton-text,
@@ -571,8 +599,14 @@ $panelGridItem: "& > toolbarbutton, *:not(" + $wideItems + ", .panel-customizati
        outline-color: #992e2e;
     }
 
+    // Firefox 56 hid Sync in customize mode (#main-window[customizing] #PanelUI-fxa-container);
+    // Firefox 29 showed it.
+    @at-root :root[echelon-style-7] #customization-panelWrapper & #PanelUI-fxa-container {
+        display: none;
+    }
+
     @at-root #customization-panelWrapper & #PanelUI-customize {
-        color: white;
+        color: white !important; // toolkit's toolbarbutton:hover sets -moz-buttonhovertext
         background-color: rgb(116,191,67) !important;
         text-shadow: none;
         margin-top: -1px;
@@ -590,19 +624,20 @@ $panelGridItem: "& > toolbarbutton, *:not(" + $wideItems + ", .panel-customizati
         }
     }
 
-    @at-root #customization-panelWrapper & #PanelUI-fxa-container {
-        // This used to display in old versions of Firefox, but I was lazy
-        // right before release. Here is what 56 did:
-        display: none;
-    }
-
     @mixin footerToolbarSeparator() {
         & > toolbarseparator {
             border: 0 !important;
             border-left: 1px solid hsla(210,4%,10%,.14) !important;
             margin: 7px 0 7px !important;
+            padding: 0 !important; // Firefox 29 separators were 1px; modern panel/toolbar CSS pads them
             appearance: none !important;
             -moz-appearance: none !important;
+
+            // Modern toolbar.css draws non-native separators with a ::before
+            // line in the text colour; outside a <panel> (customize mode) it shows.
+            &::before {
+                display: none !important;
+            }
         }
 
         &:hover > toolbarseparator {

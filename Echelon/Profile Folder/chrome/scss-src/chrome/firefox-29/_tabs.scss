@@ -78,8 +78,15 @@
 
         &:not([pinned]) {
             min-width: 100px !important;
-            max-width: var(--tab-max-width) !important;
-            width: 0 !important;
+
+            // See firefox-4/_tabs.scss
+            &:not(:where([movingtab] *)) {
+                max-width: var(--tab-max-width) !important;
+            }
+
+            &:not([dragtarget]) {
+                width: 0 !important;
+            }
 
             &:not([fadein]) {
                 max-width: 0.1px !important;

@@ -18,6 +18,47 @@
                                     0 1px 1px rgba(0, 0, 0, .2) inset !important;
 }
 
+// Nocturne with default branding (set by EchelonThemeManager)
+:root[echelon-nocturne-branding]:not([privatebrowsingmode="temporary"]) {
+    --appmenu-button-border-color: hsla(268, 70%, 15%, .9) !important;
+    --appmenu-button-hover-border-color: hsla(268, 70%, 15%, .9) !important;
+    --appmenu-button-active-border-color: hsla(268, 70%, 15%, .9) !important;
+
+    --appmenu-button-normal-background: linear-gradient(hsl(266, 55%, 58%), hsl(268, 65%, 30%) 95%) !important;
+    --appmenu-button-hover-background: -moz-radial-gradient(center bottom, farthest-side, hsla(270, 100%, 90%, .5) 10%, hsla(270, 100%, 90%, 0) 70%),
+                                       -moz-radial-gradient(center bottom, farthest-side, hsl(268, 80%, 65%), hsla(270, 100%, 85%, 0)),
+                                       linear-gradient(hsl(266, 55%, 54%), hsl(268, 65%, 26%) 95%) !important;
+    --appmenu-button-active-background: linear-gradient(hsl(266, 55%, 48%), hsl(268, 65%, 22%) 95%) !important;
+
+    --appmenu-button-normal-shadow: 0 1px 0 rgba(255, 255, 255, .25) inset, 0 0 2px 1px rgba(255, 255, 255, .25) inset !important;
+    --appmenu-button-hover-shadow: 0 1px 0 rgba(255, 255, 255, .1) inset,
+                                   0 0 2px 1px hsla(270, 100%, 88%, .7) inset,
+                                   0 -1px 0 hsla(270, 100%, 88%, .5) inset !important;
+    --appmenu-button-active-shadow: 0 2px 3px rgba(0, 0, 0, .4) inset,
+                                    0 1px 1px rgba(0, 0, 0, .2) inset !important;
+}
+
+// Custom tint from Echelon Options; after the branding rules so it wins over them at equal specificity.
+// --echelon-appmenu-tint is set by EchelonThemeManager.
+:root[echelon-appearance-appmenutint-enabled]:not([privatebrowsingmode="temporary"]) {
+    --appmenu-button-border-color: color-mix(in srgb, color-mix(in srgb, var(--echelon-appmenu-tint), black 65%) 90%, transparent) !important;
+    --appmenu-button-hover-border-color: color-mix(in srgb, color-mix(in srgb, var(--echelon-appmenu-tint), black 65%) 90%, transparent) !important;
+    --appmenu-button-active-border-color: color-mix(in srgb, color-mix(in srgb, var(--echelon-appmenu-tint), black 65%) 90%, transparent) !important;
+
+    --appmenu-button-normal-background: linear-gradient(color-mix(in srgb, var(--echelon-appmenu-tint), white 35%), color-mix(in srgb, var(--echelon-appmenu-tint), black 15%) 95%) !important;
+    --appmenu-button-hover-background: -moz-radial-gradient(center bottom, farthest-side, color-mix(in srgb, color-mix(in srgb, var(--echelon-appmenu-tint), white 75%) 50%, transparent) 10%, transparent 70%),
+                                       -moz-radial-gradient(center bottom, farthest-side, color-mix(in srgb, var(--echelon-appmenu-tint), white 15%), transparent),
+                                       linear-gradient(color-mix(in srgb, var(--echelon-appmenu-tint), white 30%), color-mix(in srgb, var(--echelon-appmenu-tint), black 20%) 95%) !important;
+    --appmenu-button-active-background: linear-gradient(color-mix(in srgb, var(--echelon-appmenu-tint), white 25%), color-mix(in srgb, var(--echelon-appmenu-tint), black 30%) 95%) !important;
+
+    --appmenu-button-normal-shadow: 0 1px 0 rgba(255, 255, 255, .25) inset, 0 0 2px 1px rgba(255, 255, 255, .25) inset !important;
+    --appmenu-button-hover-shadow: 0 1px 0 rgba(255, 255, 255, .1) inset,
+                                   0 0 2px 1px color-mix(in srgb, color-mix(in srgb, var(--echelon-appmenu-tint), white 70%) 70%, transparent) inset,
+                                   0 -1px 0 color-mix(in srgb, color-mix(in srgb, var(--echelon-appmenu-tint), white 70%) 50%, transparent) inset !important;
+    --appmenu-button-active-shadow: 0 2px 3px rgba(0, 0, 0, .4) inset,
+                                    0 1px 1px rgba(0, 0, 0, .2) inset !important;
+}
+
 // Private Browsing Colors
 :root[privatebrowsingmode="temporary"] {
     --appmenu-button-border-color: rgba(43, 8, 65, .9) !important;
@@ -146,47 +187,139 @@
     }
 }
 
+.button-menu-dropmarker {
+    appearance: none;
+    fill: currentColor;
+}
+
 #appmenu-button-container[open="true"],
 #appmenu-button[open="true"] {
     border-radius: 0 !important;
 }
 
-/* Container properties */
+// Native menu widgets paint Windows colors even when the popup has a CSS background.
 #echelon-appmenu-button-menu {
-	appearance: none !important;
+    --appmenu-background: #f0f0f0;
+    --appmenu-primary: #f8f8f8;
+    --appmenu-secondary: #f1f5fb;
+    --appmenu-shadow: #ccd6ea;
+    --appmenu-border: #a0a0a0;
+    --appmenu-text: #000;
+    --appmenu-disabled: #707070;
+    --appmenu-separator: #dedede;
+    --appmenu-hover: linear-gradient(#edf6ff, #dcecff);
+    --appmenu-hover-border: #abc9ea;
+
+    :root[lwtheme-brighttext] & {
+        --appmenu-background: #1d2125;
+        --appmenu-primary: #1d2125;
+        --appmenu-secondary: #242c36;
+        --appmenu-shadow: rgba(0, 0, 0, .6);
+        --appmenu-border: #3a3e43;
+        --appmenu-text: #e9eaec;
+        --appmenu-disabled: #aeb5bd;
+        --appmenu-separator: hsla(210, 6%, 85%, .14);
+        --appmenu-hover: hsl(207, 55%, 40%);
+        --appmenu-hover-border: hsl(206, 70%, 52%);
+    }
+
+    &, menupopup {
+        appearance: none !important;
+        background: var(--appmenu-background) !important;
+        border: 1px solid var(--appmenu-border) !important;
+        color: var(--appmenu-text) !important;
+    }
+
+    menupopup {
+        padding: 2px !important;
+    }
+
+    #appmenuSecondaryPane menupopup {
+        background: var(--appmenu-secondary) !important;
+    }
+
+    :is(menu, menuitem, toolbarbutton, .splitmenu-menuitem) {
+        appearance: none !important;
+        min-height: 22px;
+        background: transparent !important;
+        color: var(--appmenu-text) !important;
+        text-shadow: none !important;
+        border-radius: 3px;
+
+        &[disabled="true"] {
+            color: var(--appmenu-disabled) !important;
+        }
+    }
+
+    :is(menu, menuitem)[_moz-menuactive="true"]:not([disabled="true"]),
+    menu[open="true"],
+    toolbarbutton:hover:not([disabled="true"]),
+    echelon-splitmenu[active="true"] > :is(.splitmenu-menuitem, .splitmenu-menu) {
+        background: var(--appmenu-hover) !important;
+        box-shadow: inset 0 0 0 1px var(--appmenu-hover-border) !important;
+    }
+
+    toolbarbutton {
+        min-height: 26px !important;
+    }
+
+    .splitmenu-menu, #appmenu-editmenu {
+        min-width: 28px;
+        justify-content: end;
+    }
+
+    :not(.splitmenu-menu, #appmenu-editmenu) > .menu-text {
+        appearance: none !important;
+        padding-inline-start: 30px !important;
+    }
+
+    .menu-iconic-left {
+        appearance: none !important;
+        width: 30px !important;
+        padding-inline-end: 5px;
+    }
+
+    [checked="true"] > .menu-iconic-left > .menu-iconic-icon {
+        width: 6px !important;
+        height: 11px !important;
+        border: solid currentColor;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+    }
+
+    .menu-right {
+        appearance: none !important;
+        width: 18px !important;
+        margin-inline-end: 2px !important;
+        justify-content: center;
+
+        &::before {
+            content: "";
+            border-block: 4px solid transparent;
+            border-inline-start: 4px solid currentColor;
+        }
+    }
+
+    menuseparator {
+        appearance: none !important;
+        min-height: 0 !important;
+        margin: 2px 0 3px !important;
+        padding: 0 !important;
+        border: 0 !important;
+        border-top: 1px solid var(--appmenu-separator) !important;
+    }
 }
 
 .splitmenu-menuitem {
 	flex: 1;
-	appearance: menuitem;
     align-items: center;
 	font: menu;
 	list-style-image: none;
 	margin-right: 1px;
-	
-	&[disabled="true"] {
-		color: GrayText;
-		text-shadow: none;
-		
-		@media all and (-moz-windows-classic) {
-			& {
-				color: ThreeDShadow;
-				text-shadow: 1px 1px ThreeDHighlight;
-			}
-		}
-	}
 }
 
 echelon-splitmenu {
 	display: flex;
-
-	&[active="true"] {
-		& .splitmenu-menuitem,
-		& .splitmenu-menu {
-			background-color: highlight;
-			color: -moz-menuhovertext;
-		}
-	}
 }
 
 // Thin expander buttons
@@ -215,63 +348,37 @@ echelon-splitmenu .splitmenu-menu > .menu-accel-container,
 	min-height: 1em;
 }
 
-#echelon-appmenu-button-menu .menu-iconic-left {
-	appearance: auto !important;
-	-moz-default-appearance: menuimage !important;
-
-    :root[echelon-system-style="winxp"] & {
-        width: unset !important;
-    }
-}
-
-#echelon-appmenu-button-menu :is([type="checkbox"], [checked="true"]) .menu-iconic-left {
-	-moz-default-appearance: menucheckbox !important;
-}
-
 #appmenuSecondaryPane .menu-iconic-text {
 	margin-inline-end: 6px !important;
 }
 
-@media not (-moz-windows-classic)
-{
+#appmenuPrimaryPane {
+    border-inline-end: 1px solid var(--appmenu-border);
 
+    menuitem:where([disabled="true"]) {
+        font-style: italic !important;
+    }
+}
+
+:root[echelon-appearance-blue]:not([echelon-system-style="winxp"]),
+:root[lwtheme-brighttext] {
     #appmenuPrimaryPane {
-        border-inline-end: 1px solid ThreeDShadow;
+        background-color: var(--appmenu-primary);
+        padding: 2px;
+        border-inline-end: none;
     }
 
-    @media all and not (-moz-windows-classic) { 
-        :root[echelon-appearance-blue]:not([echelon-system-style="winxp"]) {
-            #appmenuPrimaryPane {
-                background-color: rgba(255, 255, 255, 0.5);
-                padding: 2px;
-                border-inline-end: none;
-            }
-            
-            #appmenuSecondaryPane {
-                background-color: #f1f5fb;
-                box-shadow: 1px 0 2px rgb(204, 214, 234) inset;
-                padding-top: 2px;
-                padding-bottom: 2px;
-                border-inline-start: 3px;
-                border-inline-end: 2px;
-            }
-            
-            #appmenuSecondaryPane:-moz-locale-dir(rtl) {
-                box-shadow: -1px 0 2px rgb(204, 214, 234) inset;
-            }
+    #appmenuSecondaryPane {
+        background-color: var(--appmenu-secondary);
+        box-shadow: 1px 0 2px var(--appmenu-shadow) inset;
+        padding-block: 2px;
+        border-inline-start: 3px;
+        border-inline-end: 2px;
+
+        &:-moz-locale-dir(rtl) {
+            box-shadow: -1px 0 2px var(--appmenu-shadow) inset;
         }
     }
-	
-	#appmenuSecondaryPane menupopup {
-		appearance: none !important;
-		background-color: #f1f5fb !important;
-		border: 1px solid ThreeDShadow !important;
-		padding: 2px !important;
-	}
-	
-	#appmenuPrimaryPane menuitem:where([disabled="true"]) {
-		font-style: italic !important;
-	}
 }
 
 #appmenuPrimaryPane toolbarbutton .toolbarbutton-icon {

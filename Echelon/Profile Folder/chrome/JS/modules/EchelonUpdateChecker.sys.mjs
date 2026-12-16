@@ -8,8 +8,8 @@ var { _ucUtils } = ChromeUtils.importESModule("chrome://userchromejs/content/uti
 export class EchelonUpdateChecker
 {
     static DO_NOT_UPDATE_PREF = "Echelon.Option.NoUpdateChecks";
-    static GITHUB_REPOSITORY = "echelon-theme/echelon";
-    static GITHUB_REPOSITORY_BRANCH = "upper-echelon";
+    static GITHUB_REPOSITORY = "nt5point1/echelon-140";
+    static GITHUB_REPOSITORY_BRANCH = "main";
     static BUILD_FILE_PATH_REMOTE = "Echelon/Profile Folder/chrome/version.json";
     static BUILD_FILE_PATH_LOCAL = "chrome://userchrome/content/version.json";
     
@@ -88,6 +88,11 @@ export class EchelonUpdateChecker
 
             return isUpdateAvailable;
         }
-        catch {e} {}
+        catch (e)
+        {
+            // Offline, or GitHub is unreachable.
+            console.warn("Echelon update check failed:", e);
+            return false;
+        }
     }
 }

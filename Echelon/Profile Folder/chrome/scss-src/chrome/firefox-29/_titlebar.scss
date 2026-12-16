@@ -20,7 +20,8 @@
         }
     }
 
-    &[tabsintitlebar][sizemode="normal"][chromehidden~="menubar"] #toolbar-menubar ~ #TabsToolbar .toolbar-items,
+    // Fx 153 writes autohide as a bare attribute, so [autohide="true"] no longer matches: don't depend on it
+    &[tabsintitlebar][sizemode="normal"] #toolbar-menubar ~ #TabsToolbar .toolbar-items,
     &[tabsintitlebar][sizemode="normal"] #toolbar-menubar[autohide="true"][inactive] ~ #TabsToolbar .toolbar-items {
         margin-top: 15px !important;
     }

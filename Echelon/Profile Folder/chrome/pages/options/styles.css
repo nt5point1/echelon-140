@@ -277,12 +277,18 @@ checkbox:not([checked]) + radiogroup {
   pointer-events: none;
   mask-image: linear-gradient(to bottom, black, transparent);
 }
+checkbox:not([checked]) + .appmenu-tint-container {
+  opacity: 0.5;
+  pointer-events: none;
+}
 checkbox .checkbox-check {
   appearance: none;
   background-color: #FFF !important;
   border: 1px solid #CCC !important;
   border-radius: 2px;
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 1px 0 rgba(204, 204, 204, 0.25);
+  width: var(--checkbox-size);
+  height: var(--checkbox-size);
 }
 checkbox .checkbox-check[disabled] {
   opacity: 0.4;
@@ -588,6 +594,42 @@ label:not(.header)[needs-restart-label]::after {
 
 .about-section-text {
   margin: 0;
+}
+
+/* Contributors list */
+#contributors .about-content-header {
+  max-width: none;
+  align-self: flex-start;
+}
+
+.credits-row {
+  gap: 10px;
+  padding-inline-start: 13px;
+}
+
+.credits-picture {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #B7C6D4;
+  border-radius: 2px;
+}
+
+.credits-person {
+  color: #000;
+  text-decoration: none;
+}
+
+.credits-person:hover {
+  text-decoration: underline;
+}
+
+.view-credits-button[aria-expanded="true"] .header-image {
+  transform: scaleX(-1);
+}
+
+.view-credits-button:focus-visible {
+  outline: 1px dotted currentColor;
+  outline-offset: -4px;
 }
 
 /*# sourceMappingURL=styles.css.map */

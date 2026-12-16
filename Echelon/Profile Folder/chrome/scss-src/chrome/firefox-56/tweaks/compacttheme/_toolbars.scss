@@ -3,6 +3,10 @@
 
     color: var(--chrome-color) !important;
 
+    #main-menubar > menu:not([_moz-menuactive="true"], [disabled="true"]) {
+        color: var(--chrome-color) !important;
+    }
+
     #navigator-toolbox > #nav-bar .toolbarbutton-1:not(.unified),
     #PersonalToolbar .bookmark-item:not(menuitem, .subviewbutton),
     #PersonalToolbar .toolbarbutton-1 {

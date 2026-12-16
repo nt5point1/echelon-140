@@ -1,6 +1,6 @@
 let { PrefUtils, VersionUtils } = ChromeUtils.importESModule("chrome://userscripts/content/echelon_utils.sys.mjs");
 let { ctypes } = ChromeUtils.importESModule("resource://gre/modules/ctypes.sys.mjs");
-
+var { AppConstants } = ChromeUtils.importESModule("resource://gre/modules/AppConstants.sys.mjs");
 let gOptionsBundle = document.getElementById("optionsBundle");
 let ncpQueryResult = window.matchMedia("(-moz-ev-native-controls-patch)");
 
@@ -14,6 +14,7 @@ g_themeManager.init(
     document.documentElement,
     {
         style: true,
+        dark: "always",
         bools: [
             "Echelon.Appearance.Blue",
             "Echelon.Appearance.NewLogo"
@@ -94,7 +95,7 @@ document.querySelector(".restart-later-button").addEventListener("click",  funct
 });
 
 document.querySelector(".restart-now-button").addEventListener("click",  function () {
-    windowRoot.ownerGlobal.UC_API.Runtime.restart(true);
+    getMainWindow().UC_API.Runtime.restart(true);
 });
 
 const restartPrompt = {
@@ -104,8 +105,7 @@ const restartPrompt = {
 	},
 };
 
-Services.prefs.addObserver("Echelon.Option.Branding", restartPrompt, false);
-Services.prefs.addObserver("Echelon.Appearance.NewLogo", restartPrompt, false);
+PrefUtils.observe(window, "Echelon.Option.Branding", restartPrompt);
 
 function switchCategory(event)
 {
@@ -138,9 +138,7 @@ const gPrefHandler = {
                 break;
             case "menulist":
 				if (element.getAttribute("type") == "string") {
-					element.value = Services.prefs.getStringPref(
-						element.getAttribute("preference")
-					);
+					element.value = PrefUtils.tryGetStringPref(element.getAttribute("preference"));
 				} 
 				else {
 					element.value = Services.prefs.getIntPref(
@@ -151,7 +149,7 @@ const gPrefHandler = {
                 break;
             case "echelon-menulist":
                 if (element.getAttribute("type") == "string") {
-                    element.setAttribute("value", Services.prefs.getStringPref(element.getAttribute("preference")));
+                    element.setAttribute("value", PrefUtils.tryGetStringPref(element.getAttribute("preference")));
                     element.setValue(element.getAttribute("value"));
                 } 
                 else {
@@ -170,63 +168,81 @@ const gPrefHandler = {
                             0
                         );
                         break;
+                    case "color":
+                        element.value = PrefUtils.tryGetStringPref(element.getAttribute("preference"));
+                        break;
                 }
                 break;
         }
     },
 
-    handleEvent: function PrefHandler_handleEvent(event)
+ 
+handleEvent: function PrefHandler_handleEvent(event)
+{
+    switch (event.type)
     {
-        switch (event.type)
+        case "input":
         {
-            case "CheckboxStateChange":
-                Services.prefs.setBoolPref(
-                    event.target.getAttribute("preference"),
-                    event.target.checked
-                );
-                break;
-            case "input":
+            let pref = event.target;
+            switch (pref.type)
             {
-                let pref = event.target;
-                switch (pref.type)
-                {
-                    case "number":
-                        if (pref.value && Number.isInteger(Number(pref.value)))
-                        {
-                            pref.removeAttribute("invalid");
-                            Services.prefs.setIntPref(
-                                pref.getAttribute("preference"),
-                                Number(pref.value)
-                            );
-                        }
-                        else
-                        {
-                            pref.setAttribute("invalid", "");
-                        }
-                        break;
-                }
+                case "number":
+                    if (pref.value && Number.isInteger(Number(pref.value)))
+                    {
+                        pref.removeAttribute("invalid");
+                        Services.prefs.setIntPref(
+                            pref.getAttribute("preference"),
+                            Number(pref.value)
+                        );
+                    }
+                    else
+                    {
+                        pref.setAttribute("invalid", "");
+                    }
+                    break;
+                case "color":
+                    Services.prefs.setStringPref(pref.getAttribute("preference"), pref.value);
+                    break;
             }
-            case "command":
-				if (event.target.parentElement.parentElement.getAttribute("type") == "string") {
-					Services.prefs.setStringPref(
-						event.target.parentElement.parentElement.getAttribute("preference"),
-						event.target.parentElement.parentElement.value
-					)
-				} else {
-					Services.prefs.setIntPref(
-						event.target.parentElement.parentElement.getAttribute("preference"),
-						Number(event.target.parentElement.parentElement.value)
-					);
-				};
-                break;
-            case "echelon-menulist-command":
-                Services.prefs.setStringPref(
-                    event.target.parentElement.parentElement.parentElement.getAttribute("preference"),
-                    event.target.parentElement.parentElement.parentElement.getAttribute("value")
+            break;
+        }
+
+        case "command":
+        {
+            let checkbox = event.target.closest?.("checkbox[preference]");
+            if (checkbox)
+            {
+                Services.prefs.setBoolPref(
+                    checkbox.getAttribute("preference"),
+                    checkbox.checked
                 );
                 break;
+            }
+
+            let owner = event.target.closest?.("radiogroup[preference], menulist[preference]");
+            if (!owner) break;
+
+            let name = owner.getAttribute("preference");
+            if (owner.getAttribute("type") == "string")
+            {
+                Services.prefs.setStringPref(name, owner.value);
+            }
+            else
+            {
+                let n = Number(owner.value);
+                if (!Number.isNaN(n)) Services.prefs.setIntPref(name, n);
+            }
+            break;
         }
-    },
+
+        case "echelon-menulist-command":
+            Services.prefs.setStringPref(
+                event.target.parentElement.parentElement.parentElement.getAttribute("preference"),
+                event.target.parentElement.parentElement.parentElement.getAttribute("value")
+            );
+            break;
+    }
+},
 
     observe: function PrefHandler_observe(subject, topic, data)
     {
@@ -243,8 +259,7 @@ const gPrefHandler = {
         {
             this.updatePref(pref);
         }
-        Services.prefs.addObserver(null, this);
-        document.addEventListener("CheckboxStateChange", this);
+        PrefUtils.observe(window, null, this);
         document.addEventListener("input", this);
         document.addEventListener("command", this);
         document.addEventListener("updateRadioGroup", this);
@@ -338,6 +353,11 @@ class ThemeUtils
             "name": "Firefox 56",
             "year": "2017",
 		},
+        5: { // Firefox 57 (Activity Stream)
+            "version": "57",
+            "name": "Firefox 57",
+            "year": "2017",
+		},
 	};
 }
 
@@ -375,7 +395,7 @@ const rebuildCards = {
 			buildPresetCards();
 	},
 };
-Services.prefs.addObserver("Echelon.Appearance.systemStyle", rebuildCards, false);
+PrefUtils.observe(window, "Echelon.Appearance.systemStyle", rebuildCards);
 document.addEventListener("DOMContentLoaded", buildPresetCards);
 
 let homepageContainer = document.getElementById("homepage-container");
@@ -425,15 +445,15 @@ function disableStyleExclusiveOptions() {
 document.addEventListener("echelon-menulist-command", disableAeroBlue);
 document.addEventListener("DOMContentLoaded", disableAeroBlue);
 
-const echelonStyle = {
-	observe: function (subject, topic, data) {
-		if (topic == "nsPref:changed")
-			disableStyleExclusiveOptions();
-	},
-};
-Services.prefs.addObserver("Echelon.Appearance.Style", echelonStyle, false);
+PrefUtils.observe(window, "Echelon.Appearance.Style", disableStyleExclusiveOptions);
 document.addEventListener("DOMContentLoaded", disableStyleExclusiveOptions);
-
+const ABOUT_CONTENT = {
+    "Services.appinfo.name": () => Services.appinfo.name,
+    "Services.appinfo.version": () => Services.appinfo.version,
+    "Services.appinfo.defaultUpdateChannel": () => Services.appinfo.defaultUpdateChannel,
+    "getWinVer()": () => getWinVer(),
+    "getTrueWinVer()": () => getTrueWinVer(),
+};
 async function loadVersion() {
     let localEchelonJSON = await EchelonUpdateChecker.getBuildData("local");
     let updateAvailable = await EchelonUpdateChecker.checkForUpdate();
@@ -465,7 +485,8 @@ async function loadVersion() {
 
     for (const aboutSection of document.querySelectorAll(".about-section-text[data-content]"))
     {
-        aboutSection.value = eval(aboutSection.dataset.content);
+        const fn = ABOUT_CONTENT[aboutSection.dataset.content];
+        aboutSection.value = fn ? fn() : "";
     }
 
     if (updateAvailable) {
@@ -478,7 +499,13 @@ async function loadVersion() {
 }
 document.addEventListener("DOMContentLoaded", loadVersion);
 
-let windowRootDocument = windowRoot.ownerGlobal.document.documentElement;
+function getMainWindow() {
+    return windowRoot?.ownerGlobal
+        ?? window.browsingContext?.topChromeWindow
+        ?? Services.wm.getMostRecentWindow("navigator:browser");
+}
+
+let windowRootDocument = getMainWindow().document.documentElement;
 
 function setLWTbg() {
     let isLwt = windowRootDocument.hasAttribute("lwtheme");
@@ -539,7 +566,7 @@ const lwtOffsetObserverPrefs = {
 	},
 };
 document.addEventListener("DOMContentLoaded", setLWTbg);
-Services.prefs.addObserver("extensions.activeThemeID", lwtOffsetObserverPrefs, false);
+PrefUtils.observe(window, "extensions.activeThemeID", lwtOffsetObserverPrefs);
 document.addEventListener("DOMContentLoaded", lwtOffsetObserver);
 
 function systemStyleMenuList() {
@@ -558,3 +585,121 @@ function systemStyleMenuList() {
     }
 }
 document.addEventListener("DOMContentLoaded", systemStyleMenuList);
+
+/*
+ * Contributors list on the About page. "title", "text" and "role" (optional) are keys in
+ * echelon-options.properties. Pictures are images/credits/<github>.png.
+ */
+const CREDITS = [
+    {
+        title: "credits_echelon",
+        people: [
+            { name: "Travis", github: "travy-patty", role: "credits_role_creator" },
+            { name: "aubymori", github: "aubymori" },
+        ],
+    },
+    {
+        title: "credits_maintainers",
+        people: [
+            { name: "nt5.1", github: "nt5point1" },
+            { name: "ImSwordQueen", github: "ImSwordQueen" },
+        ],
+    },
+    {
+        title: "credits_thanks",
+        text: "credits_thanks_text",
+    },
+];
+
+function createCreditsName(person) {
+    const url = `https://github.com/${person.github}`;
+    const el = document.createElementNS("http://www.w3.org/1999/xhtml", "a");
+    el.className = "credits-person";
+    el.textContent = person.name;
+    el.href = url;
+    el.addEventListener("click", event => {
+        event.preventDefault();
+        getMainWindow().openTrustedLinkIn(url, "tab");
+    });
+    return el;
+}
+
+function createCreditsRow(person) {
+    const row = MozXULElement.parseXULToFragment(`
+        <hbox class="about-section credits-row" align="center">
+            <html:img class="credits-picture" alt="" />
+            <vbox>
+                <html:b class="about-section-header"></html:b>
+                <label class="about-section-text" />
+            </vbox>
+        </hbox>
+    `);
+    row.querySelector(".credits-picture").src =
+        `chrome://userchrome/content/pages/options/images/credits/${person.github}.png`;
+    row.querySelector(".about-section-header").append(createCreditsName(person));
+    const role = row.querySelector(".about-section-text");
+    if (person.role) {
+        role.value = gOptionsBundle.getString(person.role);
+    }
+    else {
+        role.remove();
+    }
+    return row;
+}
+
+function buildCredits() {
+    const container = document.getElementById("contributors");
+
+    for (const group of CREDITS) {
+        const section = MozXULElement.parseXULToFragment(`
+            <vbox class="about-content-section">
+                <stack class="about-content-header">
+                    <hbox class="about-content-header-background">
+                        <hbox class="about-content-header-background-left"></hbox>
+                        <hbox class="about-content-header-background-middle" flex="1"></hbox>
+                        <hbox class="about-content-header-background-right"></hbox>
+                    </hbox>
+                    <label class="about-content-header-text" />
+                </stack>
+                <vbox class="about-section-content"></vbox>
+            </vbox>
+        `);
+        section.querySelector(".about-content-header-text").value = gOptionsBundle.getString(group.title);
+
+        const content = section.querySelector(".about-section-content");
+        if (group.people) {
+            content.append(...group.people.map(createCreditsRow));
+        }
+        if (group.text) {
+            const text = document.createElementNS("http://www.w3.org/1999/xhtml", "div");
+            text.className = "about-section";
+            text.textContent = gOptionsBundle.getString(group.text);
+            content.append(text);
+        }
+        container.append(section);
+    }
+}
+
+function showCredits(show) {
+    const button = document.getElementById("view-credits");
+
+    document.getElementById("contributors").hidden = !show;
+    document.getElementById("browserInfo").hidden = show;
+    button.setAttribute("aria-expanded", show);
+    button.querySelector(".header-text").value = gOptionsBundle.getString(show ? "credits_hide" : "credits_view");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    const button = document.getElementById("view-credits");
+    const toggle = () => showCredits(document.getElementById("contributors").hidden);
+
+    buildCredits();
+    showCredits(false);
+    button.addEventListener("click", toggle);
+    button.addEventListener("keydown", event => {
+        if (event.key == "Enter" || event.key == " ") {
+            event.preventDefault();
+            toggle();
+        }
+    });
+});

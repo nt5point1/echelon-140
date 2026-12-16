@@ -47,3 +47,5 @@ defaultPref("general.smoothScroll.stopDecelerationWeighting", ".4");
 
 // Enable CSS
 defaultPref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
+// Restore old search panel
+defaultPref("browser.search.widget.new", false);

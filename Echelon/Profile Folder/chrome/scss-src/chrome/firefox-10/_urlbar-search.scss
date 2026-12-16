@@ -10,7 +10,7 @@
     pointer-events: all !important;
 }
 
-#urlbar-background, #searchbar {
+.urlbar-background, #urlbar-background, #searchbar {
     border-radius: 2.5px !important;
 }
 
@@ -26,7 +26,6 @@
         background-position-y: center !important;
         margin-inline-start: 4px !important;
         margin-inline-end: 2px !important;
-        height: auto !important;
 
         &:hover {
             background-position-x: -11px !important;
@@ -130,6 +129,7 @@
                 }
     
                 #urlbar-background,
+                .urlbar-background,
                 .urlbar-input-container,
                 #urlbar-input-container {
                     clip-path: var(--urlbar-back-button-clip-path) !important;
@@ -147,6 +147,7 @@
                 margin-inline-start: -27px !important;
 
                 #urlbar-background,
+                .urlbar-background,
                 .urlbar-input-container,
                 #urlbar-input-container {
                     border-top-left-radius: 0 !important;

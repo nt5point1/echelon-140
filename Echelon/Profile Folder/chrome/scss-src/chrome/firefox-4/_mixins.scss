@@ -20,12 +20,13 @@
     list-style-image: none !important;
 }
 
-@mixin toolbar-icon($toolbar-ids, $icon-id, $icon-hash: false) {
-    $selector: "##{list.nth($toolbar-ids, 1)}";
+// $suffix goes after each selector, e.g. to add a condition.
+@mixin toolbar-icon($toolbar-ids, $icon-id, $icon-hash: false, $suffix: "") {
+    $selector: "##{list.nth($toolbar-ids, 1)}#{$suffix}";
 
     @if (list.length($toolbar-ids) > 1) {
         @for $i from 2 through list.length($toolbar-ids) {
-            $selector: "#{$selector}, ##{list.nth($toolbar-ids, $i)}";
+            $selector: "#{$selector}, ##{list.nth($toolbar-ids, $i)}#{$suffix}";
         }
     }
 
@@ -34,9 +35,15 @@
     }
 }
 
+// The palette of customize mode is a white page, so it gets the dark icons with any theme,
+// unless dark pages make it dark too (see _darkcustomize.scss).
+$palette-item: 'toolbarpaletteitem[place="palette"]';
+$dark-palette: '[lwtheme-brighttext][echelon-appearance-darkpages]';
+
 @mixin toolbar-icons($map) {
     @each $id, $icon in $map {
-        &:not([lwtheme-brighttext]) {
+        &:not([lwtheme-brighttext]),
+        &:not(#{$dark-palette}) #{$palette-item} {
             @include toolbar-icon("#{$id}", $icon);
         }
     }
@@ -46,6 +53,11 @@
     @each $id, $icon in $map {
         &[lwtheme-brighttext],
         &[echelon-style-5]:not([tabs-on-top="true"]) {
+            // :where() keeps the specificity these rules always had.
+            @include toolbar-icon("#{$id}", $icon, $suffix: ":where(:not(#{$palette-item} *))");
+        }
+
+        &#{$dark-palette} #{$palette-item} {
             @include toolbar-icon("#{$id}", $icon);
         }
     }

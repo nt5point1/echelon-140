@@ -1,0 +1,364 @@
+/*
+ * "Server not found" and the other network and certificate error pages.
+ *
+ * Firefox 4 to 29: white box with a warning icon, from toolkit/themes/winstripe/global/netError.css.
+ * Firefox 56: plain page, from browser/themes/shared/aboutNetError.css.
+ *
+ * These pages run in the content process, so they can't have the "echelon-*" attributes of other
+ * pages. The style is read from the preferences instead, which only works in chrome:// sheets.
+ *
+ * Firefox 128 doesn't know -moz-pref(), so userContent.css doesn't load this file there and it
+ * keeps its own error pages. (transition-behavior is only used to detect that: it's new in 129.)
+ *
+ * .felt-privacy-container is the page of newer versions (in the shadow tree of <net-error-card>),
+ * body > .container the one of older versions, which some errors still use.
+ */
+@-moz-document url-prefix("about:neterror"), url-prefix("about:certerror") {
+
+/* ::::: Colors ::::: */
+
+:root {
+    color-scheme: light !important;
+    --err-page: #f0f0f0;
+    --err-box: #fff;
+    --err-border: #a0a0a0;
+    --err-line: #e3e3e3;
+    --err-text: #000;
+    --err-link: #06c;
+    --err-note: #ffffe1;
+    --err-cert-border: #ffbd09;
+    --err-button: linear-gradient(#f2f2f2, #ebebeb 49%, #ddd 51%, #cfcfcf);
+    --err-button-hover: linear-gradient(#eaf6fd, #d9f0fc 49%, #bee6fd 51%, #a7d9f5);
+    --err-button-active: linear-gradient(#c4e5f6, #98d1ef);
+    --err-button-border: #707070;
+    --err-button-border-hover: #3c7fb1;
+    --err-button-shine: inset 0 0 0 1px hsla(0, 0%, 100%, .8);
+}
+
+@media -moz-pref("Echelon.Appearance.Style", 7) {
+    :root {
+        --err-page: #fff;
+        --err-text: #424f5a;
+        --err-border: #c1c1c1;
+        --err-line: #c1c1c1;
+        --err-link: #0095dd;
+        --err-note: #fbfbfb;
+        --err-button: linear-gradient(#fbfbfb, #fbfbfb);
+        --err-button-hover: linear-gradient(#ebebeb, #ebebeb);
+        --err-button-active: linear-gradient(#dadada, #dadada);
+        --err-button-border: #c1c1c1;
+        --err-button-border-hover: #c1c1c1;
+        --err-button-shine: none;
+    }
+}
+
+/* Same colors as pages/common/in-content-dark.css */
+@media (prefers-color-scheme: dark) and -moz-pref("Echelon.Appearance.DarkPages") {
+    :root {
+        color-scheme: dark !important;
+        --err-page: #15171a;
+        --err-box: #1d2125;
+        --err-border: #3a3e43;
+        --err-line: #33373b;
+        --err-text: #e9eaec;
+        --err-link: hsl(207, 85%, 70%);
+        --err-note: #0d0f11;
+        --err-cert-border: hsl(44, 60%, 35%);
+        --err-button: linear-gradient(#53575c, #43474c 49%, #383c40 51%, #33373b);
+        --err-button-hover: linear-gradient(#63686e, #53585e 49%, #474b50 51%, #414549);
+        --err-button-active: linear-gradient(#1d2125, #2c3238);
+        --err-button-border: #000;
+        --err-button-border-hover: #000;
+        --err-button-shine: inset 0 0 0 1px hsla(210, 6%, 88%, .12);
+    }
+}
+
+@media (prefers-color-scheme: dark) and -moz-pref("Echelon.Appearance.DarkPages") and -moz-pref("Echelon.Appearance.Style", 7) {
+    :root {
+        --err-page: #1a1c1e;
+        --err-button: linear-gradient(#2c3034, #2c3034);
+        --err-button-hover: linear-gradient(#383c41, #383c41);
+        --err-button-active: linear-gradient(#1d2125, #1d2125);
+        --err-button-border: #3a3e43;
+        --err-button-border-hover: #3a3e43;
+        --err-button-shine: none;
+    }
+}
+
+/* ::::: Every style ::::: */
+
+:root,
+body {
+    color: var(--err-text) !important;
+    background: var(--err-page) !important;
+}
+
+a {
+    color: var(--err-link) !important;
+}
+
+/* The fox */
+.img-container {
+    display: none !important;
+}
+
+button {
+    appearance: none !important;
+    min-width: 75px !important;
+    min-height: 23px !important;
+    margin: 0 !important;
+    padding: 2px 10px !important;
+    font: message-box !important;
+    color: var(--err-text) !important;
+    background: var(--err-button) padding-box !important;
+    border: 1px solid var(--err-button-border) !important;
+    border-radius: 3px !important;
+    box-shadow: var(--err-button-shine) !important;
+    outline: none !important;
+    cursor: default !important;
+
+    &:hover {
+        background-image: var(--err-button-hover) !important;
+        border-color: var(--err-button-border-hover) !important;
+    }
+
+    &:hover:active {
+        background-image: var(--err-button-active) !important;
+        box-shadow: none !important;
+    }
+
+    &:focus-visible {
+        border-color: var(--err-link) !important;
+    }
+
+    &:disabled {
+        opacity: .5 !important;
+    }
+}
+
+/* <moz-button> draws its own button inside the real one */
+.button-background {
+    min-height: 0 !important;
+    padding: 0 !important;
+    font: inherit !important;
+    color: inherit !important;
+    background: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+/* ::::: Firefox 4 to 29 ::::: */
+
+@media not -moz-pref("Echelon.Appearance.Style", 7) {
+    body {
+        display: block !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 1em !important;
+        font: message-box !important;
+    }
+
+    net-error-card {
+        display: block !important;
+        width: auto !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font: message-box !important;
+    }
+
+    .felt-privacy-container,
+    body > .container {
+        position: relative !important;
+        box-sizing: content-box !important;
+        min-width: 13em !important;
+        max-width: 52em !important;
+        min-height: 48px !important;
+        margin: 4em auto !important;
+        padding: 3em !important;
+        padding-inline-start: 30px !important;
+        color: var(--err-text) !important;
+        background: url("chrome://userchrome/content/pages/errors/images/warning-large.png") left 0 top 0 no-repeat content-box var(--err-box) !important;
+        background-clip: border-box !important;
+        border: 1px solid var(--err-border) !important;
+        border-radius: 10px !important;
+
+        &:dir(rtl) {
+            background-position: right 0 top 0 !important;
+        }
+    }
+
+    .felt-privacy-container > .container,
+    body > .container > * {
+        width: auto !important;
+        margin-inline-start: 80px !important;
+    }
+
+    .felt-privacy-container > .container {
+        flex: 1 !important;
+        min-width: 0 !important;
+        max-width: none !important;
+    }
+
+    .title {
+        margin-block: 0 !important;
+        padding: 0 !important;
+        background: none !important;
+        font-size: inherit !important;
+    }
+
+    #text-container > .title {
+        margin-inline: 0 !important;
+    }
+
+    h1 {
+        margin: 0 0 .6em !important;
+        padding: 0 !important;
+        font-size: 160% !important;
+        font-weight: bold !important;
+        line-height: normal !important;
+        border-bottom: 1px solid var(--err-line) !important;
+    }
+
+    h2,
+    h3 {
+        margin: 1em 0 .6em !important;
+        font-size: 110% !important;
+        font-weight: bold !important;
+    }
+
+    /* Short description */
+    h1 + p,
+    #errorShortDesc:not(:empty) {
+        margin: 0 0 1em !important;
+        padding-bottom: 1em !important;
+        font-size: 130% !important;
+        line-height: normal !important;
+        border-bottom: 1px solid var(--err-line) !important;
+    }
+
+    ul,
+    ol {
+        display: block !important;
+        margin: 0 !important;
+        margin-inline-start: 1.5em !important;
+        padding: 0 !important;
+        font-size: 110% !important;
+        list-style: square !important;
+
+        > li {
+            margin-bottom: .5em !important;
+            padding: 0 !important;
+        }
+    }
+
+    /* The button was on the left */
+    moz-button-group,
+    .button-container {
+        justify-content: start !important;
+        gap: 8px !important;
+        margin-top: 2em !important;
+    }
+
+    /* Details of certificate errors */
+    .advanced-panel-container {
+        position: static !important;
+    }
+
+    .advanced-container,
+    .advanced-panel {
+        min-width: 0 !important;
+        max-width: none !important;
+        margin: 2em 0 0 !important;
+        padding: 10px !important;
+        background-color: var(--err-note) !important;
+        border: 1px solid var(--err-line) !important;
+        border-radius: 10px !important;
+    }
+
+    #badCertTechnicalInfo,
+    #viewCertificate {
+        margin: 0 !important;
+    }
+
+    #advancedPanelButtonContainer {
+        padding: 0 !important;
+        background: none !important;
+    }
+}
+
+/* ::::: Firefox 56 ::::: */
+
+@media -moz-pref("Echelon.Appearance.Style", 7) {
+    .felt-privacy-container,
+    body > .container {
+        max-width: 52em !important;
+        font-size: 15px !important;
+    }
+
+    .felt-privacy-container > .container {
+        width: 100% !important;
+    }
+
+    h1 {
+        margin-inline-start: -2.3em !important;
+        padding-inline-start: 2.3em !important;
+        padding-bottom: .4em !important;
+        font-size: 2.2em !important;
+        font-weight: 300 !important;
+        background: url("chrome://userchrome/content/pages/errors/images/info.svg") left 0 top 0 / 1.6em no-repeat !important;
+
+        &:dir(rtl) {
+            background-position: right 0 top 0 !important;
+        }
+    }
+
+    .title {
+        background: none !important;
+        font-size: inherit !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    button {
+        min-height: 30px !important;
+        padding: 0 1.5em !important;
+        font-size: 15px !important;
+        border-radius: 2px !important;
+    }
+
+    .button-container {
+        gap: 8px !important;
+    }
+
+    .advanced-container {
+        margin-top: 48px !important;
+        padding: 1.5em !important;
+        background-color: var(--err-note) !important;
+        border: 1px solid var(--err-line) !important;
+    }
+}
+
+}
+
+/* ::::: Certificate errors ::::: */
+
+@-moz-document url-prefix("about:certerror") {
+
+@media not -moz-pref("Echelon.Appearance.Style", 7) {
+    .felt-privacy-container,
+    body > .container {
+        background-image: url("chrome://userchrome/content/pages/errors/images/ssl-warning.png") !important;
+        border-color: var(--err-cert-border) !important;
+    }
+}
+
+@media -moz-pref("Echelon.Appearance.Style", 7) {
+    h1 {
+        background-image: url("chrome://userchrome/content/pages/errors/images/cert-error.svg") !important;
+    }
+}
+
+}

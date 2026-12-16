@@ -105,100 +105,140 @@ let lang = Services.locale.requestedLocale;
     `;
 
     const IDENTITY_BOX_FOOTER = `
-        <button id="identity-popup-help-icon" oncommand="handleHelpCommand(event);" tooltiptext="How do I tell if my connection to a website is secure?" />
-        <spacer flex="1" />
-        <button id="identity-popup-more-info-echelon" data-l10n-id="identity-more-info-link-text" oncommand="gIdentityHandler.handleMoreInfoClick(event);"></button>
+        <hbox id="echelon-identity-footer" align="center">
+            <button id="identity-popup-help-icon" tooltiptext="How do I tell if my connection to a website is secure?"></button>
+            <spacer flex="1" />
+            <button id="identity-popup-more-info-echelon" data-l10n-id="identity-more-info-link-text"></button>
+        </hbox>
     `;
 
-    var { waitForElement } = ChromeUtils.importESModule("chrome://userscripts/content/echelon_utils.sys.mjs");
-    waitForElement = waitForElement.bind(this);
+        var { waitForElement, BrandUtils } = ChromeUtils.importESModule("chrome://userscripts/content/echelon_utils.sys.mjs");
+    waitForElement = waitForElement.bind(window);
 
-    waitForElement("#identity-popup-mainView").then(e => {
-        let body = e.querySelector(".panel-subview-body");
-        if (body)
+    function updateProtocal() {
+        let mainView = document.querySelector("#identity-popup-mainView");
+        if (!mainView || !mainView.__echelonIdentity)
+            return;   // our markup isn't installed yet
+
+        const $ = (id) => mainView.querySelector("#" + id);
+
+        if (lang != Services.locale.requestedLocale)
         {
-            body.remove();
-            let box = MozXULElement.parseXULToFragment(IDENTITY_BOX_HTML);
-            e.insertBefore(
-                box,
-                e.querySelector("#identity-popup-clear-sitedata-footer")
-            );
-            updateProtocal();
+            lang = Services.locale.requestedLocale;
+            strings = Services.strings.createBundle("chrome://echelon/locale/properties/urlbar.properties");
         }
 
-        function updateProtocal() {
-            if (lang != Services.locale.requestedLocale)
+        let encryptionLabel = "";
+        let supplemental = "";
+
+        if (gIdentityHandler._uriHasHost)
+        {
+            encryptionLabel = strings.GetStringFromName("identity.unencrypted");
+            $("identity-popup-content-host").setAttribute("value", gIdentityHandler.getHostForDisplay());
+            $("identity-popup-connectedToLabel2").setAttribute("value", strings.GetStringFromName("identity.unverifiedsite2"));
+
+            if (gIdentityHandler._isSecureConnection)
             {
-                lang = Services.locale.requestedLocale;
-                strings = Services.strings.createBundle("chrome://echelon/locale/properties/urlbar.properties");
-            }
-
-            let displayHost = null;
-            let iData = null;
-            let mainView = document.querySelector("#identity-popup-mainView");
-            let encryptionLabel = null;
-
-            mainView.querySelector("#identity-popup-content-supplemental").textContent = "";
-
-            if (gIdentityHandler._uriHasHost) {
-                encryptionLabel = strings.GetStringFromName("identity.unencrypted");
-                displayHost = gIdentityHandler.getHostForDisplay();
-                mainView.querySelector("#identity-popup-content-host").setAttribute("value", displayHost);
-                mainView.querySelector("#identity-popup-connectedToLabel2").setAttribute("value", strings.GetStringFromName("identity.unverifiedsite2"));
-            }
-
-            if (gIdentityHandler._uriHasHost && gIdentityHandler._isSecureContext) {
                 encryptionLabel = strings.GetStringFromName("identity.encrypted2");
-                mainView.querySelector("#identity-popup-connectedToLabel").setAttribute("value", strings.GetStringFromName("identity.connectedTo"));
-                mainView.querySelector("#identity-popup-runByLabel").setAttribute("value", strings.GetStringFromName("identity.runBy"));
-                mainView.querySelector("#identity-popup-content-owner").setAttribute("value", strings.GetStringFromName("identity.unknown"));
-                mainView.querySelector("#identity-popup-content-verifier").setAttribute("value", gIdentityHandler._identityIcon.tooltipText);
+                $("identity-popup-connectedToLabel").setAttribute("value", strings.GetStringFromName("identity.connectedTo"));
+                $("identity-popup-runByLabel").setAttribute("value", strings.GetStringFromName("identity.runBy"));
+                $("identity-popup-content-owner").setAttribute("value", strings.GetStringFromName("identity.unknown"));
+                $("identity-popup-content-verifier").setAttribute("value", gIdentityHandler._identityIcon.tooltipText);
             }
 
-            if (gIdentityHandler._uriHasHost && gIdentityHandler._isEV) {
-                iData = gIdentityHandler.getIdentityData();
-                let supplemental = "";
-
-                mainView.querySelector("#identity-popup-content-owner").setAttribute("value", iData.subjectOrg);
-
-                if (iData.city)
-                    supplemental += iData.city + "\n";
-                if (iData.state && iData.country)
-                    supplemental += gNavigatorBundle.getFormattedString("identity.identified.state_and_country",
-                                                                        [iData.state, iData.country]);
-                else if (iData.state) // State only
-                    supplemental += iData.state;
-                else if (iData.country) // Country only
-                    supplemental += iData.country;
-
-                mainView.querySelector("#identity-popup-content-supplemental").textContent = supplemental;
+            if (gIdentityHandler._isEV)
+            {
+                let iData = gIdentityHandler.getIdentityData();
+                $("identity-popup-content-owner").setAttribute("value", iData.subjectOrg);
+                supplemental = [iData.city, [iData.state, iData.country].filter(Boolean).join(", ")]
+                    .filter(Boolean).join("\n");
             }
-
-            if (gIdentityHandler._isSecureInternalUI) {
-                let fullName = BrandUtils.getBrandingKey("brandShortName");
-                let productName = BrandUtils.getBrandingKey("brandFullName");
-
-                mainView.querySelector("#identity-popup-brandName").setAttribute("value", fullName);
-
-                mainView.querySelector("#identity-popup-chromeLabel").textContent = strings.formatStringFromName("identity.chrome", [productName]);
-            }
-
-            mainView.querySelector("#identity-popup-encryption-label").textContent = encryptionLabel;
         }
 
-        window.addEventListener("load", updateProtocal);
-        window.addEventListener("TabAttrModified", updateProtocal);
-    });
+        // Firefox's own pages only show the brand name and the "secure page" text.
+        let isChrome = !!gIdentityHandler._isSecureInternalUI;
+        $("identity-popup-encryption").hidden = isChrome;
+        $("echelon-identity-footer").hidden = isChrome;
 
-    waitForElement("#identity-popup-clear-sitedata-footer").then(e => {
-        e.innerHTML = "";
+        if (gIdentityHandler._isSecureInternalUI)
+        {
+            $("identity-popup-brandName").setAttribute("value", BrandUtils.getBrandingKey("brandShortName"));
+            $("identity-popup-chromeLabel").textContent =
+                strings.formatStringFromName("identity.chrome", [BrandUtils.getBrandingKey("brandFullName")]);
+        }
 
+        $("identity-popup-content-supplemental").textContent = supplemental;
+        $("identity-popup-encryption-label").textContent = encryptionLabel;
+    }
+
+    function customizeIdentityPanel(panel)
+    {
+        let mainView = panel?.id == "identity-popup-mainView"
+            ? panel
+            : panel?.querySelector?.("#identity-popup-mainView");
+        if (!mainView || mainView.__echelonIdentity)
+            return;
+
+        let body = mainView.querySelector(".panel-subview-body");
+        if (!body)
+            return;
+        mainView.__echelonIdentity = true;
+
+        let box = MozXULElement.parseXULToFragment(IDENTITY_BOX_HTML);
+        let ref = mainView.querySelector("#identity-popup-clear-sitedata-footer");
+        // Not inside Firefox's footer: that one is hidden on sites without cookies or data.
         let footer = MozXULElement.parseXULToFragment(IDENTITY_BOX_FOOTER);
 
-        e.appendChild(footer);
-    });
+        // Keep Firefox's own elements (hidden) so its code can still look them up by id.
+        let holder = document.createXULElement("vbox");
+        holder.id = "echelon-stock-identity-holder";
+        holder.hidden = true;
 
-    function handleHelpCommand(event) {
-        openHelpLink("secure-connection");
+        const stash = (nodes, replacement) => {
+            for (const node of nodes)
+            {
+                if (node.nodeType != 1) continue;
+                for (const el of [node, ...node.querySelectorAll("[id]")])
+                {
+                    if (el.id && replacement.querySelector("#" + CSS.escape(el.id)))
+                        el.id = "echelon-stock-" + el.id;   // ours wins the id
+                }
+                holder.appendChild(node);
+            }
+        };
+
+        stash([body], box);
+
+        const bind = (root, selector, fn) =>
+            root.querySelector(selector)?.addEventListener("command", fn);
+
+        bind(box, "#identity-popup-security-httpsonlymode-menulist", () => gIdentityHandler.changeHttpsOnlyPermission());
+        bind(box, "#identity-popup-security-button", () => gIdentityHandler.showSecuritySubView());
+
+        bind(footer, "#identity-popup-help-icon", () => openHelpLink("secure-connection"));
+        bind(footer, "#identity-popup-more-info-echelon", (e) => gIdentityHandler.handleMoreInfoClick(e));
+
+        let parent = ref?.parentNode ?? mainView;
+        parent.insertBefore(box, ref);
+        parent.insertBefore(footer, ref);
+        if (ref) stash([ref], document.createDocumentFragment());
+
+        mainView.appendChild(holder);
+        updateProtocal();
     }
+
+    // Try early, in this window...
+    waitForElement("#identity-popup-mainView", document, 60000).then(customizeIdentityPanel);
+
+    // ...and again whenever the panel opens, in case it didn't exist yet or got rebuilt.
+    // This also refreshes the text on every open, so it's current for the active tab.
+    document.addEventListener("popupshowing", (e) => {
+        if (e.target.id == "identity-popup")
+        {
+            customizeIdentityPanel(e.target);
+            updateProtocal();
+        }
+    }, true);
+
+    window.addEventListener("TabAttrModified", updateProtocal);
 }

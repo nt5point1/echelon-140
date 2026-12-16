@@ -1,0 +1,128 @@
+/*
+ * Browser version compatibility (Firefox 140 ESR and 153 ESR).
+ *
+ * Imported last, so these rules come after every style. Everything here must stay harmless
+ * on 140: either it matches what 140 does anyway, or it targets something only 153 has.
+ */
+
+/* ::::: Titlebar ::::: */
+
+@media not (-moz-platform: windows-win10) {
+    :root[tabsintitlebar][sizemode="normal"] #titlebar {
+        appearance: auto;
+        -moz-default-appearance: -moz-window-titlebar;
+    }
+
+    :root[tabsintitlebar][sizemode="maximized"] #titlebar {
+        appearance: auto;
+        -moz-default-appearance: -moz-window-titlebar-maximized;
+    }
+}
+
+:root[tabsintitlebar][sizemode="normal"] .browser-titlebar {
+    appearance: none !important;
+    -moz-default-appearance: -moz-window-titlebar;
+}
+
+:root[tabsintitlebar][sizemode="maximized"] .browser-titlebar {
+    appearance: none !important;
+    -moz-default-appearance: -moz-window-titlebar-maximized;
+}
+
+:root[tabsintitlebar]:not([lwtheme]) {
+    color: CaptionText !important;
+}
+
+// Maximized windows below Firefox 29. Kept away from Firefox 29 and 56: there it squashes the tab strip.
+:root:not([echelon-style-6])[sizemode="maximized"] #titlebar {
+    align-items: start !important;
+}
+
+/* ::::: Tabs ::::: */
+
+// Bring back the sound indicator on the tab icon instead of the separate audio button.
+.tab-audio-button {
+    display: none !important;
+}
+
+.tabbrowser-tab:is([soundplaying], [muted], [activemedia-blocked]) {
+    --tab-icon-end-margin: 5.5px !important;
+}
+
+.tab-icon-overlay {
+    &:is([soundplaying], [muted], [activemedia-blocked]) {
+        display: revert !important;
+    }
+}
+
+.tab-icon-overlay:not([crashed]) {
+    &:is([soundplaying], [muted], [activemedia-blocked]) {
+        top: 0px !important;
+        inset-inline-end: 0px !important;
+    }
+
+    &:is([soundplaying], [muted], [activemedia-blocked]):hover {
+        background-color: var(--tab-icon-overlay-stroke, light-dark(white, black));
+    }
+
+    &[soundplaying] {
+        list-style-image: url("chrome://browser/skin/tabbrowser/tab-audio-playing-small.svg") !important;
+    }
+
+    &[muted] {
+        list-style-image: url("chrome://browser/skin/tabbrowser/tab-audio-muted-small.svg") !important;
+    }
+
+    &[activemedia-blocked] {
+        list-style-image: url("chrome://browser/skin/tabbrowser/tab-audio-blocked-small.svg") !important;
+    }
+}
+
+// Fog
+#TabsToolbar::before {
+    background: var(--content-border-top-image) bottom !important;
+}
+
+// Fx 153 sets --tab-max-width on #tabbrowser-tabs itself, which shadows the value on :root.
+// Same widths as on 140: 250px, and 210px from Firefox 29 up.
+#tabbrowser-tabs {
+    --tab-max-width: 250px !important;
+}
+
+:root[echelon-style-6] #tabbrowser-tabs {
+    --tab-max-width: 210px !important;
+}
+
+/* ::::: Address bar dropdown ::::: */
+
+// Fx 153: the dropdown is a <div> (it was a XUL <vbox>), so its contents line up in a row.
+// Put them back in a column. 153 also gives it content-box sizing, making it 2px wider than the field.
+// The id only exists on 153.
+#PopupAutoCompleteRichResult {
+    flex-direction: column !important;
+    box-sizing: border-box !important;
+}
+
+/* ::::: Search bar popup (legacy #searchbar) ::::: */
+
+#PopupSearchAutoComplete {
+    // searchbar.css still uses this, but 153 no longer defines it (140: 4px 8px).
+    --panel-separator-margin: 4px 8px !important;
+    // 153 gives non-arrow panels a 6px radius; the popup was square.
+    --panel-border-radius: 0px !important;
+    // 153 renamed --urlbarView-* to --urlbarview-*: carry Echelon's colours over.
+    --urlbarview-background-color-hover: var(--urlbarView-hover-background) !important;
+    --urlbarview-background-color-selected: var(--urlbarView-highlight-background) !important;
+    --urlbarview-text-color-selected: var(--urlbarView-highlight-color) !important;
+}
+
+// 153 gives XUL labels design-token margins (140: 6px 5px inline).
+// :where() keeps Echelon's own label rules on top.
+:where(#PopupSearchAutoComplete) label {
+    margin-inline: 6px 5px !important;
+}
+
+// 153 rounds the one-off buttons with --urlbar-border-radius; 140 used the toolbar button radius.
+:where(#PopupSearchAutoComplete) .searchbar-engine-one-off-item {
+    border-radius: var(--toolbarbutton-border-radius) !important;
+}

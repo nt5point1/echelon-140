@@ -192,6 +192,11 @@ panelview {
         flex-direction: column;
     }
 
+    &.panel-no-padding::part(arrowcontainer) {
+        // Pass the popup's screen-height limit down to the scrollable view.
+        max-height: 100%;
+    }
+
     &.panel-no-padding::part(arrowcontent),
     &.panel-no-padding::part(innerarrowcontent) {
         padding: 0;
@@ -293,6 +298,7 @@ panelview {
     :is(menupopup[placespopup]) {
         appearance: auto !important;
         --panel-background: Menu !important;
+        color: MenuText !important;
         --panel-color: MenuText !important;
         --panel-padding: 0 !important;
         --panel-border-radius: 0 !important;
