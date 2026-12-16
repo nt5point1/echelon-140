@@ -7,29 +7,77 @@
 
     --default-favicon: url("chrome://echelon/content/firefox-56/skin/defaultFavicon.svg") !important;
 
-    &[echelon-system-style="win8"],
-    &[echelon-system-style="win10"] {
-        .urlbar-input-container,
-        #urlbar-input-container {
-            .urlbar-history-dropmarker {
-                @include set-background("firefox-56/urlbar/urlbar-history-dropmarker.png");
-            }
-        }
+    --urlbar-field-inset: 0px;
+
+    // The open moz-urlbar also contains the results. Paint only the field.
+    #urlbar-background,
+    .urlbar-background {
+        box-sizing: border-box !important;
+        height: var(--urlbar-min-height) !important;
+        border-radius: var(--toolbarbutton-border-radius) !important;
     }
 
-    #navigator-toolbox:not(:hover) #nav-bar:not([customizing="true"]) #urlbar:not([focused]) .urlbar-history-dropmarker {
+    #nav-bar #urlbar-input::placeholder,
+    #nav-bar .searchbar-textbox::placeholder {
+        font-style: normal !important;
+    }
+
+    #navigator-toolbox:not(:hover) #nav-bar:not([customizing="true"]) #urlbar:not([focused], [open]) .urlbar-history-dropmarker {
         opacity: 0 !important;
     }
 
     #urlbar {
         .urlbar-input-container,
         #urlbar-input-container {
-            .urlbar-history-dropmarker {
-                transition: opacity 0.15s ease !important;
+            padding-block: var(--urlbar-field-inset) !important;
+        }
+
+        .urlbar-history-dropmarker {
+            box-sizing: border-box !important;
+            width: 17px !important;
+            padding: 0 3px !important;
+            margin-inline: 0 !important;
+            background-origin: content-box !important;
+            background-clip: content-box !important;
+            transition: opacity 0.15s ease !important;
+            @include set-background("firefox-56/urlbar/urlbar-history-dropmarker.png");
+        }
+
+        // Typing opens the suggestions, but doesn't press the history button.
+        &[suppress-focus-border][breakout-extend][usertyping] .urlbar-history-dropmarker {
+            @include set-horizontal-states(0, 11px, 22px);
+        }
+
+        // Firefox 56 windows/browser.css: 14px reload-stop-go.png frame,
+        // 9px side padding and a separator spanning 70% of the field.
+        // urlbarBindings.xml put it after the history dropmarker.
+        #urlbar-go-button,
+        .urlbar-go-button {
+            order: 1 !important;
+            box-sizing: content-box !important;
+            width: 14px !important;
+            height: 14px !important;
+            padding: calc((var(--urlbar-min-height) - 2 * var(--urlbar-field-inset) - 14px) / 2) 9px !important;
+            margin: 0 !important;
+            margin-inline-start: 5px !important;
+            border-radius: 0 !important;
+            border-inline-start: 1px solid var(--urlbar-separator-color) !important;
+            border-image: linear-gradient(transparent 15%, var(--urlbar-separator-color) 15%, var(--urlbar-separator-color) 85%, transparent 85%) 1 !important;
+            background-color: transparent !important;
+            background-repeat: no-repeat !important;
+            background-origin: content-box !important;
+            background-clip: content-box !important;
+            background-position-x: -28px !important;
+            @include set-background("firefox-56/urlbar/reload-stop-go.png");
+            @include set-vertical-states(0, 14px, 28px);
+
+            &:dir(rtl) {
+                transform: scaleX(-1) !important;
             }
         }
 
         #identity-box {
+            height: 100% !important;
             padding: 3px 5px !important;
             padding-inline-end: 2px !important;
             margin-inline-end: 2px !important;
@@ -139,13 +187,13 @@
         }
     }
 
-    &:not([chromehidden~="toolbar"]) #forward-button.unified-with-urlbar[disabled] + #urlbar-container #identity-box { 
-        padding-inline-start: 5px !important;
+    &:not([chromehidden~="toolbar"], [customizing]) #nav-bar #forward-button.unified-with-urlbar:not(:hover)[disabled] + #urlbar-container #identity-icon-box {
+        padding-inline-start: var(--backbutton-urlbar-overlap, 5px) !important;
     }
 
     #stop-reload-button {
         &.unified {
-            padding: 1px !important;
+            padding: var(--urlbar-field-inset) !important;
             padding-inline-start: 0 !important;
     
             .toolbarbutton-1 {
@@ -160,7 +208,11 @@
     }
 
     #searchbar {
-        padding: 0 !important;
+        padding: var(--urlbar-field-inset) !important;
+
+        .searchbar-textbox::-moz-search-clear-button {
+            display: none !important;
+        }
 
         .searchbar-search-button {
             .searchbar-search-icon {
@@ -193,15 +245,14 @@
             padding: 2px 2px !important;
             
             .search-go-button {
-                width: 12px !important;
-                height: 12px !important;
+                width: 14px !important;
+                height: 14px !important;
                 padding: 1px !important;
                 border-radius: 0 !important;
                 outline: 0 !important;
                 background-color: transparent !important;
-                background-size: 40px 40px !important;
                 @include set-background("firefox-56/urlbar/reload-stop-go.png");
-                @include set-vertical-states(0, 27px, 41px);
+                @include set-vertical-states(0, 14px, 28px);
                 background-position-x: -28px !important;
             }
         }

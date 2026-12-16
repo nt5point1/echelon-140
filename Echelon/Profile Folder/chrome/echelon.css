@@ -1,3 +1,4 @@
+@charset "UTF-8";
 /* ::::: Firefox 4 ::::: */
 @import "chrome://branding/content/branding.css";
 :root {
@@ -7020,21 +7021,80 @@ xul|dialog[inbrowserwindow] {
   --urlbar-border-color-hover: hsla(210,54%,20%,.35) hsla(210,54%,20%,.37) hsla(210,54%,20%,.4) !important;
   --urlbar-border-color-focused: Highlight !important;
   --default-favicon: url("chrome://echelon/content/firefox-56/skin/defaultFavicon.svg") !important;
+  --urlbar-field-inset: 0px;
 }
-:root[echelon-style-7][echelon-style-6][echelon-system-style=win8] .urlbar-input-container .urlbar-history-dropmarker,
-:root[echelon-style-7][echelon-style-6][echelon-system-style=win8] #urlbar-input-container .urlbar-history-dropmarker, :root[echelon-style-7][echelon-style-6][echelon-system-style=win10] .urlbar-input-container .urlbar-history-dropmarker,
-:root[echelon-style-7][echelon-style-6][echelon-system-style=win10] #urlbar-input-container .urlbar-history-dropmarker {
+:root[echelon-style-7][echelon-style-6] #urlbar-background,
+:root[echelon-style-7][echelon-style-6] .urlbar-background {
+  box-sizing: border-box !important;
+  height: var(--urlbar-min-height) !important;
+  border-radius: var(--toolbarbutton-border-radius) !important;
+}
+:root[echelon-style-7][echelon-style-6] #nav-bar #urlbar-input::placeholder,
+:root[echelon-style-7][echelon-style-6] #nav-bar .searchbar-textbox::placeholder {
+  font-style: normal !important;
+}
+:root[echelon-style-7][echelon-style-6] #navigator-toolbox:not(:hover) #nav-bar:not([customizing=true]) #urlbar:not([focused], [open]) .urlbar-history-dropmarker {
+  opacity: 0 !important;
+}
+:root[echelon-style-7][echelon-style-6] #urlbar .urlbar-input-container,
+:root[echelon-style-7][echelon-style-6] #urlbar #urlbar-input-container {
+  padding-block: var(--urlbar-field-inset) !important;
+}
+:root[echelon-style-7][echelon-style-6] #urlbar .urlbar-history-dropmarker {
+  box-sizing: border-box !important;
+  width: 17px !important;
+  padding: 0 3px !important;
+  margin-inline: 0 !important;
+  background-origin: content-box !important;
+  background-clip: content-box !important;
+  transition: opacity 0.15s ease !important;
   background-image: url("chrome://echelon/content/firefox-56/urlbar/urlbar-history-dropmarker.png") !important;
   list-style-image: none !important;
 }
-:root[echelon-style-7][echelon-style-6] #navigator-toolbox:not(:hover) #nav-bar:not([customizing=true]) #urlbar:not([focused]) .urlbar-history-dropmarker {
-  opacity: 0 !important;
+:root[echelon-style-7][echelon-style-6] #urlbar[suppress-focus-border][breakout-extend][usertyping] .urlbar-history-dropmarker {
+  background-position-x: -0 !important;
 }
-:root[echelon-style-7][echelon-style-6] #urlbar .urlbar-input-container .urlbar-history-dropmarker,
-:root[echelon-style-7][echelon-style-6] #urlbar #urlbar-input-container .urlbar-history-dropmarker {
-  transition: opacity 0.15s ease !important;
+:root[echelon-style-7][echelon-style-6] #urlbar[suppress-focus-border][breakout-extend][usertyping] .urlbar-history-dropmarker:hover {
+  background-position-x: -11px !important;
+}
+:root[echelon-style-7][echelon-style-6] #urlbar[suppress-focus-border][breakout-extend][usertyping] .urlbar-history-dropmarker:hover:active, :root[echelon-style-7][echelon-style-6] #urlbar[suppress-focus-border][breakout-extend][usertyping] .urlbar-history-dropmarker[open] {
+  background-position-x: -22px !important;
+}
+:root[echelon-style-7][echelon-style-6] #urlbar #urlbar-go-button,
+:root[echelon-style-7][echelon-style-6] #urlbar .urlbar-go-button {
+  order: 1 !important;
+  box-sizing: content-box !important;
+  width: 14px !important;
+  height: 14px !important;
+  padding: calc((var(--urlbar-min-height) - 2 * var(--urlbar-field-inset) - 14px) / 2) 9px !important;
+  margin: 0 !important;
+  margin-inline-start: 5px !important;
+  border-radius: 0 !important;
+  border-inline-start: 1px solid var(--urlbar-separator-color) !important;
+  border-image: linear-gradient(transparent 15%, var(--urlbar-separator-color) 15%, var(--urlbar-separator-color) 85%, transparent 85%) 1 !important;
+  background-color: transparent !important;
+  background-repeat: no-repeat !important;
+  background-origin: content-box !important;
+  background-clip: content-box !important;
+  background-position-x: -28px !important;
+  background-image: url("chrome://echelon/content/firefox-56/urlbar/reload-stop-go.png") !important;
+  list-style-image: none !important;
+  background-position-y: -0 !important;
+}
+:root[echelon-style-7][echelon-style-6] #urlbar #urlbar-go-button:hover,
+:root[echelon-style-7][echelon-style-6] #urlbar .urlbar-go-button:hover {
+  background-position-y: -14px !important;
+}
+:root[echelon-style-7][echelon-style-6] #urlbar #urlbar-go-button:hover:active,
+:root[echelon-style-7][echelon-style-6] #urlbar .urlbar-go-button:hover:active {
+  background-position-y: -28px !important;
+}
+:root[echelon-style-7][echelon-style-6] #urlbar #urlbar-go-button:dir(rtl),
+:root[echelon-style-7][echelon-style-6] #urlbar .urlbar-go-button:dir(rtl) {
+  transform: scaleX(-1) !important;
 }
 :root[echelon-style-7][echelon-style-6] #urlbar #identity-box {
+  height: 100% !important;
   padding: 3px 5px !important;
   padding-inline-end: 2px !important;
   margin-inline-end: 2px !important;
@@ -7105,11 +7165,11 @@ xul|dialog[inbrowserwindow] {
 :root[echelon-style-7][echelon-style-6] #urlbar #page-action-buttons #reader-mode-button:active #reader-mode-button-icon, :root[echelon-style-7][echelon-style-6] #urlbar #page-action-buttons #reader-mode-button[readeractive=true] #reader-mode-button-icon {
   background-position-x: -32px;
 }
-:root[echelon-style-7][echelon-style-6]:not([chromehidden~=toolbar]) #forward-button.unified-with-urlbar[disabled] + #urlbar-container #identity-box {
-  padding-inline-start: 5px !important;
+:root[echelon-style-7][echelon-style-6]:not([chromehidden~=toolbar], [customizing]) #nav-bar #forward-button.unified-with-urlbar:not(:hover)[disabled] + #urlbar-container #identity-icon-box {
+  padding-inline-start: var(--backbutton-urlbar-overlap, 5px) !important;
 }
 :root[echelon-style-7][echelon-style-6] #stop-reload-button.unified {
-  padding: 1px !important;
+  padding: var(--urlbar-field-inset) !important;
   padding-inline-start: 0 !important;
 }
 :root[echelon-style-7][echelon-style-6] #stop-reload-button.unified .toolbarbutton-1 {
@@ -7121,7 +7181,10 @@ xul|dialog[inbrowserwindow] {
   background-image: none !important;
 }
 :root[echelon-style-7][echelon-style-6] #searchbar {
-  padding: 0 !important;
+  padding: var(--urlbar-field-inset) !important;
+}
+:root[echelon-style-7][echelon-style-6] #searchbar .searchbar-textbox::-moz-search-clear-button {
+  display: none !important;
 }
 :root[echelon-style-7][echelon-style-6] #searchbar .searchbar-search-button .searchbar-search-icon {
   width: 20px !important;
@@ -7144,22 +7207,21 @@ xul|dialog[inbrowserwindow] {
   padding: 2px 2px !important;
 }
 :root[echelon-style-7][echelon-style-6] #searchbar .search-go-container .search-go-button {
-  width: 12px !important;
-  height: 12px !important;
+  width: 14px !important;
+  height: 14px !important;
   padding: 1px !important;
   border-radius: 0 !important;
   outline: 0 !important;
   background-color: transparent !important;
-  background-size: 40px 40px !important;
   background-image: url("chrome://echelon/content/firefox-56/urlbar/reload-stop-go.png") !important;
   list-style-image: none !important;
   background-position-y: -0 !important;
 }
 :root[echelon-style-7][echelon-style-6] #searchbar .search-go-container .search-go-button:hover {
-  background-position-y: -27px !important;
+  background-position-y: -14px !important;
 }
 :root[echelon-style-7][echelon-style-6] #searchbar .search-go-container .search-go-button:hover:active {
-  background-position-y: -41px !important;
+  background-position-y: -28px !important;
 }
 :root[echelon-style-7][echelon-style-6] #searchbar .search-go-container .search-go-button {
   background-position-x: -28px !important;
@@ -7171,33 +7233,20 @@ xul|dialog[inbrowserwindow] {
   --urlbarView-hover-border-color: hsla(0, 0%, 0%, 0.1) !important;
 }
 :root[echelon-style-7][echelon-style-6] #urlbar:not([open]) > .urlbarView, :root[echelon-style-7][echelon-style-6] #urlbar:not([breakout]) > .urlbarView {
-  display: flex !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-  height: 0 !important;
+  display: none !important;
 }
 :root[echelon-style-7][echelon-style-6] .urlbarView {
   width: var(--urlbarView-width) !important;
+  box-sizing: border-box !important;
+  margin-inline: var(--urlbarView-offset) 0 !important;
+  margin-block-start: var(--urlbarView-gap) !important;
   display: flex !important;
   color: -moz-FieldText !important;
   background-color: -moz-Field !important;
-  border: 1px solid ThreeDDarkShadow !important;
+  border: 1px solid ThreeDShadow !important;
+  box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.5) !important;
   position: relative !important;
   overflow: visible !important;
-  margin-block-start: 8px !important;
-}
-:root[echelon-style-7][echelon-style-6] .urlbarView::after {
-  content: "" !important;
-  display: inline-block !important;
-  width: calc(100% - 6px) !important;
-  height: calc(100% - 5px) !important;
-  position: absolute !important;
-  left: 8px !important;
-  top: 7px !important;
-  z-index: -1 !important;
-  background: rgba(0, 0, 0, 0.502) !important;
-  filter: blur(1.5px) !important;
-  pointer-events: none !important;
 }
 :root[echelon-style-7][echelon-style-6] .urlbarView .urlbarView-body-inner {
   border: 0 !important;
@@ -7205,11 +7254,12 @@ xul|dialog[inbrowserwindow] {
   margin-inline: 0 !important;
 }
 :root[echelon-style-7][echelon-style-6] .urlbarView .urlbarView-body-inner .urlbarView-results {
-  padding: 4px 3px !important;
+  padding: 4px !important;
 }
 :root[echelon-style-7][echelon-style-6] .urlbarView .urlbarView-body-inner .urlbarView-results .urlbarView-row {
   display: flex !important;
   align-items: flex-start !important;
+  height: 30px !important;
   min-height: 30px !important;
   border: 0 !important;
   border-radius: 0 !important;
@@ -7219,9 +7269,6 @@ xul|dialog[inbrowserwindow] {
 :root[echelon-style-7][echelon-style-6] .urlbarView .urlbarView-body-inner .urlbarView-results .urlbarView-row[rich-suggestion] .urlbarView-row-body-description {
   visibility: collapse !important;
 }
-:root[echelon-style-7][echelon-style-6] .urlbarView .urlbarView-body-inner .urlbarView-results .urlbarView-row[rich-suggestion] .urlbarView-favicon {
-  margin-inline-start: 28px !important;
-}
 :root[echelon-style-7][echelon-style-6] .urlbarView .urlbarView-body-inner .urlbarView-results .urlbarView-row .urlbarView-row-inner {
   display: flex !important;
   flex-wrap: nowrap !important;
@@ -7230,9 +7277,7 @@ xul|dialog[inbrowserwindow] {
   font: message-box !important;
   border-radius: 2px !important;
   border: 1px solid transparent !important;
-  padding-block: 0 !important;
-  padding-inline-start: var(--item-padding-start) !important;
-  padding-inline-end: var(--item-padding-end) solid transparent !important;
+  padding: 0 !important;
   align-items: center !important;
   flex-direction: row !important;
   box-sizing: border-box !important;
@@ -7244,8 +7289,10 @@ xul|dialog[inbrowserwindow] {
 :root[echelon-style-7][echelon-style-6] .urlbarView .urlbarView-body-inner .urlbarView-results .urlbarView-row .urlbarView-type-icon {
   position: relative !important;
   margin: 0 !important;
-  margin-inline: 6px !important;
-  min-width: 16px !important;
+  margin-inline-start: calc(var(--site-icon-start, 42px) - 28px) !important;
+  margin-inline-end: 6px !important;
+  flex: 0 0 16px !important;
+  width: 16px !important;
   height: 16px !important;
   object-fit: cover !important;
   order: -1 !important;
@@ -7253,9 +7300,9 @@ xul|dialog[inbrowserwindow] {
 :root[echelon-style-7][echelon-style-6] .urlbarView .urlbarView-body-inner .urlbarView-results .urlbarView-row .urlbarView-favicon {
   width: 16px !important;
   height: 16px !important;
-  margin-inline-start: 0 !important;
-  margin-inline-end: 9px !important;
-  flex-basis: 0 !important;
+  margin: 0 !important;
+  margin-inline-end: 11px !important;
+  flex: 0 0 16px !important;
 }
 :root[echelon-style-7][echelon-style-6] .urlbarView .urlbarView-body-inner .urlbarView-results .urlbarView-row .urlbarView-favicon.default-favicon, :root[echelon-style-7][echelon-style-6] .urlbarView .urlbarView-body-inner .urlbarView-results .urlbarView-row .urlbarView-favicon:-moz-broken, :root[echelon-style-7][echelon-style-6] .urlbarView .urlbarView-body-inner .urlbarView-results .urlbarView-row .urlbarView-favicon[src="chrome://global/skin/icons/defaultFavicon.svg"] {
   content: var(--default-favicon) !important;
@@ -7278,8 +7325,9 @@ xul|dialog[inbrowserwindow] {
   color: hsl(0, 0%, 50%) !important;
 }
 :root[echelon-style-7][echelon-style-6] .urlbarView .urlbarView-body-inner .urlbarView-results .urlbarView-row .urlbarView-title-separator::before {
-  margin-inline-start: 0 !important;
-  margin-inline-end: 6px !important;
+  content: "—" !important;
+  opacity: 1 !important;
+  margin-inline: 0 6px !important;
 }
 :root[echelon-style-7][echelon-style-6] .urlbarView .urlbarView-body-inner .urlbarView-results .urlbarView-row:is([type=search], [restyled-search]):not([selected], [show-action-text], :hover) .urlbarView-title-separator {
   display: none !important;
@@ -7291,25 +7339,24 @@ xul|dialog[inbrowserwindow] {
   background-color: transparent !important;
   color: hsl(178, 100%, 28%) !important;
 }
-:root[echelon-style-7][echelon-style-6] .urlbarView .urlbarView-body-inner .urlbarView-results .urlbarView-row[type=switchtab] .urlbarView-title-separator::before, :root[echelon-style-7][echelon-style-6] .urlbarView .urlbarView-body-inner .urlbarView-results .urlbarView-row[type=remotetab]:not([selected], :hover) .urlbarView-title-separator::before, :root[echelon-style-7][echelon-style-6] .urlbarView .urlbarView-body-inner .urlbarView-results .urlbarView-row[type=clipboard] .urlbarView-title-separator::before {
-  opacity: 1 !important;
-  margin-inline-start: 0 !important;
-  margin-inline-end: 6px !important;
-}
 :root[echelon-style-7][echelon-style-6] .urlbarView .urlbarView-body-inner .urlbarView-results .urlbarView-row .urlbarView-url {
   color: hsl(210, 77%, 47%) !important;
   margin: 0 !important;
   padding-left: 0 !important;
-  font-size: inherit !important;
 }
 :root[echelon-style-7][echelon-style-6] .urlbarView .urlbarView-body-inner .urlbarView-results .urlbarView-row .urlbarView-title {
   margin-inline-end: 6px !important;
+  font-size: 14px !important;
 }
-:root[echelon-style-7][echelon-style-6] .urlbarView .urlbarView-body-inner .urlbarView-results .urlbarView-row .urlbarView-title,
+:root[echelon-style-7][echelon-style-6] .urlbarView .urlbarView-body-inner .urlbarView-results .urlbarView-row strong {
+  font-weight: 600 !important;
+}
+:root[echelon-style-7][echelon-style-6] .urlbarView .urlbarView-body-inner .urlbarView-results .urlbarView-row .urlbarView-tags,
 :root[echelon-style-7][echelon-style-6] .urlbarView .urlbarView-body-inner .urlbarView-results .urlbarView-row .urlbarView-title-separator,
 :root[echelon-style-7][echelon-style-6] .urlbarView .urlbarView-body-inner .urlbarView-results .urlbarView-row .urlbarView-action,
 :root[echelon-style-7][echelon-style-6] .urlbarView .urlbarView-body-inner .urlbarView-results .urlbarView-row .urlbarView-url {
-  font-size: 14px !important;
+  font-size: 12px !important;
+  margin-bottom: -2px !important;
 }
 :root[echelon-style-7][echelon-style-6] .urlbarView .urlbarView-body-inner .urlbarView-results .urlbarView-row[selected] .urlbarView-row-inner {
   background-color: var(--urlbarView-highlight-background) !important;
@@ -7352,12 +7399,17 @@ xul|dialog[inbrowserwindow] {
   visibility: collapse !important;
 }
 :root[echelon-style-7][echelon-style-6] .urlbarView .search-one-offs {
-  flex-direction: column !important;
+  flex-flow: column nowrap !important;
   align-items: stretch !important;
   border-top: 0 !important;
-  padding-block: 0 !important;
+  padding: 0 !important;
 }
 :root[echelon-style-7][echelon-style-6] .urlbarView .search-one-offs .search-panel-header {
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: start !important;
+  min-height: 0 !important;
+  margin: 0 !important;
   padding: 3px 6px !important;
   background-color: var(--arrowpanel-dimmed) !important;
   border-top: 1px solid var(--panel-separator-color) !important;
@@ -7366,44 +7418,75 @@ xul|dialog[inbrowserwindow] {
 :root[echelon-style-7][echelon-style-6] .urlbarView .search-one-offs .search-panel-header label {
   font: message-box !important;
   opacity: 1 !important;
-  padding-inline: 0 !important;
-  margin-top: 2px !important;
-  margin-bottom: 1px !important;
+  white-space: pre !important;
+  padding: 0 !important;
+  margin: 2px 0 1px !important;
+  flex: none !important;
+}
+:root[echelon-style-7][echelon-style-6] .urlbarView .search-one-offs .search-panel-header .search-panel-input-value {
+  color: FieldText !important;
+  flex-shrink: 1 !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
 }
 :root[echelon-style-7][echelon-style-6] .urlbarView .search-one-offs .search-panel-one-offs-container {
+  display: grid !important;
+  min-width: 0 !important;
+  grid-template-columns: repeat(var(--one-off-columns), var(--one-off-width)) !important;
+  grid-auto-rows: 32px !important;
+  gap: 1px 0 !important;
   border-top: 1px solid var(--panel-separator-color) !important;
-  background-color: var(--arrowpanel-dimmed) !important;
+  background: repeating-linear-gradient(transparent 0 32px, var(--panel-separator-color) 32px 33px) var(--arrowpanel-dimmed) !important;
+}
+:root[echelon-style-7][echelon-style-6] .urlbarView .search-one-offs .search-panel-one-offs-container[single-partial-row] {
+  grid-template-columns: repeat(calc(var(--one-off-columns) - 1), var(--one-off-width)) 1fr !important;
+}
+:root[echelon-style-7][echelon-style-6] .urlbarView .search-one-offs .search-panel-one-offs-container .search-panel-one-offs {
+  display: contents !important;
 }
 :root[echelon-style-7][echelon-style-6] .urlbarView .search-one-offs .search-panel-one-offs-container .searchbar-engine-one-off-item {
   min-width: 48px !important;
   height: 32px !important;
-  margin-inline: 0 !important;
-  background: linear-gradient(transparent 15%, var(--panel-separator-color) 15%, var(--panel-separator-color) 85%, transparent 85%) !important;
-  background-size: 1px auto !important;
-  background-repeat: no-repeat !important;
-  background-position: right center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
   color: GrayText !important;
 }
-:root[echelon-style-7][echelon-style-6] .urlbarView .search-one-offs .search-panel-one-offs-container .searchbar-engine-one-off-item:hover {
+:root[echelon-style-7][echelon-style-6] .urlbarView .search-one-offs .search-panel-one-offs-container .searchbar-engine-one-off-item .button-icon {
+  margin: 0 !important;
+  width: 16px !important;
+  height: 16px !important;
+}
+:root[echelon-style-7][echelon-style-6] .urlbarView .search-one-offs .search-panel-one-offs-container .searchbar-engine-one-off-item:hover:not([selected]) {
   background-color: var(--arrowpanel-dimmed-further) !important;
   color: inherit !important;
 }
+:root[echelon-style-7][echelon-style-6] .urlbarView .search-one-offs .search-panel-one-offs-container .searchbar-engine-one-off-item[selected] {
+  background-color: var(--urlbarView-highlight-background) !important;
+  color: var(--urlbarView-highlight-color) !important;
+}
 :root[echelon-style-7][echelon-style-6] .urlbarView .search-one-offs .search-panel-one-offs-container .search-setting-button {
+  grid-column: -2 !important;
+  justify-self: end !important;
+  width: var(--one-off-width) !important;
+}
+:root[echelon-style-7][echelon-style-6] .urlbarView .search-one-offs .search-panel-one-offs-container .search-panel-one-offs > .searchbar-engine-one-off-item:not(:last-child, .last-of-row, [selected]), :root[echelon-style-7][echelon-style-6] .urlbarView .search-one-offs .search-panel-one-offs-container[has-empty-slots] .search-setting-button {
+  background-image: linear-gradient(transparent 15%, var(--panel-separator-color) 15% 85%, transparent 85%) !important;
+  background-size: 1px auto !important;
+  background-repeat: no-repeat !important;
+  background-position: right center !important;
+}
+:root[echelon-style-7][echelon-style-6] .urlbarView .search-one-offs .search-panel-one-offs-container .search-panel-one-offs > .searchbar-engine-one-off-item:not(:last-child, .last-of-row, [selected]):dir(rtl), :root[echelon-style-7][echelon-style-6] .urlbarView .search-one-offs .search-panel-one-offs-container[has-empty-slots] .search-setting-button:dir(rtl) {
   background-position: left center !important;
 }
-:root[echelon-style-7][echelon-style-6] .urlbarView .search-panel-custom-echelon .search-panel-input-value {
-  color: -moz-fieldtext !important;
+:root[echelon-style-7][echelon-style-6] .urlbarView .search-one-offs .search-panel-one-offs-container[has-empty-slots] .search-setting-button {
+  background-position: left center !important;
 }
-:root[echelon-style-7][echelon-style-6] .urlbarView .search-panel-custom-echelon[engine-visible] #searchbar-oneoffheader-search,
-:root[echelon-style-7][echelon-style-6] .urlbarView .search-panel-custom-echelon[engine-visible] #search-panel-searchforwith {
-  display: none !important;
-}
-:root[echelon-style-7][echelon-style-6] .urlbarView .search-panel-custom-echelon[engine-visible] #search-panel-searchonengine {
-  display: inline-block !important;
-}
-:root[echelon-style-7][echelon-style-6] .urlbarView .search-panel-current-input > label {
-  white-space: pre !important;
-  margin: 2px 0 1px !important;
+:root[echelon-style-7][echelon-style-6] .urlbarView .search-one-offs .search-panel-one-offs-container[has-empty-slots] .search-setting-button:dir(rtl) {
+  background-position: right center !important;
 }
 :root[echelon-style-7][echelon-style-6] .urlbarView #urlbar-engine-one-off-item-bookmarks {
   list-style-image: url("chrome://echelon/content/firefox-56/skin/bookmark.svg") !important;
@@ -7787,6 +7870,10 @@ xul|dialog[inbrowserwindow] {
   --urlbar-border-color: hsl(0,0%,90%) !important;
   --urlbar-border-color-hover: hsl(0,0%,80%) !important;
   --urlbar-border-color-focused: Highlight !important;
+  --backbutton-urlbar-overlap: 9px;
+}
+:root[echelon-style-7][echelon-style-6][echelon-system-style=win10]:not([lwtheme]) {
+  --urlbar-field-inset: 1px;
 }
 :root[echelon-style-7][echelon-style-6][echelon-system-style=win10] #searchbar:focus-within {
   box-shadow: 0 0 0 1px var(--urlbar-border-color-focused) inset !important;
@@ -7813,9 +7900,6 @@ xul|dialog[inbrowserwindow] {
 :root[echelon-style-7][echelon-style-6][echelon-system-style=win10]:not([chromehidden~=toolbar]) #nav-bar #forward-button.unified-with-urlbar:not(:hover)[disabled] + #urlbar-container .urlbar-input-container,
 :root[echelon-style-7][echelon-style-6][echelon-system-style=win10]:not([chromehidden~=toolbar]) #nav-bar #forward-button.unified-with-urlbar:not(:hover)[disabled] + #urlbar-container #urlbar-input-container {
   clip-path: var(--urlbar-back-button-clip-path-win10) !important;
-}
-:root[echelon-style-7][echelon-style-6][echelon-system-style=win10]:not([chromehidden~=toolbar]) #nav-bar #forward-button.unified-with-urlbar:not(:hover)[disabled] + #urlbar-container #identity-icon-box {
-  padding-inline-start: 10px !important;
 }
 :root[echelon-style-7][echelon-style-6][echelon-system-style=win10]:not([chromehidden~=toolbar]) #nav-bar #forward-button.unified-with-urlbar + #urlbar-container {
   padding-inline-start: 35px !important;
@@ -8079,6 +8163,16 @@ xul|dialog[inbrowserwindow] {
 :root[echelon-style-7][echelon-style-6][compact-theme] #navigator-toolbox::after, :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode] #navigator-toolbox::after {
   background-color: var(--chrome-navigator-toolbox-separator-color) !important;
 }
+:root[echelon-style-7][echelon-style-6][compact-theme] .urlbarView, :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode] .urlbarView {
+  --site-icon-start: 41px;
+}
+:root[echelon-style-7][echelon-style-6][compact-theme], :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode] {
+  --backbutton-urlbar-overlap: 0px;
+}
+:root[echelon-style-7][echelon-style-6][compact-theme][lwtheme-brighttext] #urlbar .urlbar-history-dropmarker, :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode][lwtheme-brighttext] #urlbar .urlbar-history-dropmarker {
+  background-image: url("chrome://echelon/content/firefox-56/urlbar/urlbar-history-dropmarker-compact.svg") !important;
+  list-style-image: none !important;
+}
 :root[echelon-style-7][echelon-style-6][compact-theme] #searchbar:focus-within, :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode] #searchbar:focus-within {
   box-shadow: none !important;
 }
@@ -8097,10 +8191,7 @@ xul|dialog[inbrowserwindow] {
 :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode]:not([chromehidden~=toolbar], [customizing]) #nav-bar #forward-button.unified-with-urlbar:not(:hover)[disabled] + #urlbar-container .urlbar-background,
 :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode]:not([chromehidden~=toolbar], [customizing]) #nav-bar #forward-button.unified-with-urlbar:not(:hover)[disabled] + #urlbar-container .urlbar-input-container,
 :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode]:not([chromehidden~=toolbar], [customizing]) #nav-bar #forward-button.unified-with-urlbar:not(:hover)[disabled] + #urlbar-container #urlbar-input-container {
-  mask: unset !important;
-}
-:root[echelon-style-7][echelon-style-6][compact-theme]:not([chromehidden~=toolbar], [customizing]) #nav-bar #forward-button.unified-with-urlbar:not(:hover)[disabled] + #urlbar-container #identity-box, :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode]:not([chromehidden~=toolbar], [customizing]) #nav-bar #forward-button.unified-with-urlbar:not(:hover)[disabled] + #urlbar-container #identity-box {
-  padding-inline-start: 0 !important;
+  clip-path: none !important;
 }
 :root[echelon-style-7][echelon-style-6][compact-theme]:not([chromehidden~=toolbar], [customizing]) #nav-bar #forward-button.unified-with-urlbar + #urlbar-container, :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode]:not([chromehidden~=toolbar], [customizing]) #nav-bar #forward-button.unified-with-urlbar + #urlbar-container {
   padding-inline-start: 27px !important;
@@ -8109,10 +8200,10 @@ xul|dialog[inbrowserwindow] {
 :root[echelon-style-7][echelon-style-6][compact-theme] #searchbar,
 :root[echelon-style-7][echelon-style-6][compact-theme] #urlbar-background,
 :root[echelon-style-7][echelon-style-6][compact-theme] .urlbar-background,
-:root[echelon-style-7][echelon-style-6][compact-theme] #stop-reload-button, :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode] #searchbar,
+:root[echelon-style-7][echelon-style-6][compact-theme] #stop-reload-button.unified, :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode] #searchbar,
 :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode] #urlbar-background,
 :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode] .urlbar-background,
-:root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode] #stop-reload-button {
+:root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode] #stop-reload-button.unified {
   color: inherit !important;
   background-color: var(--url-and-searchbar-background-color) !important;
   background-image: none !important;
