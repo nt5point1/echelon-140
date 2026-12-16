@@ -18,8 +18,11 @@ let ECHELON_BOOT_CONFIG = {
 				"Echelon.Appearance.disableChrome",
 				"Echelon.Appearance.DarkPages",
 				"browser.tabs.tabmanager.enabled",
-				"widget.windows-style.modern"
+				"widget.windows-style.modern",
+				"Echelon.Appearance.AppmenuTint.Enabled"
 			],
+			nocturneBranding: true,
+			appmenuTint: true,
 		},
 		nativeControls: true,
 	},

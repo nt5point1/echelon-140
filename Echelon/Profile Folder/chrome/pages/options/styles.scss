@@ -305,6 +305,11 @@ checkbox {
         mask-image: linear-gradient(to bottom, black, transparent);
     }
 
+    &:not([checked]) + .appmenu-tint-container {
+        opacity: 0.5;
+        pointer-events: none;
+    }
+
     .checkbox-check {
         appearance: none;
         background-color: #FFF !important;

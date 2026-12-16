@@ -168,6 +168,9 @@ const gPrefHandler = {
                             0
                         );
                         break;
+                    case "color":
+                        element.value = PrefUtils.tryGetStringPref(element.getAttribute("preference"));
+                        break;
                 }
                 break;
         }
@@ -196,6 +199,9 @@ handleEvent: function PrefHandler_handleEvent(event)
                     {
                         pref.setAttribute("invalid", "");
                     }
+                    break;
+                case "color":
+                    Services.prefs.setStringPref(pref.getAttribute("preference"), pref.value);
                     break;
             }
             break;

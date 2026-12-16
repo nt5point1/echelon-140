@@ -277,6 +277,10 @@ checkbox:not([checked]) + radiogroup {
   pointer-events: none;
   mask-image: linear-gradient(to bottom, black, transparent);
 }
+checkbox:not([checked]) + .appmenu-tint-container {
+  opacity: 0.5;
+  pointer-events: none;
+}
 checkbox .checkbox-check {
   appearance: none;
   background-color: #FFF !important;

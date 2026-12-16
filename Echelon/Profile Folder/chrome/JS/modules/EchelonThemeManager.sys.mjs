@@ -1,4 +1,10 @@
+import { AppConstants } from "resource://gre/modules/AppConstants.sys.mjs";
+
 let { PrefUtils } = ChromeUtils.importESModule("chrome://userscripts/content/echelon_utils.sys.mjs");
+
+const APPMENU_TINT_PREF = "Echelon.Appearance.AppmenuTint.Color";
+// Default-branch prefs are never saved, so set this every session for every reader (browser, options).
+Services.prefs.getDefaultBranch("").setStringPref(APPMENU_TINT_PREF, "#e5801f");
 
 export class EchelonThemeManager
 {
@@ -37,6 +43,23 @@ export class EchelonThemeManager
 			{
 				this.registerBoolAttributeUpdateObserver(bool, EchelonThemeManager.#prefToAttr(bool));
 			}
+		}
+
+		if (config?.nocturneBranding)
+		{
+			// Nocturne ships its own autoconfig, so Echelon can't register a branding package there.
+			// With default branding, the appmenu button gets Nocturne purple from CSS instead.
+			// Branding changes need a restart, so this is evaluated once per window.
+			root.toggleAttribute("echelon-nocturne-branding",
+				AppConstants.MOZ_APP_NAME == "nocturne" && PrefUtils.tryGetStringPref("Echelon.Option.Branding") == "");
+		}
+
+		if (config?.appmenuTint)
+		{
+			// Applied only while Echelon.Appearance.AppmenuTint.Enabled sets its root attribute (see bools).
+			const update = () => root.style.setProperty("--echelon-appmenu-tint", PrefUtils.tryGetStringPref(APPMENU_TINT_PREF));
+			update();
+			PrefUtils.observe(root.ownerDocument.defaultView, APPMENU_TINT_PREF, update);
 		}
 	}
 

@@ -43,6 +43,10 @@
 <!ENTITY behavior.branding.nightly "Nightly">
 <!ENTITY behavior.branding.newlogo "Use new Browser Logo">
 
+<!ENTITY behavior.appmenuTint.header "App Menu Button">
+<!ENTITY behavior.appmenuTint.enabled "Use a custom button color">
+<!ENTITY behavior.appmenuTint.color "Button color">
+
 <!ENTITY behavior.appearance.tabsOnTop "Tabs on Top">
 <!ENTITY behavior.appearance.hideTabManager "Show Tab Manager">
 <!ENTITY behavior.appearance.hideToolbar "Hide Toolbars on Browser Pages">
