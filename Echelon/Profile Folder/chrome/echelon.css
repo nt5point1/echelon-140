@@ -60,11 +60,14 @@ window {
 }
 :root:not([echelon-style-6])[sizemode=maximized] #titlebar {
   display: grid !important;
-  grid-template-areas: "firefox-button menu-bar" "firefox-button tabbar" !important;
+  grid-template-areas: "firefox-button menu-bar" "tabbar tabbar" !important;
   grid-auto-columns: min-content auto !important;
 }
 :root:not([echelon-style-6])[sizemode=maximized] #titlebar-content {
   grid-area: firefox-button !important;
+}
+:root:not([echelon-style-6])[sizemode=maximized]:not([tabsintitlebar=true]) #titlebar-content {
+  display: none !important;
 }
 :root:not([echelon-style-6])[sizemode=maximized] #toolbar-menubar {
   grid-area: menu-bar !important;
@@ -72,6 +75,9 @@ window {
 }
 :root:not([echelon-style-6])[sizemode=maximized] #TabsToolbar {
   grid-area: tabbar !important;
+}
+:root:not([echelon-style-6])[sizemode=maximized][tabs-on-top] #toolbar-menubar[inactive]:not([customizing]) + #TabsToolbar {
+  grid-area: menu-bar !important;
 }
 
 @media all and (-moz-windows-classic) {
