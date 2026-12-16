@@ -252,8 +252,8 @@
     color: var(--page-text);
 }
 
-:root[echelon-dark] a.credits-person {
-    color: var(--link);
+:root[echelon-dark] .credits-picture {
+    border-color: var(--box-border);
 }
 
 

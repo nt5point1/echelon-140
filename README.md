@@ -32,7 +32,5 @@ Detailed instructions on how to install Echelon can be seen here:
 
 [Instructions of installing Echelon](https://github.com/echelon-theme/echelon/wiki/Installation)
 
-# Developers
-* [Travis](https://github.com/travy-patty/)
-* [aubymori](https://github.com/aubymori) 
-* [Isabella Lulamoon](https://github.com/kawapure/)
+# Credits
+Credits can be found within Echelon Options About page upon opening Echelon.

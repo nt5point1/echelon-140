@@ -205,15 +205,14 @@
 								<label class="about-header-update" />
 							</vbox>
 						</vbox>
-						<hbox class="options-header view-credits-button">
+						<hbox id="view-credits" class="options-header view-credits-button" role="button" tabindex="0" aria-controls="contributors">
 							<hbox class="view-credits-container">
 								<image class="header-image" />
-								<label class="header-text" value="View Contributors" />
+								<label class="header-text" />
 							</hbox>
 						</hbox>
 						<vbox class="about-content" flex="1">
-							<!-- <vbox id="contributors" class="about-content-container">
-							</vbox> -->
+							<vbox id="contributors" class="about-content-container" hidden="true"></vbox>
 							<vbox id="browserInfo" class="about-content-container">
 								<vbox class="about-content-section">
 									<stack class="about-content-header">

@@ -585,3 +585,121 @@ function systemStyleMenuList() {
     }
 }
 document.addEventListener("DOMContentLoaded", systemStyleMenuList);
+
+/*
+ * Contributors list on the About page. "title", "text" and "role" (optional) are keys in
+ * echelon-options.properties. Pictures are images/credits/<github>.png.
+ */
+const CREDITS = [
+    {
+        title: "credits_echelon",
+        people: [
+            { name: "Travis", github: "travy-patty", role: "credits_role_creator" },
+            { name: "aubymori", github: "aubymori" },
+        ],
+    },
+    {
+        title: "credits_maintainers",
+        people: [
+            { name: "nt5.1", github: "nt5point1" },
+            { name: "ImSwordQueen", github: "ImSwordQueen" },
+        ],
+    },
+    {
+        title: "credits_thanks",
+        text: "credits_thanks_text",
+    },
+];
+
+function createCreditsName(person) {
+    const url = `https://github.com/${person.github}`;
+    const el = document.createElementNS("http://www.w3.org/1999/xhtml", "a");
+    el.className = "credits-person";
+    el.textContent = person.name;
+    el.href = url;
+    el.addEventListener("click", event => {
+        event.preventDefault();
+        getMainWindow().openTrustedLinkIn(url, "tab");
+    });
+    return el;
+}
+
+function createCreditsRow(person) {
+    const row = MozXULElement.parseXULToFragment(`
+        <hbox class="about-section credits-row" align="center">
+            <html:img class="credits-picture" alt="" />
+            <vbox>
+                <html:b class="about-section-header"></html:b>
+                <label class="about-section-text" />
+            </vbox>
+        </hbox>
+    `);
+    row.querySelector(".credits-picture").src =
+        `chrome://userchrome/content/pages/options/images/credits/${person.github}.png`;
+    row.querySelector(".about-section-header").append(createCreditsName(person));
+    const role = row.querySelector(".about-section-text");
+    if (person.role) {
+        role.value = gOptionsBundle.getString(person.role);
+    }
+    else {
+        role.remove();
+    }
+    return row;
+}
+
+function buildCredits() {
+    const container = document.getElementById("contributors");
+
+    for (const group of CREDITS) {
+        const section = MozXULElement.parseXULToFragment(`
+            <vbox class="about-content-section">
+                <stack class="about-content-header">
+                    <hbox class="about-content-header-background">
+                        <hbox class="about-content-header-background-left"></hbox>
+                        <hbox class="about-content-header-background-middle" flex="1"></hbox>
+                        <hbox class="about-content-header-background-right"></hbox>
+                    </hbox>
+                    <label class="about-content-header-text" />
+                </stack>
+                <vbox class="about-section-content"></vbox>
+            </vbox>
+        `);
+        section.querySelector(".about-content-header-text").value = gOptionsBundle.getString(group.title);
+
+        const content = section.querySelector(".about-section-content");
+        if (group.people) {
+            content.append(...group.people.map(createCreditsRow));
+        }
+        if (group.text) {
+            const text = document.createElementNS("http://www.w3.org/1999/xhtml", "div");
+            text.className = "about-section";
+            text.textContent = gOptionsBundle.getString(group.text);
+            content.append(text);
+        }
+        container.append(section);
+    }
+}
+
+function showCredits(show) {
+    const button = document.getElementById("view-credits");
+
+    document.getElementById("contributors").hidden = !show;
+    document.getElementById("browserInfo").hidden = show;
+    button.setAttribute("aria-expanded", show);
+    button.querySelector(".header-text").value = gOptionsBundle.getString(show ? "credits_hide" : "credits_view");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    const button = document.getElementById("view-credits");
+    const toggle = () => showCredits(document.getElementById("contributors").hidden);
+
+    buildCredits();
+    showCredits(false);
+    button.addEventListener("click", toggle);
+    button.addEventListener("keydown", event => {
+        if (event.key == "Enter" || event.key == " ") {
+            event.preventDefault();
+            toggle();
+        }
+    });
+});
