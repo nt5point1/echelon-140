@@ -4,8 +4,7 @@
 
 import {actionTypes as at, actionCreators as ac} from "chrome://userchrome/content/pages/activity-stream/common/Actions.sys.mjs";
 
-import {ShellService} from "moz-src:///browser/components/shell/ShellService.sys.mjs";
-import {SearchService} from "moz-src:///toolkit/components/search/SearchService.sys.mjs";
+import {BrowserModules} from "chrome://userchrome/content/pages/activity-stream/lib/BrowserModules.sys.mjs";
 import {ProfileAge} from "resource://gre/modules/ProfileAge.sys.mjs";
 
 const TELEMETRY_PREF = "datareporting.healthreport.uploadEnabled";
@@ -28,7 +27,7 @@ class SnippetsFeed {
 
   isDefaultBrowser() {
     try {
-      return ShellService.isDefaultBrowser();
+      return BrowserModules.ShellService.isDefaultBrowser();
     } catch (e) {}
     // istanbul ignore next
     return null;
@@ -45,6 +44,7 @@ class SnippetsFeed {
   }
 
   async getSelectedSearchEngine() {
+    const {SearchService} = BrowserModules;
     await SearchService.init();
     const engines = await SearchService.getVisibleEngines();
     return {

@@ -9,6 +9,7 @@
 
 import {NewTabUtils} from "resource://gre/modules/NewTabUtils.sys.mjs";
 import {PlacesUtils} from "resource://gre/modules/PlacesUtils.sys.mjs";
+import {singleVisitFrecency} from "chrome://userchrome/content/pages/activity-stream/lib/BrowserModules.sys.mjs";
 
 // Some default query limit for Activity Stream requests
 const ACTIVITY_STREAM_DEFAULT_LIMIT = 12;
@@ -303,7 +304,7 @@ export const ActivityStreamProvider = {
         // This cleared the Top Sites cutoff through the second age bucket
         // (14 days, 70% weight). Modern Places doesn't rescore an earlier
         // link visit when the user subsequently bookmarks the page.
-        bookmarkThreshold: PlacesUtils.history.pageFrecencyThreshold(14, 1, false)
+        bookmarkThreshold: singleVisitFrecency(14)
       })
     });
 

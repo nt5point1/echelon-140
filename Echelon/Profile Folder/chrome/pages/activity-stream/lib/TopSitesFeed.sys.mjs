@@ -13,6 +13,7 @@ import {LinksCache} from "chrome://userchrome/content/pages/activity-stream/lib/
 import {NewTabUtils} from "resource://gre/modules/NewTabUtils.sys.mjs";
 import {ActivityStreamLinks, ActivityStreamProvider} from "chrome://userchrome/content/pages/activity-stream/lib/ActivityStreamLinks.sys.mjs";
 import {PlacesUtils} from "resource://gre/modules/PlacesUtils.sys.mjs";
+import {singleVisitFrecency} from "chrome://userchrome/content/pages/activity-stream/lib/BrowserModules.sys.mjs";
 import {Screenshots} from "chrome://userchrome/content/pages/activity-stream/lib/Screenshots.sys.mjs";
 
 const UPDATE_TIME = 15 * 60 * 1000; // 15 minutes
@@ -73,7 +74,7 @@ class TopSitesFeed {
       numItems,
       // Firefox 57 used 100 + 1 to exclude single, non-typed visits.
       // Gecko 153 scores include the visit date and change every day.
-      topsiteFrecency: PlacesUtils.history.pageFrecencyThreshold(0, 1, false) + 1
+      topsiteFrecency: singleVisitFrecency(0) + 1
     })).map(link => Object.assign({}, link, {hostname: shortURL(link)}));
 
     // Remove any defaults that have been blocked

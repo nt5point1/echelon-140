@@ -4,16 +4,16 @@
 
 // Firefox 57 ContentSearch.jsm, using in-process page clients instead of
 // message managers. Each page has one autocomplete widget and controller.
+import {BrowserModules} from "chrome://userchrome/content/pages/activity-stream/lib/BrowserModules.sys.mjs";
+
 const lazy = {};
 ChromeUtils.defineESModuleGetters(lazy, {
   BrowserUtils: "resource://gre/modules/BrowserUtils.sys.mjs",
-  DEFAULT_FORM_HISTORY_PARAM: "moz-src:///toolkit/components/search/SearchSuggestionController.sys.mjs",
   FormHistory: "resource://gre/modules/FormHistory.sys.mjs",
   PrivateBrowsingUtils: "resource://gre/modules/PrivateBrowsingUtils.sys.mjs",
-  SearchService: "moz-src:///toolkit/components/search/SearchService.sys.mjs",
-  SearchSuggestionController: "moz-src:///toolkit/components/search/SearchSuggestionController.sys.mjs",
 });
 
+const FORM_HISTORY_PARAM = "searchbar-history";
 const MAX_LOCAL_SUGGESTIONS = 3;
 const MAX_SUGGESTIONS = 6;
 
@@ -76,7 +76,7 @@ export const ContentSearch = {
         this._currentSuggestion = client;
       }
       try {
-        await lazy.SearchService.init();
+        await BrowserModules.SearchService.init();
         if (type === "GetSuggestions" && !this._currentSuggestion) {
           continue;
         }
@@ -131,7 +131,7 @@ export const ContentSearch = {
   },
 
   async _currentEngineObj() {
-    const engine = await lazy.SearchService.getDefault();
+    const engine = await BrowserModules.SearchService.getDefault();
     this._l10n ??= new Localization(["browser/browser.ftl"]);
     const placeholder = await this._l10n.formatValue("urlbar-result-search-with", { engine: engine.name });
     return { name: engine.name, placeholder, iconBuffer: await this._iconBuffer(engine) };
@@ -139,7 +139,7 @@ export const ContentSearch = {
 
   async currentStateObj() {
     const currentEngine = await this._currentEngineObj();
-    const visible = await lazy.SearchService.getVisibleEngines();
+    const visible = await BrowserModules.SearchService.getVisibleEngines();
     const engines = await Promise.all(visible.map(async engine => ({
       name: engine.name,
       iconBuffer: engine.name === currentEngine.name ? currentEngine.iconBuffer : await this._iconBuffer(engine),
@@ -167,7 +167,7 @@ export const ContentSearch = {
   },
 
   _engine(name) {
-    const engine = lazy.SearchService.getEngineByName(name);
+    const engine = BrowserModules.SearchService.getEngineByName(name);
     if (!engine) {
       throw new Error("Unknown engine name: " + name);
     }
@@ -188,7 +188,7 @@ export const ContentSearch = {
         triggeringPrincipal: Services.scriptSecurityManager.createNullPrincipal({ userContextId }),
       });
     } else {
-      browser.documentGlobal.openTrustedLinkIn(submission.uri.spec, where, {
+      browser.ownerDocument.defaultView.openTrustedLinkIn(submission.uri.spec, where, {
         postData: submission.postData,
         userContextId,
         inBackground: Services.prefs.getBoolPref("browser.tabs.loadInBackground"),
@@ -197,11 +197,12 @@ export const ContentSearch = {
   },
 
   _onMessageSetCurrentEngine(client, name) {
-    return lazy.SearchService.setDefault(this._engine(name), lazy.SearchService.CHANGE_REASON.USER_SEARCHBAR);
+    return BrowserModules.SearchService.setDefault(this._engine(name),
+      BrowserModules.SearchService.CHANGE_REASON?.USER_SEARCHBAR ?? Ci.nsISearchService.CHANGE_REASON_USER_SEARCHBAR);
   },
 
   _onMessageManageEngines(client) {
-    client.browser.documentGlobal.openPreferences("paneSearch");
+    client.browser.ownerDocument.defaultView.openPreferences("paneSearch");
   },
 
   _onMessageSpeculativeConnect(client, name) {
@@ -235,18 +236,29 @@ export const ContentSearch = {
     const engine = this._engine(engineName);
     let state = this._suggestionMap.get(client);
     if (!state) {
-      state = { controller: new lazy.SearchSuggestionController() };
+      state = { controller: new BrowserModules.SearchSuggestionController() };
       this._suggestionMap.set(client, state);
     }
-    const remote = lazy.SearchSuggestionController.engineOffersSuggestions(engine);
-    const result = await state.controller.fetch({
-      searchString,
-      engine,
-      inPrivateBrowsing: lazy.PrivateBrowsingUtils.isBrowserPrivate(client.browser),
-      userContextId: client.browser.contentPrincipal.originAttributes.userContextId,
-      maxLocalResults: remote ? MAX_LOCAL_SUGGESTIONS : MAX_SUGGESTIONS,
-      maxRemoteResults: remote ? MAX_SUGGESTIONS : 0,
-    });
+    const remote = BrowserModules.SearchSuggestionController.engineOffersSuggestions(engine);
+    const inPrivateBrowsing = lazy.PrivateBrowsingUtils.isBrowserPrivate(client.browser);
+    const { userContextId } = client.browser.contentPrincipal.originAttributes;
+    const maxLocalResults = remote ? MAX_LOCAL_SUGGESTIONS : MAX_SUGGESTIONS;
+    const maxRemoteResults = remote ? MAX_SUGGESTIONS : 0;
+    let result;
+    if (state.controller.fetch.length > 1) {
+      // Firefox 140 and older.
+      Object.assign(state.controller, { maxLocalResults, maxRemoteResults });
+      result = await state.controller.fetch(searchString, inPrivateBrowsing, engine, userContextId);
+    } else {
+      result = await state.controller.fetch({
+        searchString,
+        engine,
+        inPrivateBrowsing,
+        userContextId,
+        maxLocalResults,
+        maxRemoteResults,
+      });
+    }
     if (!result || !this._currentSuggestion) {
       return;
     }
@@ -260,11 +272,11 @@ export const ContentSearch = {
   },
 
   _onMessageAddFormHistoryEntry(client, value) {
-    if (!value || value.length > lazy.SearchSuggestionController.SEARCH_HISTORY_MAX_VALUE_LENGTH ||
+    if (!value || value.length > BrowserModules.SearchSuggestionController.SEARCH_HISTORY_MAX_VALUE_LENGTH ||
         lazy.PrivateBrowsingUtils.isBrowserPrivate(client.browser)) {
       return;
     }
-    return lazy.FormHistory.update({ op: "bump", fieldname: lazy.DEFAULT_FORM_HISTORY_PARAM, value });
+    return lazy.FormHistory.update({ op: "bump", fieldname: FORM_HISTORY_PARAM, value });
   },
 
   _onMessageRemoveFormHistoryEntry(client, value) {
