@@ -599,7 +599,7 @@ window {
 }
 :root:not([tabs-on-top=true]) #TabsToolbar {
   background-color: transparent !important;
-  background-image: linear-gradient(to top, rgba(10%, 10%, 10%, 0.4) 1px, rgba(0, 0, 0, 0.05) 1px, transparent 50%) !important;
+  background-image: linear-gradient(to top, rgba(25.5, 25.5, 25.5, 0.4) 1px, rgba(0, 0, 0, 0.05) 1px, transparent 50%) !important;
   border-bottom: 0 !important;
 }
 :root:not([tabs-on-top=true]) #PersonalToolbar:not([collapsed=true]) + #TabsToolbar {
@@ -794,7 +794,7 @@ window {
 :root:not([echelon-style-6]) #TabsToolbar .tabbrowser-tab:hover .tab-background,
 :root:not([echelon-style-6]) #TabsToolbar #tabs-newtab-button:hover,
 :root:not([echelon-style-6]) #TabsToolbar #tabs-newtab-button[open] {
-  background-image: linear-gradient(to top, rgba(10%, 10%, 10%, 0.4) 1px, transparent 1px), var(--tab-background-hover), linear-gradient(var(--toolbar-background-color), var(--toolbar-background-color)) !important;
+  background-image: linear-gradient(to top, rgba(25.5, 25.5, 25.5, 0.4) 1px, transparent 1px), var(--tab-background-hover), linear-gradient(var(--toolbar-background-color), var(--toolbar-background-color)) !important;
 }
 :root:not([echelon-style-6]) #TabsToolbar #tabs-newtab-button {
   width: 30px !important;
@@ -814,7 +814,7 @@ window {
   padding-inline: 2px !important;
 }
 :root:not([echelon-style-6]):not([tabs-on-top=true], [echelon-appearance-disablechrome=true][disablechrome]) #TabsToolbar .tabbrowser-tab:is([selected], [multiselected]) .tab-background {
-  background-image: -moz-linear-gradient(bottom, rgba(10%, 10%, 10%, 0.4) 1px, transparent 1px), -moz-linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.5) 50%), -moz-linear-gradient(var(--toolbar-background-color), var(--toolbar-background-color)) !important;
+  background-image: -moz-linear-gradient(bottom, rgba(25.5, 25.5, 25.5, 0.4) 1px, transparent 1px), -moz-linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.5) 50%), -moz-linear-gradient(var(--toolbar-background-color), var(--toolbar-background-color)) !important;
 }
 #TabsToolbar #tabs-newtab-button,
 #TabsToolbar #new-tab-button {
@@ -874,7 +874,7 @@ window {
 
 @media not (-moz-windows-compositor) {
   :root:not([echelon-style-6])[tabs-on-top=true]:not([lwtheme=true]) #TabsToolbar {
-    background-image: linear-gradient(to top, rgba(10%, 10%, 10%, 0.4) 1px, rgba(0, 0, 0, 0.05) 1px, transparent 50%) !important;
+    background-image: linear-gradient(to top, rgba(25.5, 25.5, 25.5, 0.4) 1px, rgba(0, 0, 0, 0.05) 1px, transparent 50%) !important;
     background-size: unset !important;
   }
   :root:not([echelon-style-6])[tabs-on-top=true]:not([sizemode=maximized]) #nav-bar {
@@ -1208,7 +1208,7 @@ window {
 :root #page-action-buttons #star-button {
   background-image: url("chrome://echelon/content/firefox-4/bookmark.png") !important;
   list-style-image: none !important;
-  background-position-x: -0 !important;
+  background-position-x: 0 !important;
 }
 :root #page-action-buttons #star-button:hover {
   background-position-x: -16px !important;
@@ -1233,7 +1233,7 @@ window {
   background-color: transparent !important;
   background-image: url("chrome://echelon/content/firefox-4/close.png") !important;
   list-style-image: none !important;
-  background-position-x: -0 !important;
+  background-position-x: 0 !important;
 }
 :root .close-icon:hover {
   background-position-x: -16px !important;
@@ -1365,7 +1365,7 @@ window {
   position: relative;
 }
 :root:not([echelon-style-2]) #urlbar #identity-box #identity-icon-box:hover {
-  background-image: linear-gradient(rgba(255, 255, 255, 0.5), rgba(50%, 50%, 50%, 0.2), rgba(0, 0, 0, 0.15)) !important;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.5), rgba(127.5, 127.5, 127.5, 0.2), rgba(0, 0, 0, 0.15)) !important;
 }
 :root:not([echelon-style-2]) #urlbar #identity-box #identity-icon-box:hover:active {
   background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.1)) !important;
@@ -1605,7 +1605,7 @@ window {
   margin: 1px !important;
   background-image: url("chrome://echelon/content/firefox-4/Search-glass.png") !important;
   list-style-image: none !important;
-  background-position-x: -0 !important;
+  background-position-x: 0 !important;
 }
 :root:not([echelon-style-7]) #searchbar .search-go-button:hover {
   background-position-x: -16px !important;
@@ -2398,7 +2398,7 @@ echelon-splitmenu .splitmenu-menu > .menu-accel-container,
   -moz-appearance: none !important;
   flex-direction: column;
   width: calc(7.45em - 0.1px) !important;
-  height: calc(51px + 2.2em) !important;
+  height: calc(51px + round(up, 2.2em, 1px)) !important;
 }
 .australis-appmenu-panel .panelUI-grid > toolbarbutton, .australis-appmenu-panel .panelUI-grid *:not(#edit-controls, #zoom-controls, .panel-customization-placeholder) > toolbarbutton {
   appearance: none !important;
@@ -2429,18 +2429,23 @@ echelon-splitmenu .splitmenu-menu > .menu-accel-container,
 .australis-appmenu-panel .panelUI-grid *:not(#edit-controls, #zoom-controls, .panel-customization-placeholder) > toolbarbutton .toolbarbutton-multiline-text {
   flex: 1;
   line-height: 1.1;
-  max-height: 2.2em;
+  max-height: round(up, 2.2em, 1px);
   overflow: clip;
-  overflow-clip-margin: 0.1em;
+  overflow-clip-margin: 2px;
   text-align: center;
-  margin: 2px 0 0 !important;
+  margin: 2px 0 1px !important;
   white-space: normal;
+}
+.australis-appmenu-panel .panelUI-grid > toolbarbutton .toolbarbutton-text::before,
+.australis-appmenu-panel .panelUI-grid > toolbarbutton .toolbarbutton-multiline-text::before, .australis-appmenu-panel .panelUI-grid *:not(#edit-controls, #zoom-controls, .panel-customization-placeholder) > toolbarbutton .toolbarbutton-text::before,
+.australis-appmenu-panel .panelUI-grid *:not(#edit-controls, #zoom-controls, .panel-customization-placeholder) > toolbarbutton .toolbarbutton-multiline-text::before {
+  overflow: visible !important;
 }
 :root[echelon-style-7] .australis-appmenu-panel .panelUI-grid > toolbarbutton .toolbarbutton-text,
 :root[echelon-style-7] .australis-appmenu-panel .panelUI-grid > toolbarbutton .toolbarbutton-multiline-text, :root[echelon-style-7] .australis-appmenu-panel .panelUI-grid *:not(#edit-controls, #zoom-controls, .panel-customization-placeholder) > toolbarbutton .toolbarbutton-text,
 :root[echelon-style-7] .australis-appmenu-panel .panelUI-grid *:not(#edit-controls, #zoom-controls, .panel-customization-placeholder) > toolbarbutton .toolbarbutton-multiline-text {
   line-height: 1.2;
-  max-height: 2.4em;
+  max-height: round(up, 2.4em, 1px);
 }
 
 .australis-appmenu-panel .panelUI-grid > toolbarbutton .toolbarbutton-menubutton-button > .toolbarbutton-multiline-text, .australis-appmenu-panel .panelUI-grid *:not(#edit-controls, #zoom-controls, .panel-customization-placeholder) > toolbarbutton .toolbarbutton-menubutton-button > .toolbarbutton-multiline-text {
@@ -2512,7 +2517,7 @@ echelon-splitmenu .splitmenu-menu > .menu-accel-container,
   min-width: calc(7.45em - 0.1px) !important;
   max-width: calc(7.45em - 0.1px) !important;
   padding: 0.5em !important;
-  height: calc(2.2em + 4px) !important;
+  height: calc(round(2.2em, 1px) + 4px) !important;
   max-height: none !important;
   align-self: horizontal !important;
 }
@@ -4505,7 +4510,7 @@ echelon-splitmenu .splitmenu-menu > .menu-accel-container,
   }
 }
 :root[echelon-system-style=winxp]:not([echelon-style-6])[tabs-on-top=true]:not([lwtheme=true]) #TabsToolbar {
-  background-image: linear-gradient(to top, rgba(10%, 10%, 10%, 0.4) 1px, rgba(0, 0, 0, 0.05) 1px, transparent 50%) !important;
+  background-image: linear-gradient(to top, rgba(25.5, 25.5, 25.5, 0.4) 1px, rgba(0, 0, 0, 0.05) 1px, transparent 50%) !important;
   background-size: unset !important;
 }
 :root[echelon-system-style=winxp]:not([echelon-style-6])[tabs-on-top=true]:not([sizemode=maximized]) #nav-bar {
@@ -4906,7 +4911,7 @@ xul|dialog[inbrowserwindow] {
 :root[echelon-style-4] #page-action-buttons #star-button {
   background-image: url("chrome://echelon/content/firefox-10/bookmark.png") !important;
   list-style-image: none !important;
-  background-position-x: -0 !important;
+  background-position-x: 0 !important;
 }
 :root[echelon-style-4] #page-action-buttons #star-button:hover {
   background-position-x: -16px !important;
@@ -5508,7 +5513,7 @@ xul|dialog[inbrowserwindow] {
   background-color: transparent !important;
   background-image: url("chrome://echelon/content/firefox-29/close.png") !important;
   list-style-image: none !important;
-  background-position-x: -0 !important;
+  background-position-x: 0 !important;
 }
 :root[echelon-style-6] .close-icon:hover {
   background-position-x: -16px !important;
@@ -7058,7 +7063,7 @@ xul|dialog[inbrowserwindow] {
   list-style-image: none !important;
 }
 :root[echelon-style-7][echelon-style-6] #urlbar[suppress-focus-border][breakout-extend][usertyping] .urlbar-history-dropmarker {
-  background-position-x: -0 !important;
+  background-position-x: 0 !important;
 }
 :root[echelon-style-7][echelon-style-6] #urlbar[suppress-focus-border][breakout-extend][usertyping] .urlbar-history-dropmarker:hover {
   background-position-x: -11px !important;
@@ -7085,7 +7090,7 @@ xul|dialog[inbrowserwindow] {
   background-position-x: -28px !important;
   background-image: url("chrome://echelon/content/firefox-56/urlbar/reload-stop-go.png") !important;
   list-style-image: none !important;
-  background-position-y: -0 !important;
+  background-position-y: 0 !important;
 }
 :root[echelon-style-7][echelon-style-6] #urlbar #urlbar-go-button:hover,
 :root[echelon-style-7][echelon-style-6] #urlbar .urlbar-go-button:hover {
@@ -7221,7 +7226,7 @@ xul|dialog[inbrowserwindow] {
   background-color: transparent !important;
   background-image: url("chrome://echelon/content/firefox-56/urlbar/reload-stop-go.png") !important;
   list-style-image: none !important;
-  background-position-y: -0 !important;
+  background-position-y: 0 !important;
 }
 :root[echelon-style-7][echelon-style-6] #searchbar .search-go-container .search-go-button:hover {
   background-position-y: -14px !important;
@@ -7794,7 +7799,7 @@ xul|dialog[inbrowserwindow] {
   background-color: transparent !important;
   background-image: url("chrome://echelon/content/firefox-56/close.png") !important;
   list-style-image: none !important;
-  background-position-x: -0 !important;
+  background-position-x: 0 !important;
 }
 :root[echelon-style-7][echelon-style-6][echelon-system-style=win10] .close-icon:hover {
   background-position-x: -20px !important;
@@ -7988,7 +7993,7 @@ xul|dialog[inbrowserwindow] {
   background-color: transparent !important;
   background-image: url("chrome://echelon/content/firefox-56/close.png") !important;
   list-style-image: none !important;
-  background-position-x: -0 !important;
+  background-position-x: 0 !important;
 }
 :root[echelon-style-7][echelon-style-6][compact-theme] .close-icon:hover, :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode] .close-icon:hover {
   background-position-x: -20px !important;

@@ -140,7 +140,9 @@ $panelGridItem: "& > toolbarbutton, *:not(" + $wideItems + ", .panel-customizati
             -moz-appearance: none !important;
             flex-direction: column;
             width: $menu-panel-button-width !important;
-            height: calc(51px + 2.2em) !important;
+            // Whole pixels, like old Firefox: otherwise icons and labels jump by a pixel
+            // while the panel slides to a subview.
+            height: calc(51px + round(up, 2.2em, 1px)) !important;
         }
 
         #{$panelGridItem} {
@@ -159,17 +161,23 @@ $panelGridItem: "& > toolbarbutton, *:not(" + $wideItems + ", .panel-customizati
             .toolbarbutton-multiline-text {
                 flex: 1;
                 line-height: 1.1;
-                max-height: 2.2em;
+                max-height: round(up, 2.2em, 1px);
                 overflow: clip;
-                overflow-clip-margin: .1em;
+                overflow-clip-margin: 2px;
                 text-align: center;
-                margin: 2px 0 0 !important;
+                margin: 2px 0 1px !important;
                 white-space: normal;
+
+                // Firefox draws the text in this box and crops it to the line height, which
+                // cut the tails off letters like "g". The label itself does the clipping.
+                &::before {
+                    overflow: visible !important;
+                }
 
                 // Firefox 56 loosened the label to 1.2 line-height / 2.4em.
                 @at-root :root[echelon-style-7] & {
                     line-height: 1.2;
-                    max-height: 2.4em;
+                    max-height: round(up, 2.4em, 1px);
                 }
             }
 
@@ -255,7 +263,7 @@ $panelGridItem: "& > toolbarbutton, *:not(" + $wideItems + ", .panel-customizati
                 min-width: $menu-panel-button-width !important;
                 max-width: $menu-panel-button-width !important;
                 padding: .5em !important;
-                height: calc(2.2em + 4px) !important;
+                height: calc(round(2.2em, 1px) + 4px) !important;
                 max-height: none !important;
 
                 align-self: horizontal !important;

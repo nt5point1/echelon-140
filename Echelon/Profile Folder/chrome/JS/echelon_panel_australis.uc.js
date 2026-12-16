@@ -1352,7 +1352,7 @@ class AustralisPanelController
                 let anchorRect = anchor.getBoundingClientRect();
                 let mainViewRect = this._mainView.getBoundingClientRect();
                 let center = anchor.clientWidth / 2;
-                let direction = anchor.ownerGlobal.getComputedStyle(anchor).direction;
+                let direction = getComputedStyle(anchor).direction;
                 let edge;
                 if (direction == "ltr")
                 {
@@ -1369,7 +1369,7 @@ class AustralisPanelController
                 let cstyle = getComputedStyle(this._panel);
                 let exitSubViewGutterWidth = cstyle.getPropertyValue("--panel-ui-exit-subview-gutter-width");
                 let maxShift = mainViewRect.width - parseInt(exitSubViewGutterWidth);
-                let target = Math.min(maxShift, edge + center);
+                let target = Math.round(Math.min(maxShift, edge + center));
 
                 let neg = direction == "ltr" ? "-" : "";
                 this._mainView.style.transform = `translateX(${neg}${target}px)`;
@@ -1480,8 +1480,16 @@ class AustralisPanelController
             let heightMax = Math.max(
                 window.screen.height * (3/5), 
                 document.documentElement.clientHeight + 30
-            );
-            this._viewContainer.style.maxHeight = `calc(${heightMax}px + 16px)`;
+            ) + 16;
+
+            // Never grow past the bottom of the screen, or the footer gets cut off.
+            let containerRect = this._viewContainer.getBoundingClientRect();
+            let panelBottomEdge = this._panel.getBoundingClientRect().bottom - containerRect.bottom;
+            let spaceBelow = window.screen.availTop + window.screen.availHeight
+                - (window.mozInnerScreenY + containerRect.top) - panelBottomEdge;
+            heightMax = Math.floor(Math.min(heightMax, spaceBelow));
+
+            this._viewContainer.style.maxHeight = `${heightMax}px`;
             this.ignoreMutations = false;
         }
 
@@ -1579,7 +1587,6 @@ class AustralisPanelController
                 return height;
             }
 
-            let win = subview.ownerGlobal;
             let body = subview.querySelector(".panel-subview-body");
             let height = getFullHeight(body || subview);
 

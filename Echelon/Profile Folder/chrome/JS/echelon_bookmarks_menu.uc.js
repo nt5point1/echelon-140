@@ -319,5 +319,15 @@
     document.addEventListener("popupshowing", (e) => {
         if (e.target.id == "editBookmarkPanel")
             customizeEditBookmarkPanel(e.target);
+
+        // The arrow bookmarks popups don't pass their height limit down to the list inside,
+        // so long lists ran off the screen instead of scrolling.
+        let container = e.target.localName == "menupopup" &&
+            e.target.shadowRoot?.querySelector(".panel-arrowcontainer");
+        if (container)
+        {
+            container.style.maxHeight = "100%";
+            container.querySelector(".panel-arrowcontent").style.minHeight = "0";
+        }
     }, true);
 }
