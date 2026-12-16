@@ -258,25 +258,5 @@ const presetObserver = {
 
 Services.prefs.addObserver("Echelon.Appearance.Preset", presetObserver, false);
 
-// The startup manifest selects the initial logo. Switch the same chrome
-// package before the home and new-tab pages reload for a new preset.
-Services.prefs.addObserver("Echelon.Appearance.NewLogo", () => {
-    const brand = PrefUtils.tryGetStringPref("Echelon.Option.Branding");
-    if (!brand) return;
-
-    const manifest = Services.dirsvc.get("UChrm", Ci.nsIFile);
-    manifest.append("branding");
-    manifest.append(brand);
-    if (PrefUtils.tryGetBoolPref("Echelon.Appearance.NewLogo"))
-        manifest.append("new");
-    manifest.append("chrome.manifest");
-    if (!manifest.exists()) return;
-
-    Components.manager.QueryInterface(Ci.nsIComponentRegistrar).autoRegister(manifest);
-    // Both manifests use the same chrome://branding image URLs.
-    Cc["@mozilla.org/image/tools;1"].getService(Ci.imgITools)
-        .getImgCacheForDocument(null).clearCache(true);
-});
-
 export { PrefUtils, BrandUtils, waitForElement, renderElement, VersionUtils, ThemeUtils };
 
