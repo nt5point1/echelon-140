@@ -1,0 +1,288 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+/* Firefox 61 Activity Stream's .dark-theme palette, applied to the 57 markup. */
+:root[echelon-dark] {
+  --newtab-background-color: #2A2A2E;
+  --newtab-text-primary-color: #F9F9FA;
+  --newtab-text-secondary-color: rgba(249, 249, 250, 0.8);
+  --newtab-text-tertiary-color: rgba(249, 249, 250, 0.6);
+  --newtab-border-primary-color: rgba(249, 249, 250, 0.8);
+  --newtab-border-secondary-color: rgba(249, 249, 250, 0.1);
+  --newtab-icon-primary-color: rgba(249, 249, 250, 0.8);
+  --newtab-icon-secondary-color: rgba(249, 249, 250, 0.4);
+  --newtab-link-primary-color: #45A1FF;
+  --newtab-link-secondary-color: #50BCB6;
+  --newtab-element-hover-color: rgba(249, 249, 250, 0.1);
+  --newtab-element-active-color: rgba(249, 249, 250, 0.2);
+  --newtab-textbox-background-color: #38383D;
+  --newtab-textbox-border: rgba(249, 249, 250, 0.2);
+  --newtab-contextmenu-background-color: #4A4A4F;
+  --newtab-card-active-outline-color: #4A4A4F;
+  --newtab-card-shadow: 0 1px 8px 0 rgba(12, 12, 13, 0.2);
+  --newtab-inset: inset 0 0 0 1px rgba(249, 249, 250, 0.2);
+
+  background-color: var(--newtab-background-color);
+  color-scheme: dark;
+
+  body {
+    background-color: var(--newtab-background-color);
+    color: var(--newtab-text-primary-color);
+  }
+
+  button:where(:not(.done)), input {
+    color: inherit;
+  }
+
+  a, .section-top-bar .info-option-link, .section-top-bar .info-option-manage button {
+    color: var(--newtab-link-primary-color);
+  }
+
+  .section-top-bar .info-option-manage button::after {
+    fill: var(--newtab-link-primary-color);
+  }
+
+  .topic .topic-link, .topic .topic-read-more {
+    color: var(--newtab-link-secondary-color);
+  }
+
+  .topic .topic-read-more::after {
+    fill: var(--newtab-link-secondary-color);
+  }
+
+  .icon, .prefs-pane-button button, .section-top-bar .info-option-icon[aria-expanded="true"] {
+    fill: var(--newtab-icon-primary-color);
+  }
+
+  .section-title span, .topic, .edit-topsites-wrapper .edit-topsites-button button {
+    color: var(--newtab-text-secondary-color);
+    fill: var(--newtab-icon-primary-color);
+  }
+
+  .section-top-bar .info-option-icon, .manual-migration-container .icon,
+  .sections-list .section-empty-state .empty-state .empty-state-icon,
+  .top-site-outer .title .icon, .card-outer .card-context-icon {
+    fill: var(--newtab-icon-secondary-color);
+  }
+
+  .manual-migration-container, .sections-list .section-empty-state .empty-state .empty-state-message,
+  .prefs-pane {
+    color: var(--newtab-text-primary-color);
+  }
+
+  .inner-border, .actions, .sections-list .section-empty-state, .modal,
+  .section-top-bar .info-option, .context-menu > ul > li.separator,
+  .prefs-pane .sidebar, .prefs-pane hr, .prefs-pane .prefs-modal-inner-wrapper .options,
+  .prefs-pane .actions {
+    border-color: var(--newtab-border-secondary-color);
+  }
+
+  .actions button:not(.done) {
+    background-color: #38383D;
+    border-color: var(--newtab-border-primary-color);
+  }
+
+  .actions button.dismiss, .card-outer .card-preview-image-outer {
+    background-color: transparent;
+  }
+
+  .actions button:hover:not(.dismiss), .card-outer > a:is(.active, :focus) .card,
+  .card-outer:is(:hover, :focus, .active):not(.placeholder) {
+    box-shadow: 0 0 0 5px var(--newtab-card-active-outline-color);
+  }
+
+  .top-site-outer > a, .card-outer > a, .context-menu > ul > li > a {
+    color: inherit;
+  }
+
+  .top-site-outer .tile, .top-site-outer .title, .card-outer .card-host-name {
+    color: var(--newtab-text-secondary-color);
+  }
+
+  .top-site-outer .tile {
+    box-shadow: var(--newtab-inset), var(--newtab-card-shadow);
+  }
+
+  .top-site-outer:is(:hover, :focus, .active) .tile,
+  .top-site-outer > a:is(.active, :focus) .tile {
+    box-shadow: var(--newtab-inset), 0 0 0 5px var(--newtab-card-active-outline-color);
+  }
+
+  .top-site-outer.placeholder .tile, .top-site-outer .screenshot, .card-outer.placeholder .card {
+    box-shadow: var(--newtab-inset);
+  }
+
+  .top-site-outer .top-site-icon {
+    background-color: #38383D;
+    box-shadow: none;
+  }
+
+  .card-outer:not(.placeholder) {
+    background-color: #38383D;
+  }
+
+  .card-outer .card {
+    box-shadow: var(--newtab-card-shadow);
+  }
+
+  .card-outer .card-preview-image-outer::after {
+    border-color: var(--newtab-border-secondary-color);
+  }
+
+  .card-outer .card-context {
+    color: var(--newtab-text-tertiary-color);
+  }
+
+  .card-outer > a:is(.active, :focus) .card-title,
+  .card-outer:is(:hover, :focus, .active):not(.placeholder) .card-title {
+    color: var(--newtab-link-primary-color);
+  }
+
+  .top-site-outer .context-menu-button, .card-outer .context-menu-button,
+  .top-site-outer .edit-menu, .top-site-outer .edit-menu button {
+    background-color: var(--newtab-background-color);
+    border-color: var(--newtab-border-primary-color);
+    fill: var(--newtab-icon-primary-color);
+  }
+
+  .context-menu, .section-top-bar .info-option {
+    background-color: var(--newtab-contextmenu-background-color);
+  }
+
+  .context-menu > ul > li > a:is(:hover, :focus) {
+    color: inherit;
+  }
+
+  .context-menu > ul > li > a:is(:hover, :focus) .icon {
+    fill: var(--newtab-icon-primary-color);
+  }
+
+  .context-menu > ul > li > a:is(:hover, :focus), .top-site-outer .edit-menu button:hover,
+  .prefs-pane-button button:is(:hover, :focus), .edit-topsites-wrapper .edit-topsites-button button:focus,
+  .contentSearchSuggestionRow.selected, .contentSearchOneOffItem.selected,
+  .contentSearchSettingsButton:is(.selected, :hover) {
+    background-color: var(--newtab-element-hover-color);
+  }
+
+  .context-menu > ul > li > a:active, .prefs-pane-button button:active,
+  .contentSearchSuggestionRow.selected:active, .contentSearchOneOffItem:active,
+  .contentSearchSettingsButton:active {
+    background-color: var(--newtab-element-active-color);
+  }
+
+  .modal-overlay {
+    background-color: #0C0C0D; /* 57 already sets opacity: 0.8. */
+  }
+
+  .modal, .prefs-pane .sidebar {
+    background-color: var(--newtab-background-color);
+  }
+
+  .edit-topsites-wrapper .modal {
+    box-shadow: 0 1px 4px rgba(12, 12, 13, 0.2);
+  }
+
+  .confirmation-dialog .modal {
+    box-shadow: 0 2px 2px rgba(0, 0, 0, 0.1);
+  }
+
+  .edit-topsites-wrapper .edit-topsites-button button:focus {
+    border-color: currentColor;
+  }
+
+  /* Firefox 57's settings sidebar uses the modal and form colors. */
+  .prefs-pane select[name="topSitesCount"] {
+    color-scheme: dark;
+    background-color: var(--newtab-background-color);
+    border-color: var(--newtab-textbox-border);
+  }
+
+  .prefs-pane select[name="topSitesCount"]:is(:hover, :focus):enabled {
+    border-color: var(--newtab-link-primary-color);
+  }
+
+  .prefs-pane .prefs-modal-inner-wrapper .options, .prefs-pane .actions,
+  .prefs-pane [type='checkbox'] + label::before {
+    background-color: var(--newtab-textbox-background-color);
+  }
+
+  .prefs-pane [type='checkbox'] + label::before {
+    border-color: var(--newtab-border-primary-color);
+  }
+
+  .prefs-pane [type='checkbox'] + label::after {
+    fill: var(--newtab-link-primary-color);
+  }
+
+  .prefs-pane [type='checkbox']:not(:disabled):focus + label::before,
+  .prefs-pane [type='checkbox']:not(:disabled) + label:hover::before {
+    border-color: var(--newtab-link-primary-color);
+  }
+
+  .topsite-form .form-wrapper input[type='text'], .search-wrapper input {
+    background-color: var(--newtab-textbox-background-color);
+    border-color: var(--newtab-textbox-border);
+  }
+
+  .search-wrapper input {
+    box-shadow: 0 1px 4px rgba(12, 12, 13, 0.2), 0 0 0 1px rgba(0, 0, 0, 0.15);
+  }
+
+  .search-wrapper:hover input {
+    box-shadow: 0 1px 4px rgba(12, 12, 13, 0.2), 0 0 0 1px rgba(0, 0, 0, 0.25);
+  }
+
+  .search-wrapper .search-label, .search-wrapper .search-button {
+    fill: rgba(249, 249, 250, 0.6);
+  }
+
+  .search-wrapper .search-button:active {
+    background-color: rgba(12, 12, 13, 0.2);
+  }
+
+  .topsite-form .form-wrapper input[type='text']:focus,
+  .search-wrapper:active input, .search-wrapper input:focus {
+    outline: none;
+    border-color: #45A1FF;
+    box-shadow: 0 0 0 1px #45A1FF, 0 0 0 4px rgba(69, 161, 255, 0.3);
+  }
+
+  .topsite-form .form-wrapper .invalid input[type='text'] {
+    border-color: #D70022;
+    box-shadow: 0 0 0 1px #D70022, 0 0 0 4px rgba(215, 0, 34, 0.3);
+  }
+
+  .contentSearchSuggestionTable, .contentSearchSuggestionsContainer {
+    background-color: #38383D;
+  }
+
+  .contentSearchSuggestionTable {
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(0, 0, 0, 0.2);
+  }
+
+  .contentSearchHeader, .contentSearchOneOffsTable,
+  .contentSearchOneOffsTable .contentSearchSuggestionsContainer {
+    background-color: #4A4A4F;
+    color: var(--newtab-text-secondary-color);
+  }
+
+  .contentSearchHeader, .contentSearchSettingsButton, .contentSearchSuggestionsList,
+  .contentSearchOneOffItem:not(.last-row) {
+    border-color: var(--newtab-border-secondary-color);
+  }
+
+  .contentSearchSuggestionRow.selected, .contentSearchSearchWithHeaderSearchText,
+  .contentSearchSettingsButton:is(.selected, :hover) {
+    color: var(--newtab-text-primary-color);
+  }
+
+  .contentSearchSuggestionTable .historyIcon {
+    fill: var(--newtab-icon-secondary-color);
+  }
+
+  .contentSearchOneOffItem:not(.end-of-row, .selected) {
+    background-image: linear-gradient(var(--newtab-border-secondary-color), var(--newtab-border-secondary-color));
+    background-size: 1px 64%;
+  }
+}

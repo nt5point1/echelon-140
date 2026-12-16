@@ -353,6 +353,11 @@ class ThemeUtils
             "name": "Firefox 56",
             "year": "2017",
 		},
+        5: { // Firefox 57 (Activity Stream)
+            "version": "57",
+            "name": "Firefox 57",
+            "year": "2017",
+		},
 	};
 }
 

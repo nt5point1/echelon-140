@@ -52,6 +52,7 @@
 <!ENTITY behavior.appearance.hideToolbar "Hide Toolbars on Browser Pages">
 
 <!ENTITY behavior.homepage.disableSnippets "Disable custom homepage snippets">
+<!ENTITY behavior.homepage.modernTopSitesRows "Allow up to 4 Top Sites rows (Firefox 57 homepage)">
 
 <!ENTITY nativeControls.text "Native Controls">
 
