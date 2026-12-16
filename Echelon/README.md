@@ -4,22 +4,8 @@ Installing Echelon is not hard to do, as there are minimal steps for a proper in
 ## Notes
 While these are not requirements, it is very recommended to use the following:
 - Microsoft Windows
-- Mozilla Firefox 115 ESR
+- Mozilla Firefox 128 ESR, 140 ESR or 153 ESR
 - You need to note that GitHub archives the repository inside a `Echelon-main` folder. You will need to extract the contents of the folder, not the folder itself.
-
-## Patching Firefox (Recommended)
-
-Before installing Echelon, it is recommended to install a patch for Mozilla Firefox to ensure a proper experience with the theme. This patch makes the theme look closer to the real deal, changing certain elements like the Scrollbar.
-
-You can download the patch here, there are pre-compiled versions of `xul.dll` for Firefox ESR in the releases section on the right. [Firefox Native Patch](https://github.com/kawapure/firefox-native-controls/releases)
-
-To install the patch, replace the `xul.dll` file in your Mozilla Firefox program directory with the downloaded `xul.dll` file.
-
-`%ProgramFiles%\Mozilla Firefox`
-
-`C:\Program Files\Mozilla Firefox`
-
-Overwrite pre-existing files if prompted. After copying the files, restart Firefox.
 
 ## Prerequisite
 

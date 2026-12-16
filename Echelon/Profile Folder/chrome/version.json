@@ -1,7 +1,7 @@
 {
-	"version": "2.0b1",
-	"build": "700",
-	"hash": "cd6d646",
-	"channel": "nightly",
-	"branch": "upper-echelon"
+	"version": "2.0b2",
+	"build": "779",
+	"hash": "eef1113",
+	"channel": "release",
+	"branch": "main"
 }
