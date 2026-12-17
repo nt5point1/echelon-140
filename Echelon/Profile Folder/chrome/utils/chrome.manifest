@@ -8,6 +8,7 @@ override chrome://global/content/commonDialog.xhtml ../windows/commonDialog/comm
 
 locale echelon en-US ../locale/en-US/
 locale echelon ja    ../locale/ja/
+locale echelon pl    ../locale/pl/
 
 skin	userstyles	classic/1.0	../CSS/
 content userchrome ../ contentaccessible=yes
