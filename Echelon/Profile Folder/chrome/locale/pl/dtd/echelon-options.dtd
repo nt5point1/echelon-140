@@ -57,10 +57,3 @@
 <!ENTITY nativeControls.text "Natywne kontrolki">
 
 <!ENTITY about.text "O Echelon">
-
-
-<!ENTITY debug.notice "Te opcje są przeznaczone do debugowania; nie powinieneś ich zmieniać, chyba że jesteś programistą.">
-
-<!ENTITY debug.wizard "Kreator">
-
-<!ENTITY debug.wizard.firstRun "Pierwsze uruchomienie zostało zakończone">
