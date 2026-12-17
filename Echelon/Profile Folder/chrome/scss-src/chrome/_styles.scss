@@ -56,3 +56,10 @@
 
 /* ::::: Browser version compatibility ::::: */
 @import "compat";
+
+/* ::::: Fullscreen: hide what other !important rules show (layers win) ::::: */
+@layer fullscreen {
+	:root[inDOMFullscreen] :is(#navigator-toolbox, #bookmarked-notification-container) * {
+		visibility: collapse !important;
+	}
+}
