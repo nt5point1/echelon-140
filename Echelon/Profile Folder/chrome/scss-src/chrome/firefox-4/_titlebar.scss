@@ -104,6 +104,10 @@
 		&[tabs-on-top] #toolbar-menubar[inactive]:not([customizing]) + #TabsToolbar {
 			grid-area: menu-bar !important;
 		}
+		
+		#titlebar-spacer {
+			margin-right: 3px !important;
+		}
 	}
 }
 

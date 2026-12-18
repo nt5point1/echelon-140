@@ -79,6 +79,9 @@ window {
 :root:not([echelon-style-6])[sizemode=maximized][tabs-on-top] #toolbar-menubar[inactive]:not([customizing]) + #TabsToolbar {
   grid-area: menu-bar !important;
 }
+:root:not([echelon-style-6])[sizemode=maximized] #titlebar-spacer {
+  margin-right: 3px !important;
+}
 
 @media all and (-moz-windows-classic) {
   :root:not([sizemode=maximized]) .titlebar-buttonbox {
