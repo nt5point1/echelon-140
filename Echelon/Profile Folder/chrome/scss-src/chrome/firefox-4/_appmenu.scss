@@ -145,7 +145,13 @@
     margin: 0 0 2px !important;
 
     @media all and (-moz-windows-classic) { 
-        margin-block-start: 4px !important;
+        :root[sizemode="normal"] & {
+            margin-block-start: 4px !important;
+        }
+
+        :root[sizemode="maximized"] & {
+            height: calc(100% - 6px) !important;
+        }
     }
 
     #appmenu-button {
@@ -440,4 +446,82 @@ echelon-splitmenu .splitmenu-menu > .menu-accel-container,
 
 #appmenu_bookmarks .menu-iconic-icon {
 	background-position-x: -112px !important;
+}
+
+// Windows Classic
+@media (-moz-windows-classic) {
+    :root:not([echelon-style-6], [lwtheme]) {
+        // No glass outline around the Firefox button.
+        #appmenu-button-container {
+            border: 0 !important;
+        }
+
+        &[tabsintitlebar][sizemode="normal"] {
+            #appmenu-button-container {
+                height: calc(100% - 6px) !important;
+                margin-block-start: 4px !important;
+            }
+        }
+    }
+
+    // Firefox button menu
+    :root:not([lwtheme-brighttext]) #echelon-appmenu-button-menu {
+        --appmenu-background: Menu;
+        --appmenu-primary: Menu;
+        --appmenu-secondary: Menu;
+        --appmenu-border: ThreeDShadow;
+        --appmenu-text: MenuText;
+        --appmenu-disabled: ThreeDShadow;
+        --appmenu-hover: Highlight;
+        --appmenu-hover-border: transparent;
+
+        :is(menu, menuitem, toolbarbutton, .splitmenu-menuitem) {
+            min-height: 17px;
+            border-radius: 0;
+        }
+
+        :is(menu, menuitem, .splitmenu-menuitem)[disabled="true"] {
+            text-shadow: 1px 1px ThreeDHighlight !important;
+        }
+
+        :is(menu, menuitem)[_moz-menuactive="true"]:not([disabled="true"]),
+        menu[open="true"],
+        echelon-splitmenu[active="true"] > :is(.splitmenu-menuitem, .splitmenu-menu) {
+            color: HighlightText !important;
+        }
+
+        toolbarbutton {
+            min-height: 20px !important;
+        }
+
+        // Plain panes with a gray divider, also with the Aero blue option on.
+        #appmenuPrimaryPane {
+            padding: 0;
+            border-inline-end: 1px solid ThreeDShadow;
+        }
+
+        #appmenuSecondaryPane {
+            padding: 0;
+            box-shadow: none;
+        }
+
+        .splitmenu-menu, #appmenu-editmenu {
+            min-width: 18px;
+        }
+
+        :not(.splitmenu-menu, #appmenu-editmenu) > .menu-text {
+            padding-inline-start: 18px !important;
+        }
+
+        .menu-iconic-left {
+            width: 18px !important;
+            padding-inline-end: 0;
+        }
+
+        menuseparator {
+            margin: 4px 1px !important;
+            border-top: 1px solid ThreeDShadow !important;
+            border-bottom: 1px solid ThreeDHighlight !important;
+        }
+    }
 }

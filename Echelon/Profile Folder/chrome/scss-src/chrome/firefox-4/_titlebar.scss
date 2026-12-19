@@ -1,3 +1,5 @@
+@import "_mixins.scss";
+
 :root {
 	--inactive-titlebar-opacity: 1 !important; // remove the shit inactive titlebar transparency
 
@@ -119,6 +121,37 @@
 	}
 }
 
+// Space between the tabs and the caption buttons, from .titlebar-placeholder[type="caption-buttons"] in browser.css.
+// Firefox 4 to 28 only had tabs beside the buttons when maximized.
+:root[tabsintitlebar]:is([echelon-style-6], [sizemode="maximized"][tabs-on-top]) {
+	--caption-buttons-gap: 22px; // "additional space for Aero Snap"
+	--caption-buttons-extra: 0px;
+
+	// Firefox 4 to 28 didn't count the 3px margin that Windows 7 and 8 have after the buttons.
+	@media (-moz-windows-compositor) and ((-moz-platform: windows-win7) or (-moz-platform: windows-win8)) {
+		&:not([echelon-style-6]) {
+			--caption-buttons-gap: 19px;
+		}
+
+		// Nocturne takes Windows 10 for Windows 8 and makes its button box 107px wide, but Windows keeps 138px for them.
+		&[echelon-windows-10] {
+			--caption-buttons-extra: 31px;
+
+			&[sizemode="maximized"]:not([echelon-system-style="winxp"]) {
+				--caption-buttons-gap: 19px;
+			}
+		}
+	}
+
+	&[echelon-system-style="winxp"] {
+		--caption-buttons-gap: 10px;
+	}
+
+	#toolbar-menubar[inactive] ~ #TabsToolbar .titlebar-buttonbox-container {
+		margin-inline-start: calc(var(--caption-buttons-gap) + var(--caption-buttons-extra)) !important;
+	}
+}
+
 // taken from browser-aero.css (for backporting to 115)
 @media (-moz-platform: windows) {
 	.titlebar-buttonbox-container {
@@ -175,5 +208,74 @@
 				}
 			}
 		}
+    }
+}
+
+// Windows Classic, measured against Firefox 4.0.1 on Windows 7
+@media (-moz-windows-classic) {
+    :root {
+        // Nocturne tints the menu bar, which shows as a pale strip on the gray toolbars.
+        --nocturne-menubar-background: transparent !important;
+    }
+
+    :root:not([echelon-style-6], [lwtheme]) {
+        // Native titlebar: without this the window background shows through when maximized.
+        &:not([tabsintitlebar]) #titlebar {
+            background-color: -moz-Dialog !important;
+        }
+
+        // Normal window: a caption with the Firefox button, and the tabs on the plain toolbar color below it.
+        // The Windows XP system style always looks like this; on Classic the other ones do too.
+        &[tabsintitlebar][sizemode="normal"] {
+            #titlebar {
+                appearance: none !important;
+                background-color: -moz-Dialog !important;
+            }
+
+            #titlebar-content {
+                appearance: auto !important;
+                -moz-default-appearance: -moz-window-titlebar !important;
+            }
+
+            #TabsToolbar .toolbar-items {
+                padding-inline: 0 !important;
+            }
+
+            &[tabs-on-top] #nav-bar {
+                border-top: 0 !important;
+            }
+        }
+
+        &[tabsintitlebar][sizemode="maximized"][tabs-on-top] {
+            // Tabs in the titlebar: shade the caption towards the bottom.
+            #toolbar-menubar[inactive] ~ #TabsToolbar {
+                background-image: linear-gradient(to top, rgba(26, 26, 26, .4) 1px, transparent 1px),
+                                  #{classic-shade(ActiveCaption)} !important;
+
+                &:-moz-window-inactive {
+                    background-image: linear-gradient(to top, rgba(26, 26, 26, .4) 1px, transparent 1px),
+                                      #{classic-shade(InactiveCaption)} !important;
+                }
+            }
+
+            // Menu bar showing: plain toolbar color, with the tabs beside the Firefox button.
+            &:has(#toolbar-menubar:not([inactive])) {
+                #titlebar {
+                    grid-template-areas: "firefox-button menu-bar" ". tabbar" !important;
+
+                    // Cover the native caption instead of removing it: it also keeps the content on screen.
+                    &::before {
+                        content: "";
+                        grid-area: 1 / 1 / -1 / -1;
+                        align-self: stretch;
+                        background-color: -moz-Dialog;
+                    }
+                }
+
+                #toolbar-menubar {
+                    margin-inline-start: 0 !important;
+                }
+            }
+        }
     }
 }

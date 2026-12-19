@@ -618,3 +618,43 @@
 #context-sep-navigation {
 	margin-inline-start: 0 !important;
 }
+
+// Windows Classic
+@media (-moz-windows-classic) {
+    // Raised menus with the system highlight colors
+    :root:not([lwtheme-brighttext]) {
+        #echelon-appmenu-button-menu,
+        #echelon-appmenu-button-menu menupopup,
+        menupopup:not([type="arrow"], [is="places-popup-arrow"], menulist > menupopup) {
+            appearance: none !important;
+            background: Menu !important;
+            border: 1px solid !important;
+            border-color: ThreeDLightShadow ThreeDDarkShadow ThreeDDarkShadow ThreeDLightShadow !important;
+            border-radius: 0 !important;
+            box-shadow: inset 1px 1px ThreeDHighlight, inset -1px -1px ThreeDShadow !important;
+            padding: 2px !important;
+        }
+
+        // Windows paints the highlight of native menu items, but nothing turns their text white.
+        // Back, Forward, Reload and Bookmark Page sit in a menugroup.
+        menupopup:not([type="arrow"], [is="places-popup-arrow"]) > :is(menu, menuitem),
+        menupopup:not([type="arrow"], [is="places-popup-arrow"]) > menugroup > menuitem {
+            // Etched text. Newer versions write disabled="" instead of disabled="true".
+            &[disabled]:not([disabled="false"]) {
+                color: ThreeDShadow !important;
+                text-shadow: 1px 1px ThreeDHighlight !important;
+            }
+
+            &[_moz-menuactive="true"],
+            &[open="true"] {
+                background-color: Highlight !important;
+                color: HighlightText !important;
+            }
+
+            &[_moz-menuactive="true"][disabled]:not([disabled="false"]) {
+                color: GrayText !important;
+                text-shadow: none !important;
+            }
+        }
+    }
+}

@@ -14,6 +14,15 @@
         }
     }
 
+    // Firefox 14 to 28 only had the blue border with tabs on top
+    @media (-moz-windows-compositor) {
+        &:not([lwtheme], [echelon-system-style="winxp"], [echelon-style-6]):not([tabs-on-top="true"]):not([echelon-style-7]) {
+            --urlbar-border-color: rgba(0,0,0,.32) !important;
+            --urlbar-border-color-hover: rgba(0,0,0,.32) !important;
+            --urlbar-border-color-focused: rgba(0,0,0,.32) !important;
+        }
+    }
+
     &[lwtheme] {
         --urlbar-border-color: rgba(0,0,0,.32) !important;
         --urlbar-border-color-hover: rgba(0,0,0,.32) !important;

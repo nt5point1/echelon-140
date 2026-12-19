@@ -49,10 +49,22 @@ $dark-palette: '[lwtheme-brighttext][echelon-appearance-darkpages]';
     }
 }
 
+// Dark themes, and the glass toolbar with tabs below it: always in Firefox 14 and up, and with small icons in Firefox 8 and 10.
+@mixin white-icons {
+    &[lwtheme-brighttext] {
+        @content;
+    }
+
+    @media (-moz-windows-compositor) {
+        &:not([lwtheme], [tabs-on-top="true"], [echelon-system-style="winxp"]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) {
+            @content;
+        }
+    }
+}
+
 @mixin toolbar-icons-inverted($map) {
     @each $id, $icon in $map {
-        &[lwtheme-brighttext],
-        &[echelon-style-5]:not([tabs-on-top="true"]) {
+        @include white-icons {
             // :where() keeps the specificity these rules always had.
             @include toolbar-icon("#{$id}", $icon, $suffix: ":where(:not(#{$palette-item} *))");
         }
@@ -154,4 +166,13 @@ $dark-palette: '[lwtheme-brighttext][echelon-appearance-darkpages]';
             display: none !important;
         }
     }
+}
+
+// Firefox 4 did not premultiply gradient colors, so its fade from transparent gray passes through gray.
+@function classic-shade($caption) {
+    $stops: rgba(128, 128, 128, 0);
+    @each $t in 20, 40, 60, 80 {
+        $stops: $stops, unquote("color-mix(in srgb, color-mix(in srgb, #{$caption} #{$t}%, rgb(128, 128, 128)) #{$t}%, transparent) #{$t * .85}%");
+    }
+    @return unquote("linear-gradient(#{$stops}, #{$caption} 85%)");
 }

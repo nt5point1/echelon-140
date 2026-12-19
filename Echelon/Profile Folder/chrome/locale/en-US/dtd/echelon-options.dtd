@@ -48,6 +48,7 @@
 <!ENTITY behavior.appmenuTint.color "Button color">
 
 <!ENTITY behavior.appearance.tabsOnTop "Tabs on Top">
+<!ENTITY behavior.appearance.smallIcons "Use Small Icons">
 <!ENTITY behavior.appearance.hideTabManager "Show Tab Manager">
 <!ENTITY behavior.appearance.hideToolbar "Hide Toolbars on Browser Pages">
 

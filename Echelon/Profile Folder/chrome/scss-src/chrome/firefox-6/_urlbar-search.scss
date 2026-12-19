@@ -21,6 +21,14 @@
         }
     }
 
+    // See-through on glass: always in Firefox 6 and 8, only with tabs below in Firefox 10 to 28
+    @media (-moz-windows-compositor) {
+        &:not([lwtheme], [echelon-system-style="winxp"], [echelon-style-6]):not([echelon-style-4][tabs-on-top="true"]) {
+            --urlbar-background-color: rgba(255,255,255,.725) !important;
+            --urlbar-background-color-hover: rgba(255,255,255,.898) !important;
+        }
+    }
+
     &[lwtheme] {
         --urlbar-background-color: rgba(255,255,255,.8) !important;
         --urlbar-background-color-hover: var(--urlbar-background-color) !important;

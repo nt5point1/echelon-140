@@ -16,6 +16,7 @@ let ECHELON_BOOT_CONFIG = {
 				"Echelon.Appearance.Blue",
 				"Echelon.Appearance.NewLogo",
 				"Echelon.Appearance.disableChrome",
+				"Echelon.Appearance.SmallIcons",
 				"Echelon.Appearance.DarkPages",
 				"browser.tabs.tabmanager.enabled",
 				"widget.windows-style.modern",

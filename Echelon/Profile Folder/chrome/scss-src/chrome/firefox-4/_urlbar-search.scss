@@ -464,3 +464,17 @@
         background-image: url("chrome://echelon/content/firefox-4/xp/Search-glass.png") !important;
     }
 }
+
+// Windows Classic
+@media (-moz-windows-classic) {
+    // Firefox 4 and 5 have solid white fields with a dark border. Firefox 6 and up set their own colors.
+    :root:not([echelon-style-2]):not([lwtheme]) {
+        --urlbar-border-color: ThreeDDarkShadow !important;
+        --urlbar-border-color-hover: ThreeDDarkShadow !important;
+        --urlbar-border-color-focused: ThreeDDarkShadow !important;
+
+        --urlbar-background-color: -moz-Field !important;
+        --urlbar-background-color-hover: -moz-Field !important;
+        --urlbar-background-color-focused: -moz-Field !important;
+    }
+}

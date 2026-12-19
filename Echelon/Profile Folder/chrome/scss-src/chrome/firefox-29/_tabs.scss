@@ -313,6 +313,37 @@
                 }
             }
 
+            // Nocturne forces black on #TabsToolbar and #main-menubar themselves, so color what is inside them.
+            #TabsToolbar .toolbar-items,
+            #main-menubar > menu {
+                color: var(--captiontext, CaptionText) !important;
+
+                &:-moz-window-inactive {
+                    color: var(--inactivecaptiontext, InactiveCaptionText) !important;
+                }
+            }
+
+            // Caption-colored glow along the bottom of the tab bar
+            &:not([sizemode="fullscreen"]) #TabsToolbar {
+                position: relative !important;
+
+                &::after {
+                    content: "" !important;
+                    position: absolute !important;
+                    top: 100% !important;
+                    inset-inline: 50px !important;
+                    height: 0 !important;
+                    box-shadow: 0 0 50px 8px ActiveCaption !important;
+                    clip-path: inset(-60px -60px 2px) !important; // not over the navigation bar
+                    pointer-events: none !important;
+                    z-index: -1 !important;
+                }
+
+                &:-moz-window-inactive::after {
+                    box-shadow: 0 0 50px 8px InactiveCaption !important;
+                }
+            }
+
             &:not([echelon-style-7]) {
                 #TabsToolbar {
                     #tabs-newtab-button,

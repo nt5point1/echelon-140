@@ -1,0 +1,164 @@
+/*
+ * "Use Small Icons" from the Customize Toolbar window of Firefox 4 to 28: no round back button, and a shorter toolbar.
+ * Firefox 8 and up show plain native buttons. From Firefox 10, echelon_layout.uc.js separates the forward button from the address bar.
+ */
+
+@import "firefox-4/_mixins.scss";
+
+:root[echelon-appearance-smallicons]:not([echelon-style-6]) {
+    @include toolbar-icons(("back-button": "firefox-4/toolbar/back.png"));
+    @include toolbar-icons-inverted(("back-button": "firefox-4/toolbar/inverted/back.png"));
+
+    #nav-bar {
+        padding: 0 !important;
+    }
+
+    #urlbar-container {
+        margin-inline-start: 3px !important;
+    }
+
+    #search-container {
+        margin-inline-end: 3px !important;
+        padding-block: 0 !important; // Nocturne's padding makes it taller than the toolbar
+    }
+}
+
+// Firefox 4 to 6
+:root[echelon-appearance-smallicons]:not([echelon-style-3]) {
+    --toolbarbutton-width: 26px !important;
+    --toolbarbutton-outer-padding: 1px 2px !important;
+    --toolbarbutton-padding-outer: 1px 2px !important; // Fx 153 name
+
+    #nav-bar {
+        height: 29px !important;
+
+        .echelon-unified-bookmarks-menu-button .toolbarbutton-menubutton-dropmarker:not(.unified) {
+            --toolbarbutton-width: 31px !important;
+        }
+    }
+
+    #navigator-toolbox > #nav-bar .toolbarbutton-1:not(.unified) {
+        padding-inline: 3px !important;
+
+        &:is(#back-button, #forward-button) {
+            width: 26px !important;
+            min-width: 26px !important;
+            height: var(--toolbarbutton-height) !important;
+            padding: 1px 3px !important;
+            border: 1px solid !important;
+            border-color: var(--toolbarbutton-border-color) !important;
+            border-radius: var(--toolbarbutton-border-radius) !important;
+            box-shadow: var(--toolbarbutton-shadow-normal) !important;
+            clip-path: none !important;
+
+            &:not([disabled="true"]):hover {
+                box-shadow: var(--toolbarbutton-shadow-hot) !important;
+            }
+
+            &:not([disabled="true"]):is(:hover:active, [open]) {
+                box-shadow: var(--toolbarbutton-shadow-active) !important;
+            }
+
+            .toolbarbutton-icon {
+                --toolbarbutton-icon-width: 18px !important;
+                --toolbarbutton-icon-height: 18px !important;
+            }
+        }
+
+        &#back-button {
+            margin: 1px 0 !important;
+            margin-inline-start: 2px !important;
+            border-start-end-radius: 0 !important;
+            border-end-end-radius: 0 !important;
+        }
+
+        &#forward-button {
+            width: 25px !important;
+            min-width: 25px !important;
+            margin: 1px 0 !important;
+            margin-inline-end: 2px !important;
+            border-inline-start: 0 !important;
+            border-start-start-radius: 0 !important;
+            border-end-start-radius: 0 !important;
+        }
+    }
+}
+
+// Firefox 8 to 28
+:root[echelon-appearance-smallicons][echelon-style-3]:not([echelon-style-6]) {
+    --small-button-size: 24px;
+    --small-button-padding: 2px;
+    --small-button-pressed-padding: 3px 1px 1px 3px;
+    --small-button-arrow: 5px;
+
+    --toolbarbutton-width: var(--small-button-size) !important;
+    --toolbarbutton-height: 24px !important;
+    --toolbarbutton-outer-padding: 0 !important;
+    --toolbarbutton-padding-outer: 0 !important; // Fx 153 name
+
+    @media (-moz-windows-classic) {
+        --small-button-size: 26px;
+        --small-button-padding: 3px;
+        --small-button-pressed-padding: 4px 2px 2px 4px;
+    }
+
+    &[echelon-style-5] {
+        --small-button-arrow: 9px;
+    }
+
+    #nav-bar {
+        height: 27px !important; // with its top border, which the normal window on Classic doesn't have
+        align-items: end !important;
+    }
+
+    #nav-bar-customization-target {
+        height: 26px !important;
+    }
+
+    // #_ matches nothing: it only makes these rules stronger than the ones for #back-button.
+    #navigator-toolbox > #nav-bar .toolbarbutton-1:not(.unified, #_#_) {
+        appearance: toolbarbutton !important;
+        -moz-default-appearance: toolbarbutton !important;
+        width: var(--small-button-size) !important;
+        min-width: var(--small-button-size) !important;
+        height: var(--small-button-size) !important;
+        margin: calc((26px - var(--small-button-size)) / 2) 0 !important;
+        padding: var(--small-button-padding) !important;
+        border: 1px solid transparent !important;
+        border-radius: 0 !important;
+        background: none !important;
+        box-shadow: none !important;
+        clip-path: none !important;
+        transition: none !important;
+
+        &:not([disabled="true"]):hover {
+            border-color: ThreeDHighlight ThreeDShadow ThreeDShadow ThreeDHighlight !important;
+        }
+
+        &:not([disabled="true"]):is(:hover:active, [open]) {
+            border-color: ThreeDShadow ThreeDHighlight ThreeDHighlight ThreeDShadow !important;
+            padding: var(--small-button-pressed-padding) !important;
+        }
+
+        .toolbarbutton-icon {
+            --toolbarbutton-icon-width: 18px !important;
+            --toolbarbutton-icon-height: 18px !important;
+        }
+    }
+
+    // Split bookmarks button: the arrow needs room too.
+    #navigator-toolbox > #nav-bar .echelon-unified-bookmarks-menu-button {
+        height: 26px !important;
+        margin: 0 !important;
+
+        .toolbarbutton-menubutton-dropmarker:not(.unified, #_#_) {
+            width: calc(var(--small-button-size) + var(--small-button-arrow)) !important;
+            min-width: calc(var(--small-button-size) + var(--small-button-arrow)) !important;
+            max-width: none !important;
+
+            &::after {
+                margin-inline-start: 0 !important;
+            }
+        }
+    }
+}

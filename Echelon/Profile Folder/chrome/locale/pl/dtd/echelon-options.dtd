@@ -48,6 +48,7 @@
 <!ENTITY behavior.appmenuTint.color "Kolor przycisku">
 
 <!ENTITY behavior.appearance.tabsOnTop "Karty na górze">
+<!ENTITY behavior.appearance.smallIcons "Use Small Icons">
 <!ENTITY behavior.appearance.hideTabManager "Pokaż menedżer kart">
 <!ENTITY behavior.appearance.hideToolbar "Ukryj paski narzędzi na stronach przeglądarki">
 

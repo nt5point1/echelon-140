@@ -18,6 +18,8 @@ window {
   color-scheme: light !important;
 }
 
+@namespace xul url("http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul");
+@namespace html url("http://www.w3.org/1999/xhtml");
 :root {
   --inactive-titlebar-opacity: 1 !important;
 }
@@ -88,6 +90,28 @@ window {
     appearance: auto !important;
   }
 }
+:root[tabsintitlebar]:is([echelon-style-6], [sizemode=maximized][tabs-on-top]) {
+  --caption-buttons-gap: 22px;
+  --caption-buttons-extra: 0px;
+}
+@media (-moz-windows-compositor) and ((-moz-platform: windows-win7) or (-moz-platform: windows-win8)) {
+  :root[tabsintitlebar]:is([echelon-style-6], [sizemode=maximized][tabs-on-top]):not([echelon-style-6]) {
+    --caption-buttons-gap: 19px;
+  }
+  :root[tabsintitlebar]:is([echelon-style-6], [sizemode=maximized][tabs-on-top])[echelon-windows-10] {
+    --caption-buttons-extra: 31px;
+  }
+  :root[tabsintitlebar]:is([echelon-style-6], [sizemode=maximized][tabs-on-top])[echelon-windows-10][sizemode=maximized]:not([echelon-system-style=winxp]) {
+    --caption-buttons-gap: 19px;
+  }
+}
+:root[tabsintitlebar]:is([echelon-style-6], [sizemode=maximized][tabs-on-top])[echelon-system-style=winxp] {
+  --caption-buttons-gap: 10px;
+}
+:root[tabsintitlebar]:is([echelon-style-6], [sizemode=maximized][tabs-on-top]) #toolbar-menubar[inactive] ~ #TabsToolbar .titlebar-buttonbox-container {
+  margin-inline-start: calc(var(--caption-buttons-gap) + var(--caption-buttons-extra)) !important;
+}
+
 @media (-moz-platform: windows) {
   .titlebar-buttonbox-container {
     align-items: flex-start !important;
@@ -128,6 +152,46 @@ window {
 @media (-moz-platform: windows) and (not (-moz-windows-classic)) and (not (-moz-windows-compositor)) {
   :root[sizemode=normal][tabsintitlebar] .titlebar-buttonbox {
     margin-block-start: var(--paddedborder);
+  }
+}
+@media (-moz-windows-classic) {
+  :root {
+    --nocturne-menubar-background: transparent !important;
+  }
+  :root:not([echelon-style-6], [lwtheme]):not([tabsintitlebar]) #titlebar {
+    background-color: -moz-Dialog !important;
+  }
+  :root:not([echelon-style-6], [lwtheme])[tabsintitlebar][sizemode=normal] #titlebar {
+    appearance: none !important;
+    background-color: -moz-Dialog !important;
+  }
+  :root:not([echelon-style-6], [lwtheme])[tabsintitlebar][sizemode=normal] #titlebar-content {
+    appearance: auto !important;
+    -moz-default-appearance: -moz-window-titlebar !important;
+  }
+  :root:not([echelon-style-6], [lwtheme])[tabsintitlebar][sizemode=normal] #TabsToolbar .toolbar-items {
+    padding-inline: 0 !important;
+  }
+  :root:not([echelon-style-6], [lwtheme])[tabsintitlebar][sizemode=normal][tabs-on-top] #nav-bar {
+    border-top: 0 !important;
+  }
+  :root:not([echelon-style-6], [lwtheme])[tabsintitlebar][sizemode=maximized][tabs-on-top] #toolbar-menubar[inactive] ~ #TabsToolbar {
+    background-image: linear-gradient(to top, rgba(26, 26, 26, 0.4) 1px, transparent 1px), linear-gradient(rgba(128, 128, 128, 0), color-mix(in srgb, color-mix(in srgb, ActiveCaption 20%, rgb(128, 128, 128)) 20%, transparent) 17%, color-mix(in srgb, color-mix(in srgb, ActiveCaption 40%, rgb(128, 128, 128)) 40%, transparent) 34%, color-mix(in srgb, color-mix(in srgb, ActiveCaption 60%, rgb(128, 128, 128)) 60%, transparent) 51%, color-mix(in srgb, color-mix(in srgb, ActiveCaption 80%, rgb(128, 128, 128)) 80%, transparent) 68%, ActiveCaption 85%) !important;
+  }
+  :root:not([echelon-style-6], [lwtheme])[tabsintitlebar][sizemode=maximized][tabs-on-top] #toolbar-menubar[inactive] ~ #TabsToolbar:-moz-window-inactive {
+    background-image: linear-gradient(to top, rgba(26, 26, 26, 0.4) 1px, transparent 1px), linear-gradient(rgba(128, 128, 128, 0), color-mix(in srgb, color-mix(in srgb, InactiveCaption 20%, rgb(128, 128, 128)) 20%, transparent) 17%, color-mix(in srgb, color-mix(in srgb, InactiveCaption 40%, rgb(128, 128, 128)) 40%, transparent) 34%, color-mix(in srgb, color-mix(in srgb, InactiveCaption 60%, rgb(128, 128, 128)) 60%, transparent) 51%, color-mix(in srgb, color-mix(in srgb, InactiveCaption 80%, rgb(128, 128, 128)) 80%, transparent) 68%, InactiveCaption 85%) !important;
+  }
+  :root:not([echelon-style-6], [lwtheme])[tabsintitlebar][sizemode=maximized][tabs-on-top]:has(#toolbar-menubar:not([inactive])) #titlebar {
+    grid-template-areas: "firefox-button menu-bar" ". tabbar" !important;
+  }
+  :root:not([echelon-style-6], [lwtheme])[tabsintitlebar][sizemode=maximized][tabs-on-top]:has(#toolbar-menubar:not([inactive])) #titlebar::before {
+    content: "";
+    grid-area: 1/1/-1/-1;
+    align-self: stretch;
+    background-color: -moz-Dialog;
+  }
+  :root:not([echelon-style-6], [lwtheme])[tabsintitlebar][sizemode=maximized][tabs-on-top]:has(#toolbar-menubar:not([inactive])) #toolbar-menubar {
+    margin-inline-start: 0 !important;
   }
 }
 :root {
@@ -1024,170 +1088,310 @@ window {
 :root:not([lwtheme-brighttext]) #import-button, :root:not([lwtheme-brighttext][echelon-appearance-darkpages]) toolbarpaletteitem[place=palette] #import-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/import.png") !important;
 }
-:root[lwtheme-brighttext] #back-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-5]:not([tabs-on-top=true]) #back-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[lwtheme-brighttext] #back-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/back-large.png") !important;
+}
+@media (-moz-windows-compositor) {
+  :root:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #back-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/back-large.png") !important;
+  }
 }
 :root[lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #back-button {
   list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/back-large.png") !important;
 }
-:root[lwtheme-brighttext] #forward-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-5]:not([tabs-on-top=true]) #forward-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[lwtheme-brighttext] #forward-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/forward.png") !important;
+}
+@media (-moz-windows-compositor) {
+  :root:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #forward-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/forward.png") !important;
+  }
 }
 :root[lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #forward-button {
   list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/forward.png") !important;
 }
-:root[lwtheme-brighttext] #stop-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-5]:not([tabs-on-top=true]) #stop-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[lwtheme-brighttext] #stop-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/stop.png") !important;
+}
+@media (-moz-windows-compositor) {
+  :root:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #stop-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/stop.png") !important;
+  }
 }
 :root[lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #stop-button {
   list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/stop.png") !important;
 }
-:root[lwtheme-brighttext] #reload-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-5]:not([tabs-on-top=true]) #reload-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[lwtheme-brighttext] #reload-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/reload.png") !important;
+}
+@media (-moz-windows-compositor) {
+  :root:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #reload-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/reload.png") !important;
+  }
 }
 :root[lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #reload-button {
   list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/reload.png") !important;
 }
-:root[lwtheme-brighttext] #home-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-5]:not([tabs-on-top=true]) #home-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[lwtheme-brighttext] #home-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/home.png") !important;
+}
+@media (-moz-windows-compositor) {
+  :root:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #home-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/home.png") !important;
+  }
 }
 :root[lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #home-button {
   list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/home.png") !important;
 }
-:root[lwtheme-brighttext] #downloads-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-5]:not([tabs-on-top=true]) #downloads-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[lwtheme-brighttext] #downloads-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/download.png") !important;
+}
+@media (-moz-windows-compositor) {
+  :root:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #downloads-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/download.png") !important;
+  }
 }
 :root[lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #downloads-button {
   list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/download.png") !important;
 }
-:root[lwtheme-brighttext] #downloads-indicator-anchor:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-5]:not([tabs-on-top=true]) #downloads-indicator-anchor:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[lwtheme-brighttext] #downloads-indicator-anchor:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/download.png") !important;
+}
+@media (-moz-windows-compositor) {
+  :root:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #downloads-indicator-anchor:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/download.png") !important;
+  }
 }
 :root[lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #downloads-indicator-anchor {
   list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/download.png") !important;
 }
-:root[lwtheme-brighttext] #history-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-5]:not([tabs-on-top=true]) #history-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[lwtheme-brighttext] #history-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/history.png") !important;
+}
+@media (-moz-windows-compositor) {
+  :root:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #history-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/history.png") !important;
+  }
 }
 :root[lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #history-button {
   list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/history.png") !important;
 }
-:root[lwtheme-brighttext] #bookmarks-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-5]:not([tabs-on-top=true]) #bookmarks-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[lwtheme-brighttext] #bookmarks-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/bookmarksMenu.png") !important;
+}
+@media (-moz-windows-compositor) {
+  :root:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #bookmarks-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/bookmarksMenu.png") !important;
+  }
 }
 :root[lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #bookmarks-button {
   list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/bookmarksMenu.png") !important;
 }
-:root[lwtheme-brighttext] #bookmarks-menu-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-5]:not([tabs-on-top=true]) #bookmarks-menu-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[lwtheme-brighttext] #bookmarks-menu-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/bookmarksMenu.png") !important;
+}
+@media (-moz-windows-compositor) {
+  :root:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #bookmarks-menu-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/bookmarksMenu.png") !important;
+  }
 }
 :root[lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #bookmarks-menu-button {
   list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/bookmarksMenu.png") !important;
 }
-:root[lwtheme-brighttext] #print-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-5]:not([tabs-on-top=true]) #print-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[lwtheme-brighttext] #print-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/print.png") !important;
+}
+@media (-moz-windows-compositor) {
+  :root:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #print-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/print.png") !important;
+  }
 }
 :root[lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #print-button {
   list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/print.png") !important;
 }
-:root[lwtheme-brighttext] #new-tab-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-5]:not([tabs-on-top=true]) #new-tab-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[lwtheme-brighttext] #new-tab-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/new-tab.png") !important;
+}
+@media (-moz-windows-compositor) {
+  :root:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #new-tab-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/new-tab.png") !important;
+  }
 }
 :root[lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #new-tab-button {
   list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/new-tab.png") !important;
 }
-:root[lwtheme-brighttext] #new-window-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-5]:not([tabs-on-top=true]) #new-window-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[lwtheme-brighttext] #new-window-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/new-window.png") !important;
+}
+@media (-moz-windows-compositor) {
+  :root:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #new-window-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/new-window.png") !important;
+  }
 }
 :root[lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #new-window-button {
   list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/new-window.png") !important;
 }
-:root[lwtheme-brighttext] #cut-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-5]:not([tabs-on-top=true]) #cut-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[lwtheme-brighttext] #cut-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/edit-cut.png") !important;
+}
+@media (-moz-windows-compositor) {
+  :root:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #cut-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/edit-cut.png") !important;
+  }
 }
 :root[lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #cut-button {
   list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/edit-cut.png") !important;
 }
-:root[lwtheme-brighttext] #copy-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-5]:not([tabs-on-top=true]) #copy-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[lwtheme-brighttext] #copy-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/edit-copy.png") !important;
+}
+@media (-moz-windows-compositor) {
+  :root:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #copy-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/edit-copy.png") !important;
+  }
 }
 :root[lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #copy-button {
   list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/edit-copy.png") !important;
 }
-:root[lwtheme-brighttext] #paste-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-5]:not([tabs-on-top=true]) #paste-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[lwtheme-brighttext] #paste-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/edit-paste.png") !important;
+}
+@media (-moz-windows-compositor) {
+  :root:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #paste-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/edit-paste.png") !important;
+  }
 }
 :root[lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #paste-button {
   list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/edit-paste.png") !important;
 }
-:root[lwtheme-brighttext] #fullscreen-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-5]:not([tabs-on-top=true]) #fullscreen-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[lwtheme-brighttext] #fullscreen-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/fullscreen.png") !important;
+}
+@media (-moz-windows-compositor) {
+  :root:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #fullscreen-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/fullscreen.png") !important;
+  }
 }
 :root[lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #fullscreen-button {
   list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/fullscreen.png") !important;
 }
-:root[lwtheme-brighttext] #zoom-out-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-5]:not([tabs-on-top=true]) #zoom-out-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[lwtheme-brighttext] #zoom-out-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/zoom-out.png") !important;
+}
+@media (-moz-windows-compositor) {
+  :root:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #zoom-out-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/zoom-out.png") !important;
+  }
 }
 :root[lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #zoom-out-button {
   list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/zoom-out.png") !important;
 }
-:root[lwtheme-brighttext] #zoom-in-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-5]:not([tabs-on-top=true]) #zoom-in-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[lwtheme-brighttext] #zoom-in-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/zoom-in.png") !important;
+}
+@media (-moz-windows-compositor) {
+  :root:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #zoom-in-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/zoom-in.png") !important;
+  }
 }
 :root[lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #zoom-in-button {
   list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/zoom-in.png") !important;
 }
-:root[lwtheme-brighttext] #PanelUI-menu-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-5]:not([tabs-on-top=true]) #PanelUI-menu-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[lwtheme-brighttext] #PanelUI-menu-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/inverted/menu.png") !important;
+}
+@media (-moz-windows-compositor) {
+  :root:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #PanelUI-menu-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/inverted/menu.png") !important;
+  }
 }
 :root[lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #PanelUI-menu-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/inverted/menu.png") !important;
 }
-:root[lwtheme-brighttext] #save-to-pocket-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-5]:not([tabs-on-top=true]) #save-to-pocket-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[lwtheme-brighttext] #save-to-pocket-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/inverted/pocket.png") !important;
+}
+@media (-moz-windows-compositor) {
+  :root:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #save-to-pocket-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/inverted/pocket.png") !important;
+  }
 }
 :root[lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #save-to-pocket-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/inverted/pocket.png") !important;
 }
-:root[lwtheme-brighttext] #save-to-pocket-button[open]:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-5]:not([tabs-on-top=true]) #save-to-pocket-button[open]:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[lwtheme-brighttext] #save-to-pocket-button[open]:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/inverted/pocket_active.png") !important;
+}
+@media (-moz-windows-compositor) {
+  :root:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #save-to-pocket-button[open]:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/inverted/pocket_active.png") !important;
+  }
 }
 :root[lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #save-to-pocket-button[open] {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/inverted/pocket_active.png") !important;
 }
-:root[lwtheme-brighttext] #unified-extensions-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-5]:not([tabs-on-top=true]) #unified-extensions-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[lwtheme-brighttext] #unified-extensions-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/inverted/addons.png") !important;
+}
+@media (-moz-windows-compositor) {
+  :root:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #unified-extensions-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/inverted/addons.png") !important;
+  }
 }
 :root[lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #unified-extensions-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/inverted/addons.png") !important;
 }
-:root[lwtheme-brighttext] #nav-bar-overflow-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-5]:not([tabs-on-top=true]) #nav-bar-overflow-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[lwtheme-brighttext] #nav-bar-overflow-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/inverted/chevron.png") !important;
+}
+@media (-moz-windows-compositor) {
+  :root:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #nav-bar-overflow-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/inverted/chevron.png") !important;
+  }
 }
 :root[lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #nav-bar-overflow-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/inverted/chevron.png") !important;
 }
-:root[lwtheme-brighttext] #characterencoding-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-5]:not([tabs-on-top=true]) #characterencoding-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[lwtheme-brighttext] #characterencoding-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/inverted/characterEncoding.png") !important;
+}
+@media (-moz-windows-compositor) {
+  :root:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #characterencoding-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/inverted/characterEncoding.png") !important;
+  }
 }
 :root[lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #characterencoding-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/inverted/characterEncoding.png") !important;
 }
-:root[lwtheme-brighttext] #history-panelmenu:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-5]:not([tabs-on-top=true]) #history-panelmenu:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[lwtheme-brighttext] #history-panelmenu:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/inverted/history.png") !important;
+}
+@media (-moz-windows-compositor) {
+  :root:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #history-panelmenu:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/inverted/history.png") !important;
+  }
 }
 :root[lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #history-panelmenu {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/inverted/history.png") !important;
 }
-:root[lwtheme-brighttext] #developer-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-5]:not([tabs-on-top=true]) #developer-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[lwtheme-brighttext] #developer-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/inverted/developer.png") !important;
+}
+@media (-moz-windows-compositor) {
+  :root:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #developer-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/inverted/developer.png") !important;
+  }
 }
 :root[lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #developer-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/inverted/developer.png") !important;
 }
-:root[lwtheme-brighttext] #echelon-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-5]:not([tabs-on-top=true]) #echelon-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[lwtheme-brighttext] #echelon-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/echelon.png") !important;
+}
+@media (-moz-windows-compositor) {
+  :root:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #echelon-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/echelon.png") !important;
+  }
 }
 :root[lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #echelon-button {
   list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/echelon.png") !important;
@@ -1621,6 +1825,16 @@ window {
   background-image: url("chrome://echelon/content/firefox-4/xp/Search-glass.png") !important;
 }
 
+@media (-moz-windows-classic) {
+  :root:not([echelon-style-2]):not([lwtheme]) {
+    --urlbar-border-color: ThreeDDarkShadow !important;
+    --urlbar-border-color-hover: ThreeDDarkShadow !important;
+    --urlbar-border-color-focused: ThreeDDarkShadow !important;
+    --urlbar-background-color: -moz-Field !important;
+    --urlbar-background-color-hover: -moz-Field !important;
+    --urlbar-background-color-focused: -moz-Field !important;
+  }
+}
 :root:not([echelon-style-7]) {
   --urlbarView-highlight-color: HighlightText !important;
   --urlbarView-highlight-background: Highlight !important;
@@ -1809,7 +2023,7 @@ window {
 #PersonalToolbar #personal-bookmarks {
   min-height: 24px !important;
 }
-:root:not([echelon-style-7]) #PersonalToolbar .bookmark-item:not(menuitem, .subviewbutton),
+:root:not([echelon-style-7]) #PersonalToolbar .bookmark-item:not(menu, menuitem, .subviewbutton),
 :root:not([echelon-style-7]) #PersonalToolbar .toolbarbutton-1 {
   margin: 0 !important;
   appearance: toolbarbutton !important;
@@ -1820,29 +2034,29 @@ window {
   border-radius: 0 !important;
   background-color: transparent !important;
 }
-:root:not([echelon-style-7]) #PersonalToolbar .bookmark-item:not(menuitem, .subviewbutton) .toolbarbutton-icon,
+:root:not([echelon-style-7]) #PersonalToolbar .bookmark-item:not(menu, menuitem, .subviewbutton) .toolbarbutton-icon,
 :root:not([echelon-style-7]) #PersonalToolbar .toolbarbutton-1 .toolbarbutton-icon {
   padding: 0 !important;
   border-radius: 0 !important;
   outline: 0 !important;
   background-color: transparent !important;
 }
-:root:not([echelon-style-7]) #PersonalToolbar .bookmark-item:not(menuitem, .subviewbutton) .toolbarbutton-icon[label]:not([label=""]),
+:root:not([echelon-style-7]) #PersonalToolbar .bookmark-item:not(menu, menuitem, .subviewbutton) .toolbarbutton-icon[label]:not([label=""]),
 :root:not([echelon-style-7]) #PersonalToolbar .toolbarbutton-1 .toolbarbutton-icon[label]:not([label=""]) {
   margin-inline-end: 5px !important;
 }
-:root:not([echelon-style-7]) #PersonalToolbar .bookmark-item:not(menuitem, .subviewbutton):not([disabled=true]):hover,
+:root:not([echelon-style-7]) #PersonalToolbar .bookmark-item:not(menu, menuitem, .subviewbutton):not([disabled=true]):hover,
 :root:not([echelon-style-7]) #PersonalToolbar .toolbarbutton-1:not([disabled=true]):hover {
   border-color: ThreeDHighlight ThreeDShadow ThreeDShadow ThreeDHighlight !important;
 }
-:root:not([echelon-style-7]) #PersonalToolbar .bookmark-item:not(menuitem, .subviewbutton):not([disabled=true]):hover, :root:not([echelon-style-7]) #PersonalToolbar .bookmark-item:not(menuitem, .subviewbutton):not([disabled=true]):hover:active, :root:not([echelon-style-7]) #PersonalToolbar .bookmark-item:not(menuitem, .subviewbutton):not([disabled=true])[open=true],
+:root:not([echelon-style-7]) #PersonalToolbar .bookmark-item:not(menu, menuitem, .subviewbutton):not([disabled=true]):hover, :root:not([echelon-style-7]) #PersonalToolbar .bookmark-item:not(menu, menuitem, .subviewbutton):not([disabled=true]):hover:active, :root:not([echelon-style-7]) #PersonalToolbar .bookmark-item:not(menu, menuitem, .subviewbutton):not([disabled=true])[open=true],
 :root:not([echelon-style-7]) #PersonalToolbar .toolbarbutton-1:not([disabled=true]):hover,
 :root:not([echelon-style-7]) #PersonalToolbar .toolbarbutton-1:not([disabled=true]):hover:active,
 :root:not([echelon-style-7]) #PersonalToolbar .toolbarbutton-1:not([disabled=true])[open=true] {
   text-shadow: none !important;
   color: -moz-DialogText !important;
 }
-:root:not([echelon-style-7]) #PersonalToolbar .bookmark-item:not(menuitem, .subviewbutton):not([disabled=true]):hover:active, :root:not([echelon-style-7]) #PersonalToolbar .bookmark-item:not(menuitem, .subviewbutton):not([disabled=true])[open=true]:hover, :root:not([echelon-style-7]) #PersonalToolbar .bookmark-item:not(menuitem, .subviewbutton):not([disabled=true])[open=true],
+:root:not([echelon-style-7]) #PersonalToolbar .bookmark-item:not(menu, menuitem, .subviewbutton):not([disabled=true]):hover:active, :root:not([echelon-style-7]) #PersonalToolbar .bookmark-item:not(menu, menuitem, .subviewbutton):not([disabled=true])[open=true]:hover, :root:not([echelon-style-7]) #PersonalToolbar .bookmark-item:not(menu, menuitem, .subviewbutton):not([disabled=true])[open=true],
 :root:not([echelon-style-7]) #PersonalToolbar .toolbarbutton-1:not([disabled=true]):hover:active,
 :root:not([echelon-style-7]) #PersonalToolbar .toolbarbutton-1:not([disabled=true])[open=true]:hover,
 :root:not([echelon-style-7]) #PersonalToolbar .toolbarbutton-1:not([disabled=true])[open=true] {
@@ -2050,8 +2264,11 @@ window {
   margin: 0 0 2px !important;
 }
 @media all and (-moz-windows-classic) {
-  #appmenu-button-container {
+  :root[sizemode=normal] #appmenu-button-container {
     margin-block-start: 4px !important;
+  }
+  :root[sizemode=maximized] #appmenu-button-container {
+    height: calc(100% - 6px) !important;
   }
 }
 #appmenu-button-container #appmenu-button {
@@ -2315,6 +2532,63 @@ echelon-splitmenu .splitmenu-menu > .menu-accel-container,
   background-position-x: -112px !important;
 }
 
+@media (-moz-windows-classic) {
+  :root:not([echelon-style-6], [lwtheme]) #appmenu-button-container {
+    border: 0 !important;
+  }
+  :root:not([echelon-style-6], [lwtheme])[tabsintitlebar][sizemode=normal] #appmenu-button-container {
+    height: calc(100% - 6px) !important;
+    margin-block-start: 4px !important;
+  }
+  :root:not([lwtheme-brighttext]) #echelon-appmenu-button-menu {
+    --appmenu-background: Menu;
+    --appmenu-primary: Menu;
+    --appmenu-secondary: Menu;
+    --appmenu-border: ThreeDShadow;
+    --appmenu-text: MenuText;
+    --appmenu-disabled: ThreeDShadow;
+    --appmenu-hover: Highlight;
+    --appmenu-hover-border: transparent;
+  }
+  :root:not([lwtheme-brighttext]) #echelon-appmenu-button-menu :is(menu, menuitem, toolbarbutton, .splitmenu-menuitem) {
+    min-height: 17px;
+    border-radius: 0;
+  }
+  :root:not([lwtheme-brighttext]) #echelon-appmenu-button-menu :is(menu, menuitem, .splitmenu-menuitem)[disabled=true] {
+    text-shadow: 1px 1px ThreeDHighlight !important;
+  }
+  :root:not([lwtheme-brighttext]) #echelon-appmenu-button-menu :is(menu, menuitem)[_moz-menuactive=true]:not([disabled=true]),
+  :root:not([lwtheme-brighttext]) #echelon-appmenu-button-menu menu[open=true],
+  :root:not([lwtheme-brighttext]) #echelon-appmenu-button-menu echelon-splitmenu[active=true] > :is(.splitmenu-menuitem, .splitmenu-menu) {
+    color: HighlightText !important;
+  }
+  :root:not([lwtheme-brighttext]) #echelon-appmenu-button-menu toolbarbutton {
+    min-height: 20px !important;
+  }
+  :root:not([lwtheme-brighttext]) #echelon-appmenu-button-menu #appmenuPrimaryPane {
+    padding: 0;
+    border-inline-end: 1px solid ThreeDShadow;
+  }
+  :root:not([lwtheme-brighttext]) #echelon-appmenu-button-menu #appmenuSecondaryPane {
+    padding: 0;
+    box-shadow: none;
+  }
+  :root:not([lwtheme-brighttext]) #echelon-appmenu-button-menu .splitmenu-menu, :root:not([lwtheme-brighttext]) #echelon-appmenu-button-menu #appmenu-editmenu {
+    min-width: 18px;
+  }
+  :root:not([lwtheme-brighttext]) #echelon-appmenu-button-menu :not(.splitmenu-menu, #appmenu-editmenu) > .menu-text {
+    padding-inline-start: 18px !important;
+  }
+  :root:not([lwtheme-brighttext]) #echelon-appmenu-button-menu .menu-iconic-left {
+    width: 18px !important;
+    padding-inline-end: 0;
+  }
+  :root:not([lwtheme-brighttext]) #echelon-appmenu-button-menu menuseparator {
+    margin: 4px 1px !important;
+    border-top: 1px solid ThreeDShadow !important;
+    border-bottom: 1px solid ThreeDHighlight !important;
+  }
+}
 :root {
   --menuPanel-image: url("chrome://echelon/content/firefox-29/panelui/menuPanel.png") !important;
 }
@@ -4012,6 +4286,35 @@ echelon-splitmenu .splitmenu-menu > .menu-accel-container,
   margin-inline-start: 0 !important;
 }
 
+@media (-moz-windows-classic) {
+  :root:not([lwtheme-brighttext]) #echelon-appmenu-button-menu,
+  :root:not([lwtheme-brighttext]) #echelon-appmenu-button-menu menupopup,
+  :root:not([lwtheme-brighttext]) menupopup:not([type=arrow], [is=places-popup-arrow], menulist > menupopup) {
+    appearance: none !important;
+    background: Menu !important;
+    border: 1px solid !important;
+    border-color: ThreeDLightShadow ThreeDDarkShadow ThreeDDarkShadow ThreeDLightShadow !important;
+    border-radius: 0 !important;
+    box-shadow: inset 1px 1px ThreeDHighlight, inset -1px -1px ThreeDShadow !important;
+    padding: 2px !important;
+  }
+  :root:not([lwtheme-brighttext]) menupopup:not([type=arrow], [is=places-popup-arrow]) > :is(menu, menuitem)[disabled]:not([disabled=false]),
+  :root:not([lwtheme-brighttext]) menupopup:not([type=arrow], [is=places-popup-arrow]) > menugroup > menuitem[disabled]:not([disabled=false]) {
+    color: ThreeDShadow !important;
+    text-shadow: 1px 1px ThreeDHighlight !important;
+  }
+  :root:not([lwtheme-brighttext]) menupopup:not([type=arrow], [is=places-popup-arrow]) > :is(menu, menuitem)[_moz-menuactive=true], :root:not([lwtheme-brighttext]) menupopup:not([type=arrow], [is=places-popup-arrow]) > :is(menu, menuitem)[open=true],
+  :root:not([lwtheme-brighttext]) menupopup:not([type=arrow], [is=places-popup-arrow]) > menugroup > menuitem[_moz-menuactive=true],
+  :root:not([lwtheme-brighttext]) menupopup:not([type=arrow], [is=places-popup-arrow]) > menugroup > menuitem[open=true] {
+    background-color: Highlight !important;
+    color: HighlightText !important;
+  }
+  :root:not([lwtheme-brighttext]) menupopup:not([type=arrow], [is=places-popup-arrow]) > :is(menu, menuitem)[_moz-menuactive=true][disabled]:not([disabled=false]),
+  :root:not([lwtheme-brighttext]) menupopup:not([type=arrow], [is=places-popup-arrow]) > menugroup > menuitem[_moz-menuactive=true][disabled]:not([disabled=false]) {
+    color: GrayText !important;
+    text-shadow: none !important;
+  }
+}
 #navigator-toolbox > toolbar:not(#titlebar, #TabsToolbar),
 #toolbar-menubar #menubar-items,
 #navigator-toolbox::after,
@@ -4790,6 +5093,12 @@ xul|dialog[inbrowserwindow] {
     --urlbar-border-color-focused: rgba(0,0,0,.32) !important;
   }
 }
+@media (-moz-windows-compositor) {
+  :root[echelon-style-2]:not([lwtheme], [echelon-system-style=winxp], [echelon-style-6]):not([echelon-style-4][tabs-on-top=true]) {
+    --urlbar-background-color: rgba(255,255,255,.725) !important;
+    --urlbar-background-color-hover: rgba(255,255,255,.898) !important;
+  }
+}
 :root[echelon-style-2][lwtheme] {
   --urlbar-background-color: rgba(255,255,255,.8) !important;
   --urlbar-background-color-hover: var(--urlbar-background-color) !important;
@@ -5069,6 +5378,11 @@ xul|dialog[inbrowserwindow] {
 :root[echelon-style-5][lwtheme-brighttext] {
   --toolbarbutton-menubutton-dropmarker-image: url("chrome://echelon/content/firefox-14/toolbarbutton-dropdown-arrow-inverted.png") !important;
 }
+@media (-moz-windows-compositor) {
+  :root[echelon-style-5]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) {
+    --toolbarbutton-menubutton-dropmarker-image: url("chrome://echelon/content/firefox-14/toolbarbutton-dropdown-arrow-inverted.png") !important;
+  }
+}
 :root[echelon-style-5] #navigator-toolbox > #nav-bar .toolbarbutton-1:not(.unified) {
   padding: 2px 6px !important;
   transition-property: background-color, border-color, box-shadow !important;
@@ -5141,8 +5455,13 @@ xul|dialog[inbrowserwindow] {
 :root[echelon-style-5]:not([lwtheme-brighttext]) #home-button, :root[echelon-style-5]:not([lwtheme-brighttext][echelon-appearance-darkpages]) toolbarpaletteitem[place=palette] #home-button {
   list-style-image: url("chrome://echelon/content/firefox-14/toolbar/home.png") !important;
 }
-:root[echelon-style-5][lwtheme-brighttext] #home-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-5][echelon-style-5]:not([tabs-on-top=true]) #home-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-5][lwtheme-brighttext] #home-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-14/toolbar/inverted/home.png") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-5]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #home-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-14/toolbar/inverted/home.png") !important;
+  }
 }
 :root[echelon-style-5][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #home-button {
   list-style-image: url("chrome://echelon/content/firefox-14/toolbar/inverted/home.png") !important;
@@ -5160,6 +5479,13 @@ xul|dialog[inbrowserwindow] {
     --urlbar-border-color: hsla(210,54%,20%,.25) hsla(210,54%,20%,.27) hsla(210,54%,20%,.3) !important;
     --urlbar-border-color-hover: hsla(210,54%,20%,.35) hsla(210,54%,20%,.37) hsla(210,54%,20%,.4) !important;
     --urlbar-border-color-focused: hsla(206,100%,60%,.65) hsla(206,100%,55%,.65) hsla(206,100%,50%,.65) !important;
+  }
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-5]:not([lwtheme], [echelon-system-style=winxp], [echelon-style-6]):not([tabs-on-top=true]):not([echelon-style-7]) {
+    --urlbar-border-color: rgba(0,0,0,.32) !important;
+    --urlbar-border-color-hover: rgba(0,0,0,.32) !important;
+    --urlbar-border-color-focused: rgba(0,0,0,.32) !important;
   }
 }
 :root[echelon-style-5][lwtheme] {
@@ -5482,26 +5808,46 @@ xul|dialog[inbrowserwindow] {
 :root[echelon-style-6]:not([lwtheme-brighttext]) #fxa-toolbar-menu-button[status=active], :root[echelon-style-6]:not([lwtheme-brighttext][echelon-appearance-darkpages]) toolbarpaletteitem[place=palette] #fxa-toolbar-menu-button[status=active] {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/syncProgress-toolbar.png") !important;
 }
-:root[echelon-style-6][lwtheme-brighttext] #bookmarks-menu-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-style-5]:not([tabs-on-top=true]) #bookmarks-menu-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-6][lwtheme-brighttext] #bookmarks-menu-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/inverted/bookmarksMenu.png") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-6]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #bookmarks-menu-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/inverted/bookmarksMenu.png") !important;
+  }
 }
 :root[echelon-style-6][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #bookmarks-menu-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/inverted/bookmarksMenu.png") !important;
 }
-:root[echelon-style-6][lwtheme-brighttext] #bookmarks-menu-button[starred] .toolbarbutton-menubutton-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-style-5]:not([tabs-on-top=true]) #bookmarks-menu-button[starred] .toolbarbutton-menubutton-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-6][lwtheme-brighttext] #bookmarks-menu-button[starred] .toolbarbutton-menubutton-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/inverted/bookmark.png") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-6]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #bookmarks-menu-button[starred] .toolbarbutton-menubutton-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/inverted/bookmark.png") !important;
+  }
 }
 :root[echelon-style-6][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #bookmarks-menu-button[starred] .toolbarbutton-menubutton-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/inverted/bookmark.png") !important;
 }
-:root[echelon-style-6][lwtheme-brighttext] #bookmarks-menu-button .toolbarbutton-menubutton-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-style-5]:not([tabs-on-top=true]) #bookmarks-menu-button .toolbarbutton-menubutton-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-6][lwtheme-brighttext] #bookmarks-menu-button .toolbarbutton-menubutton-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/inverted/bookmark-hollow.png") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-6]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #bookmarks-menu-button .toolbarbutton-menubutton-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/inverted/bookmark-hollow.png") !important;
+  }
 }
 :root[echelon-style-6][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #bookmarks-menu-button .toolbarbutton-menubutton-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/inverted/bookmark-hollow.png") !important;
 }
-:root[echelon-style-6][lwtheme-brighttext] #fxa-toolbar-menu-button[status=active]:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-style-5]:not([tabs-on-top=true]) #fxa-toolbar-menu-button[status=active]:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-6][lwtheme-brighttext] #fxa-toolbar-menu-button[status=active]:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/inverted/syncProgress-toolbar.png") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-6]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #fxa-toolbar-menu-button[status=active]:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/inverted/syncProgress-toolbar.png") !important;
+  }
 }
 :root[echelon-style-6][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #fxa-toolbar-menu-button[status=active] {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/inverted/syncProgress-toolbar.png") !important;
@@ -5785,6 +6131,31 @@ xul|dialog[inbrowserwindow] {
   }
   :root[echelon-style-6]:not([lwtheme=true])[tabsintitlebar=true] #TabsToolbar .tab-close-button:not(:hover, :hover:active, [selected]) {
     background-position-x: -48px !important;
+  }
+  :root[echelon-style-6]:not([lwtheme=true])[tabsintitlebar=true] #TabsToolbar .toolbar-items,
+  :root[echelon-style-6]:not([lwtheme=true])[tabsintitlebar=true] #main-menubar > menu {
+    color: var(--captiontext, CaptionText) !important;
+  }
+  :root[echelon-style-6]:not([lwtheme=true])[tabsintitlebar=true] #TabsToolbar .toolbar-items:-moz-window-inactive,
+  :root[echelon-style-6]:not([lwtheme=true])[tabsintitlebar=true] #main-menubar > menu:-moz-window-inactive {
+    color: var(--inactivecaptiontext, InactiveCaptionText) !important;
+  }
+  :root[echelon-style-6]:not([lwtheme=true])[tabsintitlebar=true]:not([sizemode=fullscreen]) #TabsToolbar {
+    position: relative !important;
+  }
+  :root[echelon-style-6]:not([lwtheme=true])[tabsintitlebar=true]:not([sizemode=fullscreen]) #TabsToolbar::after {
+    content: "" !important;
+    position: absolute !important;
+    top: 100% !important;
+    inset-inline: 50px !important;
+    height: 0 !important;
+    box-shadow: 0 0 50px 8px ActiveCaption !important;
+    clip-path: inset(-60px -60px 2px) !important;
+    pointer-events: none !important;
+    z-index: -1 !important;
+  }
+  :root[echelon-style-6]:not([lwtheme=true])[tabsintitlebar=true]:not([sizemode=fullscreen]) #TabsToolbar:-moz-window-inactive::after {
+    box-shadow: 0 0 50px 8px InactiveCaption !important;
   }
   :root[echelon-style-6]:not([lwtheme=true])[tabsintitlebar=true]:not([echelon-style-7]) #TabsToolbar #tabs-newtab-button .toolbarbutton-icon,
   :root[echelon-style-6]:not([lwtheme=true])[tabsintitlebar=true]:not([echelon-style-7]) #TabsToolbar #new-tab-button .toolbarbutton-icon {
@@ -6091,200 +6462,365 @@ xul|dialog[inbrowserwindow] {
 :root[echelon-style-6][echelon-system-style=win8]:not([lwtheme-brighttext]) #echelon-button, :root[echelon-style-6][echelon-system-style=win8]:not([lwtheme-brighttext][echelon-appearance-darkpages]) toolbarpaletteitem[place=palette] #echelon-button, :root[echelon-style-6][echelon-system-style=win10]:not([lwtheme-brighttext]) #echelon-button, :root[echelon-style-6][echelon-system-style=win10]:not([lwtheme-brighttext][echelon-appearance-darkpages]) toolbarpaletteitem[place=palette] #echelon-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/echelon.svg") !important;
 }
-:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #back-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win8][echelon-style-5]:not([tabs-on-top=true]) #back-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #back-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][echelon-style-5]:not([tabs-on-top=true]) #back-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #back-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #back-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/back-large.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-6][echelon-system-style=win8]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #back-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #back-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/back-large.svg") !important;
+  }
 }
 :root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #back-button, :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #back-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/back-large.svg") !important;
 }
-:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #back-button:not(.unified-with-urlbar):where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win8][echelon-style-5]:not([tabs-on-top=true]) #back-button:not(.unified-with-urlbar):where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #back-button:not(.unified-with-urlbar):where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][echelon-style-5]:not([tabs-on-top=true]) #back-button:not(.unified-with-urlbar):where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #back-button:not(.unified-with-urlbar):where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #back-button:not(.unified-with-urlbar):where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/back.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-6][echelon-system-style=win8]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #back-button:not(.unified-with-urlbar):where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #back-button:not(.unified-with-urlbar):where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/back.svg") !important;
+  }
 }
 :root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #back-button:not(.unified-with-urlbar), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #back-button:not(.unified-with-urlbar) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/back.svg") !important;
 }
-:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #forward-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win8][echelon-style-5]:not([tabs-on-top=true]) #forward-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #forward-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][echelon-style-5]:not([tabs-on-top=true]) #forward-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #forward-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #forward-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/forward.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-6][echelon-system-style=win8]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #forward-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #forward-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/forward.svg") !important;
+  }
 }
 :root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #forward-button, :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #forward-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/forward.svg") !important;
 }
-:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #stop-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win8][echelon-style-5]:not([tabs-on-top=true]) #stop-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #stop-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][echelon-style-5]:not([tabs-on-top=true]) #stop-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #stop-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #stop-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/stop.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-6][echelon-system-style=win8]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #stop-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #stop-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/stop.svg") !important;
+  }
 }
 :root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #stop-button, :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #stop-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/stop.svg") !important;
 }
-:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #reload-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win8][echelon-style-5]:not([tabs-on-top=true]) #reload-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #reload-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][echelon-style-5]:not([tabs-on-top=true]) #reload-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #reload-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #reload-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/reload.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-6][echelon-system-style=win8]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #reload-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #reload-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/reload.svg") !important;
+  }
 }
 :root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #reload-button, :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #reload-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/reload.svg") !important;
 }
-:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #home-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win8][echelon-style-5]:not([tabs-on-top=true]) #home-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #home-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][echelon-style-5]:not([tabs-on-top=true]) #home-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #home-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #home-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/home.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-6][echelon-system-style=win8]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #home-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #home-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/home.svg") !important;
+  }
 }
 :root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #home-button, :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #home-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/home.svg") !important;
 }
-:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #downloads-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win8][echelon-style-5]:not([tabs-on-top=true]) #downloads-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #downloads-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][echelon-style-5]:not([tabs-on-top=true]) #downloads-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #downloads-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #downloads-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/download.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-6][echelon-system-style=win8]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #downloads-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #downloads-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/download.svg") !important;
+  }
 }
 :root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #downloads-button, :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #downloads-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/download.svg") !important;
 }
-:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #downloads-indicator-anchor:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win8][echelon-style-5]:not([tabs-on-top=true]) #downloads-indicator-anchor:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #downloads-indicator-anchor:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][echelon-style-5]:not([tabs-on-top=true]) #downloads-indicator-anchor:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #downloads-indicator-anchor:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #downloads-indicator-anchor:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/download.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-6][echelon-system-style=win8]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #downloads-indicator-anchor:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #downloads-indicator-anchor:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/download.svg") !important;
+  }
 }
 :root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #downloads-indicator-anchor, :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #downloads-indicator-anchor {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/download.svg") !important;
 }
-:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #history-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win8][echelon-style-5]:not([tabs-on-top=true]) #history-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #history-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][echelon-style-5]:not([tabs-on-top=true]) #history-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #history-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #history-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/history.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-6][echelon-system-style=win8]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #history-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #history-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/history.svg") !important;
+  }
 }
 :root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #history-button, :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #history-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/history.svg") !important;
 }
-:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #bookmarks-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win8][echelon-style-5]:not([tabs-on-top=true]) #bookmarks-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #bookmarks-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][echelon-style-5]:not([tabs-on-top=true]) #bookmarks-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #bookmarks-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #bookmarks-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/bookmarksMenu.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-6][echelon-system-style=win8]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #bookmarks-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #bookmarks-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/bookmarksMenu.svg") !important;
+  }
 }
 :root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #bookmarks-button, :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #bookmarks-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/bookmarksMenu.svg") !important;
 }
-:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #bookmarks-menu-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win8][echelon-style-5]:not([tabs-on-top=true]) #bookmarks-menu-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #bookmarks-menu-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][echelon-style-5]:not([tabs-on-top=true]) #bookmarks-menu-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #bookmarks-menu-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #bookmarks-menu-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/bookmarksMenu.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-6][echelon-system-style=win8]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #bookmarks-menu-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #bookmarks-menu-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/bookmarksMenu.svg") !important;
+  }
 }
 :root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #bookmarks-menu-button, :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #bookmarks-menu-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/bookmarksMenu.svg") !important;
 }
-:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #bookmarks-menu-button[starred] .toolbarbutton-menubutton-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win8][echelon-style-5]:not([tabs-on-top=true]) #bookmarks-menu-button[starred] .toolbarbutton-menubutton-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #bookmarks-menu-button[starred] .toolbarbutton-menubutton-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][echelon-style-5]:not([tabs-on-top=true]) #bookmarks-menu-button[starred] .toolbarbutton-menubutton-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #bookmarks-menu-button[starred] .toolbarbutton-menubutton-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #bookmarks-menu-button[starred] .toolbarbutton-menubutton-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/bookmark.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-6][echelon-system-style=win8]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #bookmarks-menu-button[starred] .toolbarbutton-menubutton-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #bookmarks-menu-button[starred] .toolbarbutton-menubutton-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/bookmark.svg") !important;
+  }
 }
 :root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #bookmarks-menu-button[starred] .toolbarbutton-menubutton-button, :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #bookmarks-menu-button[starred] .toolbarbutton-menubutton-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/bookmark.svg") !important;
 }
-:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #bookmarks-menu-button .toolbarbutton-menubutton-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win8][echelon-style-5]:not([tabs-on-top=true]) #bookmarks-menu-button .toolbarbutton-menubutton-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #bookmarks-menu-button .toolbarbutton-menubutton-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][echelon-style-5]:not([tabs-on-top=true]) #bookmarks-menu-button .toolbarbutton-menubutton-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #bookmarks-menu-button .toolbarbutton-menubutton-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #bookmarks-menu-button .toolbarbutton-menubutton-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/bookmark-hollow.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-6][echelon-system-style=win8]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #bookmarks-menu-button .toolbarbutton-menubutton-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #bookmarks-menu-button .toolbarbutton-menubutton-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/bookmark-hollow.svg") !important;
+  }
 }
 :root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #bookmarks-menu-button .toolbarbutton-menubutton-button, :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #bookmarks-menu-button .toolbarbutton-menubutton-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/bookmark-hollow.svg") !important;
 }
-:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #print-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win8][echelon-style-5]:not([tabs-on-top=true]) #print-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #print-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][echelon-style-5]:not([tabs-on-top=true]) #print-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #print-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #print-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/print.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-6][echelon-system-style=win8]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #print-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #print-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/print.svg") !important;
+  }
 }
 :root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #print-button, :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #print-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/print.svg") !important;
 }
-:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #new-tab-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win8][echelon-style-5]:not([tabs-on-top=true]) #new-tab-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #new-tab-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][echelon-style-5]:not([tabs-on-top=true]) #new-tab-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #new-tab-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #new-tab-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/new-tab.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-6][echelon-system-style=win8]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #new-tab-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #new-tab-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/new-tab.svg") !important;
+  }
 }
 :root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #new-tab-button, :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #new-tab-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/new-tab.svg") !important;
 }
-:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #new-window-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win8][echelon-style-5]:not([tabs-on-top=true]) #new-window-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #new-window-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][echelon-style-5]:not([tabs-on-top=true]) #new-window-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #new-window-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #new-window-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/new-window.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-6][echelon-system-style=win8]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #new-window-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #new-window-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/new-window.svg") !important;
+  }
 }
 :root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #new-window-button, :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #new-window-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/new-window.svg") !important;
 }
-:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #cut-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win8][echelon-style-5]:not([tabs-on-top=true]) #cut-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #cut-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][echelon-style-5]:not([tabs-on-top=true]) #cut-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #cut-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #cut-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/edit-cut.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-6][echelon-system-style=win8]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #cut-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #cut-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/edit-cut.svg") !important;
+  }
 }
 :root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #cut-button, :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #cut-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/edit-cut.svg") !important;
 }
-:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #copy-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win8][echelon-style-5]:not([tabs-on-top=true]) #copy-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #copy-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][echelon-style-5]:not([tabs-on-top=true]) #copy-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #copy-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #copy-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/edit-copy.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-6][echelon-system-style=win8]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #copy-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #copy-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/edit-copy.svg") !important;
+  }
 }
 :root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #copy-button, :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #copy-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/edit-copy.svg") !important;
 }
-:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #paste-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win8][echelon-style-5]:not([tabs-on-top=true]) #paste-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #paste-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][echelon-style-5]:not([tabs-on-top=true]) #paste-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #paste-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #paste-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/edit-paste.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-6][echelon-system-style=win8]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #paste-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #paste-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/edit-paste.svg") !important;
+  }
 }
 :root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #paste-button, :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #paste-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/edit-paste.svg") !important;
 }
-:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #fullscreen-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win8][echelon-style-5]:not([tabs-on-top=true]) #fullscreen-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #fullscreen-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][echelon-style-5]:not([tabs-on-top=true]) #fullscreen-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #fullscreen-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #fullscreen-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/fullscreen.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-6][echelon-system-style=win8]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #fullscreen-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #fullscreen-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/fullscreen.svg") !important;
+  }
 }
 :root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #fullscreen-button, :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #fullscreen-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/fullscreen.svg") !important;
 }
-:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #zoom-out-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win8][echelon-style-5]:not([tabs-on-top=true]) #zoom-out-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #zoom-out-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][echelon-style-5]:not([tabs-on-top=true]) #zoom-out-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #zoom-out-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #zoom-out-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/zoom-out.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-6][echelon-system-style=win8]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #zoom-out-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #zoom-out-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/zoom-out.svg") !important;
+  }
 }
 :root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #zoom-out-button, :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #zoom-out-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/zoom-out.svg") !important;
 }
-:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #zoom-in-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win8][echelon-style-5]:not([tabs-on-top=true]) #zoom-in-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #zoom-in-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][echelon-style-5]:not([tabs-on-top=true]) #zoom-in-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #zoom-in-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #zoom-in-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/zoom-in.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-6][echelon-system-style=win8]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #zoom-in-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #zoom-in-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/zoom-in.svg") !important;
+  }
 }
 :root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #zoom-in-button, :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #zoom-in-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/zoom-in.svg") !important;
 }
-:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #PanelUI-menu-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win8][echelon-style-5]:not([tabs-on-top=true]) #PanelUI-menu-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #PanelUI-menu-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][echelon-style-5]:not([tabs-on-top=true]) #PanelUI-menu-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #PanelUI-menu-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #PanelUI-menu-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/menu.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-6][echelon-system-style=win8]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #PanelUI-menu-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #PanelUI-menu-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/menu.svg") !important;
+  }
 }
 :root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #PanelUI-menu-button, :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #PanelUI-menu-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/menu.svg") !important;
 }
-:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #save-to-pocket-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win8][echelon-style-5]:not([tabs-on-top=true]) #save-to-pocket-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #save-to-pocket-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][echelon-style-5]:not([tabs-on-top=true]) #save-to-pocket-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #save-to-pocket-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #save-to-pocket-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/pocket.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-6][echelon-system-style=win8]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #save-to-pocket-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #save-to-pocket-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/pocket.svg") !important;
+  }
 }
 :root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #save-to-pocket-button, :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #save-to-pocket-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/pocket.svg") !important;
 }
-:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #save-to-pocket-button[open]:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win8][echelon-style-5]:not([tabs-on-top=true]) #save-to-pocket-button[open]:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #save-to-pocket-button[open]:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][echelon-style-5]:not([tabs-on-top=true]) #save-to-pocket-button[open]:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #save-to-pocket-button[open]:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #save-to-pocket-button[open]:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/pocket.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-6][echelon-system-style=win8]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #save-to-pocket-button[open]:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #save-to-pocket-button[open]:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/pocket.svg") !important;
+  }
 }
 :root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #save-to-pocket-button[open], :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #save-to-pocket-button[open] {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/pocket.svg") !important;
 }
-:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #unified-extensions-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win8][echelon-style-5]:not([tabs-on-top=true]) #unified-extensions-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #unified-extensions-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][echelon-style-5]:not([tabs-on-top=true]) #unified-extensions-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #unified-extensions-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #unified-extensions-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/addons.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-6][echelon-system-style=win8]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #unified-extensions-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #unified-extensions-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/addons.svg") !important;
+  }
 }
 :root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #unified-extensions-button, :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #unified-extensions-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/addons.svg") !important;
 }
-:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #fxa-toolbar-menu-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win8][echelon-style-5]:not([tabs-on-top=true]) #fxa-toolbar-menu-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #fxa-toolbar-menu-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][echelon-style-5]:not([tabs-on-top=true]) #fxa-toolbar-menu-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #fxa-toolbar-menu-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #fxa-toolbar-menu-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/sync.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-6][echelon-system-style=win8]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #fxa-toolbar-menu-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #fxa-toolbar-menu-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/sync.svg") !important;
+  }
 }
 :root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #fxa-toolbar-menu-button, :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #fxa-toolbar-menu-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/sync.svg") !important;
 }
-:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #fxa-toolbar-menu-button[status=active]:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win8][echelon-style-5]:not([tabs-on-top=true]) #fxa-toolbar-menu-button[status=active]:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #fxa-toolbar-menu-button[status=active]:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][echelon-style-5]:not([tabs-on-top=true]) #fxa-toolbar-menu-button[status=active]:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #fxa-toolbar-menu-button[status=active]:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #fxa-toolbar-menu-button[status=active]:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/syncProgress-toolbar.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-6][echelon-system-style=win8]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #fxa-toolbar-menu-button[status=active]:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #fxa-toolbar-menu-button[status=active]:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/syncProgress-toolbar.svg") !important;
+  }
 }
 :root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #fxa-toolbar-menu-button[status=active], :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #fxa-toolbar-menu-button[status=active] {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/syncProgress-toolbar.svg") !important;
 }
-:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #nav-bar-overflow-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win8][echelon-style-5]:not([tabs-on-top=true]) #nav-bar-overflow-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #nav-bar-overflow-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][echelon-style-5]:not([tabs-on-top=true]) #nav-bar-overflow-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #nav-bar-overflow-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #nav-bar-overflow-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/chevron.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-6][echelon-system-style=win8]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #nav-bar-overflow-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #nav-bar-overflow-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/chevron.svg") !important;
+  }
 }
 :root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #nav-bar-overflow-button, :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #nav-bar-overflow-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/chevron.svg") !important;
 }
-:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #characterencoding-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win8][echelon-style-5]:not([tabs-on-top=true]) #characterencoding-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #characterencoding-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][echelon-style-5]:not([tabs-on-top=true]) #characterencoding-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #characterencoding-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #characterencoding-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/characterEncoding.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-6][echelon-system-style=win8]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #characterencoding-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #characterencoding-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/characterEncoding.svg") !important;
+  }
 }
 :root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #characterencoding-button, :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #characterencoding-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/characterEncoding.svg") !important;
 }
-:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #history-panelmenu:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win8][echelon-style-5]:not([tabs-on-top=true]) #history-panelmenu:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #history-panelmenu:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][echelon-style-5]:not([tabs-on-top=true]) #history-panelmenu:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #history-panelmenu:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #history-panelmenu:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/history.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-6][echelon-system-style=win8]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #history-panelmenu:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #history-panelmenu:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/history.svg") !important;
+  }
 }
 :root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #history-panelmenu, :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #history-panelmenu {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/history.svg") !important;
 }
-:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #developer-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win8][echelon-style-5]:not([tabs-on-top=true]) #developer-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #developer-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][echelon-style-5]:not([tabs-on-top=true]) #developer-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #developer-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #developer-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/developer.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-6][echelon-system-style=win8]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #developer-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #developer-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/developer.svg") !important;
+  }
 }
 :root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #developer-button, :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #developer-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/developer.svg") !important;
 }
-:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #echelon-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win8][echelon-style-5]:not([tabs-on-top=true]) #echelon-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #echelon-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][echelon-style-5]:not([tabs-on-top=true]) #echelon-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext] #echelon-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext] #echelon-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/echelon.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-6][echelon-system-style=win8]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #echelon-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-6][echelon-system-style=win10]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #echelon-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/echelon.svg") !important;
+  }
 }
 :root[echelon-style-6][echelon-system-style=win8][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #echelon-button, :root[echelon-style-6][echelon-system-style=win10][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #echelon-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/echelon.svg") !important;
@@ -6610,200 +7146,365 @@ xul|dialog[inbrowserwindow] {
 :root[echelon-style-7][echelon-style-6]:not([lwtheme-brighttext]) #echelon-button, :root[echelon-style-7][echelon-style-6]:not([lwtheme-brighttext][echelon-appearance-darkpages]) toolbarpaletteitem[place=palette] #echelon-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/echelon.svg") !important;
 }
-:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #back-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-7][echelon-style-6][echelon-style-5]:not([tabs-on-top=true]) #back-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #back-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/back-large.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-7][echelon-style-6]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #back-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/back-large.svg") !important;
+  }
 }
 :root[echelon-style-7][echelon-style-6][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #back-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/back-large.svg") !important;
 }
-:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #back-button:not(.unified-with-urlbar):where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-7][echelon-style-6][echelon-style-5]:not([tabs-on-top=true]) #back-button:not(.unified-with-urlbar):where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #back-button:not(.unified-with-urlbar):where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/back.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-7][echelon-style-6]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #back-button:not(.unified-with-urlbar):where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/back.svg") !important;
+  }
 }
 :root[echelon-style-7][echelon-style-6][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #back-button:not(.unified-with-urlbar) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/back.svg") !important;
 }
-:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #forward-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-7][echelon-style-6][echelon-style-5]:not([tabs-on-top=true]) #forward-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #forward-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/forward.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-7][echelon-style-6]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #forward-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/forward.svg") !important;
+  }
 }
 :root[echelon-style-7][echelon-style-6][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #forward-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/forward.svg") !important;
 }
-:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #stop-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-7][echelon-style-6][echelon-style-5]:not([tabs-on-top=true]) #stop-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #stop-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/stop.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-7][echelon-style-6]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #stop-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/stop.svg") !important;
+  }
 }
 :root[echelon-style-7][echelon-style-6][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #stop-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/stop.svg") !important;
 }
-:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #reload-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-7][echelon-style-6][echelon-style-5]:not([tabs-on-top=true]) #reload-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #reload-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/reload.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-7][echelon-style-6]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #reload-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/reload.svg") !important;
+  }
 }
 :root[echelon-style-7][echelon-style-6][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #reload-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/reload.svg") !important;
 }
-:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #home-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-7][echelon-style-6][echelon-style-5]:not([tabs-on-top=true]) #home-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #home-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/home.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-7][echelon-style-6]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #home-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/home.svg") !important;
+  }
 }
 :root[echelon-style-7][echelon-style-6][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #home-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/home.svg") !important;
 }
-:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #downloads-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-7][echelon-style-6][echelon-style-5]:not([tabs-on-top=true]) #downloads-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #downloads-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/download.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-7][echelon-style-6]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #downloads-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/download.svg") !important;
+  }
 }
 :root[echelon-style-7][echelon-style-6][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #downloads-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/download.svg") !important;
 }
-:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #downloads-indicator-anchor:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-7][echelon-style-6][echelon-style-5]:not([tabs-on-top=true]) #downloads-indicator-anchor:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #downloads-indicator-anchor:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/download.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-7][echelon-style-6]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #downloads-indicator-anchor:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/download.svg") !important;
+  }
 }
 :root[echelon-style-7][echelon-style-6][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #downloads-indicator-anchor {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/download.svg") !important;
 }
-:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #history-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-7][echelon-style-6][echelon-style-5]:not([tabs-on-top=true]) #history-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #history-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/history.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-7][echelon-style-6]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #history-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/history.svg") !important;
+  }
 }
 :root[echelon-style-7][echelon-style-6][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #history-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/history.svg") !important;
 }
-:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #bookmarks-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-7][echelon-style-6][echelon-style-5]:not([tabs-on-top=true]) #bookmarks-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #bookmarks-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/bookmarksMenu.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-7][echelon-style-6]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #bookmarks-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/bookmarksMenu.svg") !important;
+  }
 }
 :root[echelon-style-7][echelon-style-6][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #bookmarks-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/bookmarksMenu.svg") !important;
 }
-:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #bookmarks-menu-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-7][echelon-style-6][echelon-style-5]:not([tabs-on-top=true]) #bookmarks-menu-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #bookmarks-menu-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/bookmarksMenu.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-7][echelon-style-6]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #bookmarks-menu-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/bookmarksMenu.svg") !important;
+  }
 }
 :root[echelon-style-7][echelon-style-6][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #bookmarks-menu-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/bookmarksMenu.svg") !important;
 }
-:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #bookmarks-menu-button[starred] .toolbarbutton-menubutton-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-7][echelon-style-6][echelon-style-5]:not([tabs-on-top=true]) #bookmarks-menu-button[starred] .toolbarbutton-menubutton-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #bookmarks-menu-button[starred] .toolbarbutton-menubutton-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/bookmark.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-7][echelon-style-6]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #bookmarks-menu-button[starred] .toolbarbutton-menubutton-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/bookmark.svg") !important;
+  }
 }
 :root[echelon-style-7][echelon-style-6][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #bookmarks-menu-button[starred] .toolbarbutton-menubutton-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/bookmark.svg") !important;
 }
-:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #bookmarks-menu-button .toolbarbutton-menubutton-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-7][echelon-style-6][echelon-style-5]:not([tabs-on-top=true]) #bookmarks-menu-button .toolbarbutton-menubutton-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #bookmarks-menu-button .toolbarbutton-menubutton-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/bookmark-hollow.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-7][echelon-style-6]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #bookmarks-menu-button .toolbarbutton-menubutton-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/bookmark-hollow.svg") !important;
+  }
 }
 :root[echelon-style-7][echelon-style-6][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #bookmarks-menu-button .toolbarbutton-menubutton-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/bookmark-hollow.svg") !important;
 }
-:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #print-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-7][echelon-style-6][echelon-style-5]:not([tabs-on-top=true]) #print-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #print-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/print.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-7][echelon-style-6]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #print-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/print.svg") !important;
+  }
 }
 :root[echelon-style-7][echelon-style-6][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #print-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/print.svg") !important;
 }
-:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #new-tab-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-7][echelon-style-6][echelon-style-5]:not([tabs-on-top=true]) #new-tab-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #new-tab-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/new-tab.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-7][echelon-style-6]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #new-tab-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/new-tab.svg") !important;
+  }
 }
 :root[echelon-style-7][echelon-style-6][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #new-tab-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/new-tab.svg") !important;
 }
-:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #new-window-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-7][echelon-style-6][echelon-style-5]:not([tabs-on-top=true]) #new-window-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #new-window-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/new-window.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-7][echelon-style-6]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #new-window-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/new-window.svg") !important;
+  }
 }
 :root[echelon-style-7][echelon-style-6][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #new-window-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/new-window.svg") !important;
 }
-:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #cut-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-7][echelon-style-6][echelon-style-5]:not([tabs-on-top=true]) #cut-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #cut-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/edit-cut.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-7][echelon-style-6]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #cut-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/edit-cut.svg") !important;
+  }
 }
 :root[echelon-style-7][echelon-style-6][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #cut-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/edit-cut.svg") !important;
 }
-:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #copy-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-7][echelon-style-6][echelon-style-5]:not([tabs-on-top=true]) #copy-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #copy-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/edit-copy.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-7][echelon-style-6]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #copy-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/edit-copy.svg") !important;
+  }
 }
 :root[echelon-style-7][echelon-style-6][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #copy-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/edit-copy.svg") !important;
 }
-:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #paste-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-7][echelon-style-6][echelon-style-5]:not([tabs-on-top=true]) #paste-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #paste-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/edit-paste.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-7][echelon-style-6]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #paste-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/edit-paste.svg") !important;
+  }
 }
 :root[echelon-style-7][echelon-style-6][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #paste-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/edit-paste.svg") !important;
 }
-:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #fullscreen-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-7][echelon-style-6][echelon-style-5]:not([tabs-on-top=true]) #fullscreen-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #fullscreen-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/fullscreen.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-7][echelon-style-6]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #fullscreen-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/fullscreen.svg") !important;
+  }
 }
 :root[echelon-style-7][echelon-style-6][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #fullscreen-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/fullscreen.svg") !important;
 }
-:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #zoom-out-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-7][echelon-style-6][echelon-style-5]:not([tabs-on-top=true]) #zoom-out-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #zoom-out-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/zoom-out.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-7][echelon-style-6]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #zoom-out-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/zoom-out.svg") !important;
+  }
 }
 :root[echelon-style-7][echelon-style-6][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #zoom-out-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/zoom-out.svg") !important;
 }
-:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #zoom-in-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-7][echelon-style-6][echelon-style-5]:not([tabs-on-top=true]) #zoom-in-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #zoom-in-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/zoom-in.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-7][echelon-style-6]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #zoom-in-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/zoom-in.svg") !important;
+  }
 }
 :root[echelon-style-7][echelon-style-6][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #zoom-in-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/zoom-in.svg") !important;
 }
-:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #PanelUI-menu-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-7][echelon-style-6][echelon-style-5]:not([tabs-on-top=true]) #PanelUI-menu-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #PanelUI-menu-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/menu.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-7][echelon-style-6]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #PanelUI-menu-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/menu.svg") !important;
+  }
 }
 :root[echelon-style-7][echelon-style-6][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #PanelUI-menu-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/menu.svg") !important;
 }
-:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #save-to-pocket-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-7][echelon-style-6][echelon-style-5]:not([tabs-on-top=true]) #save-to-pocket-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #save-to-pocket-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/pocket.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-7][echelon-style-6]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #save-to-pocket-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/pocket.svg") !important;
+  }
 }
 :root[echelon-style-7][echelon-style-6][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #save-to-pocket-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/pocket.svg") !important;
 }
-:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #save-to-pocket-button[open]:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-7][echelon-style-6][echelon-style-5]:not([tabs-on-top=true]) #save-to-pocket-button[open]:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #save-to-pocket-button[open]:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/pocket.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-7][echelon-style-6]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #save-to-pocket-button[open]:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/pocket.svg") !important;
+  }
 }
 :root[echelon-style-7][echelon-style-6][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #save-to-pocket-button[open] {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/pocket.svg") !important;
 }
-:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #unified-extensions-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-7][echelon-style-6][echelon-style-5]:not([tabs-on-top=true]) #unified-extensions-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #unified-extensions-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/addons.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-7][echelon-style-6]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #unified-extensions-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/addons.svg") !important;
+  }
 }
 :root[echelon-style-7][echelon-style-6][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #unified-extensions-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/addons.svg") !important;
 }
-:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #fxa-toolbar-menu-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-7][echelon-style-6][echelon-style-5]:not([tabs-on-top=true]) #fxa-toolbar-menu-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #fxa-toolbar-menu-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/sync.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-7][echelon-style-6]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #fxa-toolbar-menu-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/sync.svg") !important;
+  }
 }
 :root[echelon-style-7][echelon-style-6][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #fxa-toolbar-menu-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/sync.svg") !important;
 }
-:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #fxa-toolbar-menu-button[status=active]:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-7][echelon-style-6][echelon-style-5]:not([tabs-on-top=true]) #fxa-toolbar-menu-button[status=active]:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #fxa-toolbar-menu-button[status=active]:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/syncProgress-toolbar.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-7][echelon-style-6]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #fxa-toolbar-menu-button[status=active]:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/syncProgress-toolbar.svg") !important;
+  }
 }
 :root[echelon-style-7][echelon-style-6][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #fxa-toolbar-menu-button[status=active] {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/syncProgress-toolbar.svg") !important;
 }
-:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #nav-bar-overflow-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-7][echelon-style-6][echelon-style-5]:not([tabs-on-top=true]) #nav-bar-overflow-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #nav-bar-overflow-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/chevron.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-7][echelon-style-6]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #nav-bar-overflow-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/chevron.svg") !important;
+  }
 }
 :root[echelon-style-7][echelon-style-6][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #nav-bar-overflow-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/chevron.svg") !important;
 }
-:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #characterencoding-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-7][echelon-style-6][echelon-style-5]:not([tabs-on-top=true]) #characterencoding-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #characterencoding-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/characterEncoding.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-7][echelon-style-6]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #characterencoding-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/characterEncoding.svg") !important;
+  }
 }
 :root[echelon-style-7][echelon-style-6][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #characterencoding-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/characterEncoding.svg") !important;
 }
-:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #history-panelmenu:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-7][echelon-style-6][echelon-style-5]:not([tabs-on-top=true]) #history-panelmenu:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #history-panelmenu:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/history.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-7][echelon-style-6]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #history-panelmenu:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/history.svg") !important;
+  }
 }
 :root[echelon-style-7][echelon-style-6][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #history-panelmenu {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/history.svg") !important;
 }
-:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #developer-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-7][echelon-style-6][echelon-style-5]:not([tabs-on-top=true]) #developer-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #developer-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/developer.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-7][echelon-style-6]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #developer-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/developer.svg") !important;
+  }
 }
 :root[echelon-style-7][echelon-style-6][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #developer-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/developer.svg") !important;
 }
-:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #echelon-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-7][echelon-style-6][echelon-style-5]:not([tabs-on-top=true]) #echelon-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-7][echelon-style-6][lwtheme-brighttext] #echelon-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/echelon.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-7][echelon-style-6]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #echelon-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/echelon.svg") !important;
+  }
 }
 :root[echelon-style-7][echelon-style-6][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #echelon-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/echelon.svg") !important;
@@ -8253,8 +8954,13 @@ xul|dialog[inbrowserwindow] {
 :root[echelon-style-7][echelon-style-6][compact-theme]:not([lwtheme-brighttext]) #back-button, :root[echelon-style-7][echelon-style-6][compact-theme]:not([lwtheme-brighttext][echelon-appearance-darkpages]) toolbarpaletteitem[place=palette] #back-button, :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode]:not([lwtheme-brighttext]) #back-button, :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode]:not([lwtheme-brighttext][echelon-appearance-darkpages]) toolbarpaletteitem[place=palette] #back-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/back.svg") !important;
 }
-:root[echelon-style-7][echelon-style-6][compact-theme][lwtheme-brighttext] #back-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-7][echelon-style-6][compact-theme][echelon-style-5]:not([tabs-on-top=true]) #back-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode][lwtheme-brighttext] #back-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode][echelon-style-5]:not([tabs-on-top=true]) #back-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+:root[echelon-style-7][echelon-style-6][compact-theme][lwtheme-brighttext] #back-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode][lwtheme-brighttext] #back-button:where(:not(toolbarpaletteitem[place=palette] *)) {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/back.svg") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-style-7][echelon-style-6][compact-theme]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #back-button:where(:not(toolbarpaletteitem[place=palette] *)), :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode]:not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #back-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/back.svg") !important;
+  }
 }
 :root[echelon-style-7][echelon-style-6][compact-theme][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #back-button, :root[echelon-style-7][echelon-style-6][lwt-default-theme-in-dark-mode][lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #back-button {
   list-style-image: url("chrome://echelon/content/firefox-29/toolbar/win8/back.svg") !important;
@@ -8880,6 +9586,155 @@ xul|dialog[inbrowserwindow] {
 
 :where(#PopupSearchAutoComplete) .searchbar-engine-one-off-item {
   border-radius: var(--toolbarbutton-border-radius) !important;
+}
+
+/* ::::: Small toolbar icons (Firefox 4 to 28) ::::: */
+/*
+ * "Use Small Icons" from the Customize Toolbar window of Firefox 4 to 28: no round back button, and a shorter toolbar.
+ * Firefox 8 and up show plain native buttons. From Firefox 10, echelon_layout.uc.js separates the forward button from the address bar.
+ */
+@namespace xul url("http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul");
+@namespace html url("http://www.w3.org/1999/xhtml");
+:root[echelon-appearance-smallicons]:not([echelon-style-6]):not([lwtheme-brighttext]) #back-button, :root[echelon-appearance-smallicons]:not([echelon-style-6]):not([lwtheme-brighttext][echelon-appearance-darkpages]) toolbarpaletteitem[place=palette] #back-button {
+  list-style-image: url("chrome://echelon/content/firefox-4/toolbar/back.png") !important;
+}
+:root[echelon-appearance-smallicons]:not([echelon-style-6])[lwtheme-brighttext] #back-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+  list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/back.png") !important;
+}
+@media (-moz-windows-compositor) {
+  :root[echelon-appearance-smallicons]:not([echelon-style-6]):not([lwtheme], [tabs-on-top=true], [echelon-system-style=winxp]):is([echelon-style-5], [echelon-style-3][echelon-appearance-smallicons]) #back-button:where(:not(toolbarpaletteitem[place=palette] *)) {
+    list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/back.png") !important;
+  }
+}
+:root[echelon-appearance-smallicons]:not([echelon-style-6])[lwtheme-brighttext][echelon-appearance-darkpages] toolbarpaletteitem[place=palette] #back-button {
+  list-style-image: url("chrome://echelon/content/firefox-4/toolbar/inverted/back.png") !important;
+}
+:root[echelon-appearance-smallicons]:not([echelon-style-6]) #nav-bar {
+  padding: 0 !important;
+}
+:root[echelon-appearance-smallicons]:not([echelon-style-6]) #urlbar-container {
+  margin-inline-start: 3px !important;
+}
+:root[echelon-appearance-smallicons]:not([echelon-style-6]) #search-container {
+  margin-inline-end: 3px !important;
+  padding-block: 0 !important;
+}
+
+:root[echelon-appearance-smallicons]:not([echelon-style-3]) {
+  --toolbarbutton-width: 26px !important;
+  --toolbarbutton-outer-padding: 1px 2px !important;
+  --toolbarbutton-padding-outer: 1px 2px !important;
+}
+:root[echelon-appearance-smallicons]:not([echelon-style-3]) #nav-bar {
+  height: 29px !important;
+}
+:root[echelon-appearance-smallicons]:not([echelon-style-3]) #nav-bar .echelon-unified-bookmarks-menu-button .toolbarbutton-menubutton-dropmarker:not(.unified) {
+  --toolbarbutton-width: 31px !important;
+}
+:root[echelon-appearance-smallicons]:not([echelon-style-3]) #navigator-toolbox > #nav-bar .toolbarbutton-1:not(.unified) {
+  padding-inline: 3px !important;
+}
+:root[echelon-appearance-smallicons]:not([echelon-style-3]) #navigator-toolbox > #nav-bar .toolbarbutton-1:not(.unified):is(#back-button, #forward-button) {
+  width: 26px !important;
+  min-width: 26px !important;
+  height: var(--toolbarbutton-height) !important;
+  padding: 1px 3px !important;
+  border: 1px solid !important;
+  border-color: var(--toolbarbutton-border-color) !important;
+  border-radius: var(--toolbarbutton-border-radius) !important;
+  box-shadow: var(--toolbarbutton-shadow-normal) !important;
+  clip-path: none !important;
+}
+:root[echelon-appearance-smallicons]:not([echelon-style-3]) #navigator-toolbox > #nav-bar .toolbarbutton-1:not(.unified):is(#back-button, #forward-button):not([disabled=true]):hover {
+  box-shadow: var(--toolbarbutton-shadow-hot) !important;
+}
+:root[echelon-appearance-smallicons]:not([echelon-style-3]) #navigator-toolbox > #nav-bar .toolbarbutton-1:not(.unified):is(#back-button, #forward-button):not([disabled=true]):is(:hover:active, [open]) {
+  box-shadow: var(--toolbarbutton-shadow-active) !important;
+}
+:root[echelon-appearance-smallicons]:not([echelon-style-3]) #navigator-toolbox > #nav-bar .toolbarbutton-1:not(.unified):is(#back-button, #forward-button) .toolbarbutton-icon {
+  --toolbarbutton-icon-width: 18px !important;
+  --toolbarbutton-icon-height: 18px !important;
+}
+:root[echelon-appearance-smallicons]:not([echelon-style-3]) #navigator-toolbox > #nav-bar .toolbarbutton-1:not(.unified)#back-button {
+  margin: 1px 0 !important;
+  margin-inline-start: 2px !important;
+  border-start-end-radius: 0 !important;
+  border-end-end-radius: 0 !important;
+}
+:root[echelon-appearance-smallicons]:not([echelon-style-3]) #navigator-toolbox > #nav-bar .toolbarbutton-1:not(.unified)#forward-button {
+  width: 25px !important;
+  min-width: 25px !important;
+  margin: 1px 0 !important;
+  margin-inline-end: 2px !important;
+  border-inline-start: 0 !important;
+  border-start-start-radius: 0 !important;
+  border-end-start-radius: 0 !important;
+}
+
+:root[echelon-appearance-smallicons][echelon-style-3]:not([echelon-style-6]) {
+  --small-button-size: 24px;
+  --small-button-padding: 2px;
+  --small-button-pressed-padding: 3px 1px 1px 3px;
+  --small-button-arrow: 5px;
+  --toolbarbutton-width: var(--small-button-size) !important;
+  --toolbarbutton-height: 24px !important;
+  --toolbarbutton-outer-padding: 0 !important;
+  --toolbarbutton-padding-outer: 0 !important;
+}
+@media (-moz-windows-classic) {
+  :root[echelon-appearance-smallicons][echelon-style-3]:not([echelon-style-6]) {
+    --small-button-size: 26px;
+    --small-button-padding: 3px;
+    --small-button-pressed-padding: 4px 2px 2px 4px;
+  }
+}
+:root[echelon-appearance-smallicons][echelon-style-3]:not([echelon-style-6])[echelon-style-5] {
+  --small-button-arrow: 9px;
+}
+:root[echelon-appearance-smallicons][echelon-style-3]:not([echelon-style-6]) #nav-bar {
+  height: 27px !important;
+  align-items: end !important;
+}
+:root[echelon-appearance-smallicons][echelon-style-3]:not([echelon-style-6]) #nav-bar-customization-target {
+  height: 26px !important;
+}
+:root[echelon-appearance-smallicons][echelon-style-3]:not([echelon-style-6]) #navigator-toolbox > #nav-bar .toolbarbutton-1:not(.unified, #_#_) {
+  appearance: toolbarbutton !important;
+  -moz-default-appearance: toolbarbutton !important;
+  width: var(--small-button-size) !important;
+  min-width: var(--small-button-size) !important;
+  height: var(--small-button-size) !important;
+  margin: calc((26px - var(--small-button-size)) / 2) 0 !important;
+  padding: var(--small-button-padding) !important;
+  border: 1px solid transparent !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  clip-path: none !important;
+  transition: none !important;
+}
+:root[echelon-appearance-smallicons][echelon-style-3]:not([echelon-style-6]) #navigator-toolbox > #nav-bar .toolbarbutton-1:not(.unified, #_#_):not([disabled=true]):hover {
+  border-color: ThreeDHighlight ThreeDShadow ThreeDShadow ThreeDHighlight !important;
+}
+:root[echelon-appearance-smallicons][echelon-style-3]:not([echelon-style-6]) #navigator-toolbox > #nav-bar .toolbarbutton-1:not(.unified, #_#_):not([disabled=true]):is(:hover:active, [open]) {
+  border-color: ThreeDShadow ThreeDHighlight ThreeDHighlight ThreeDShadow !important;
+  padding: var(--small-button-pressed-padding) !important;
+}
+:root[echelon-appearance-smallicons][echelon-style-3]:not([echelon-style-6]) #navigator-toolbox > #nav-bar .toolbarbutton-1:not(.unified, #_#_) .toolbarbutton-icon {
+  --toolbarbutton-icon-width: 18px !important;
+  --toolbarbutton-icon-height: 18px !important;
+}
+:root[echelon-appearance-smallicons][echelon-style-3]:not([echelon-style-6]) #navigator-toolbox > #nav-bar .echelon-unified-bookmarks-menu-button {
+  height: 26px !important;
+  margin: 0 !important;
+}
+:root[echelon-appearance-smallicons][echelon-style-3]:not([echelon-style-6]) #navigator-toolbox > #nav-bar .echelon-unified-bookmarks-menu-button .toolbarbutton-menubutton-dropmarker:not(.unified, #_#_) {
+  width: calc(var(--small-button-size) + var(--small-button-arrow)) !important;
+  min-width: calc(var(--small-button-size) + var(--small-button-arrow)) !important;
+  max-width: none !important;
+}
+:root[echelon-appearance-smallicons][echelon-style-3]:not([echelon-style-6]) #navigator-toolbox > #nav-bar .echelon-unified-bookmarks-menu-button .toolbarbutton-menubutton-dropmarker:not(.unified, #_#_)::after {
+  margin-inline-start: 0 !important;
 }
 
 /* ::::: Fullscreen: hide what other !important rules show (layers win) ::::: */

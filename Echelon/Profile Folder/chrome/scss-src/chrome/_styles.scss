@@ -57,6 +57,9 @@
 /* ::::: Browser version compatibility ::::: */
 @import "compat";
 
+/* ::::: Small toolbar icons (Firefox 4 to 28) ::::: */
+@import "smallicons";
+
 /* ::::: Fullscreen: hide what other !important rules show (layers win) ::::: */
 @layer fullscreen {
 	:root[inDOMFullscreen] :is(#navigator-toolbox, #bookmarked-notification-container) * {

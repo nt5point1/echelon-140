@@ -23,7 +23,13 @@ let g_echelonLayoutManager;
 			toolboxRoot.addEventListener("customizationstarting", this);
 			this.getFogPositionalValues();
 			this.initURLBarWidth();
+			// CSS can't detect this: Nocturne reports Windows 8 to -moz-platform on Windows 10 and up.
+			document.documentElement.toggleAttribute("echelon-windows-10",
+				Services.vc.compare(Services.sysinfo.getProperty("version"), "10.0") >= 0);
+
 			this.refreshToolboxLayout();
+			PrefUtils.observe(window, "Echelon.Appearance.SmallIcons", this.refreshToolboxLayout.bind(this));
+			PrefUtils.observe(window, "Echelon.Appearance.Style", this.refreshToolboxLayout.bind(this));
 			this.hookTabArrowScrollbox();
 
 			this.titlebarElem = document.getElementById("titlebar");
@@ -184,7 +190,12 @@ let g_echelonLayoutManager;
 					nextEl = forwardButtonEl.nextSibling;
 				}
 				
-				if (nextEl?.id == "urlbar-container")
+				// Firefox 10 to 28 only joined the forward button to the address bar with large icons.
+				const style = PrefUtils.tryGetIntPref("Echelon.Appearance.Style");
+				const separate = PrefUtils.tryGetBoolPref("Echelon.Appearance.SmallIcons") &&
+					style >= ECHELON_LAYOUT_FF10 && style < ECHELON_LAYOUT_AUSTRALIS;
+
+				if (nextEl?.id == "urlbar-container" && !separate)
 				{
 					nextEl.classList.add("unified-forward-button");
 
