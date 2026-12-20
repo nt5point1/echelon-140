@@ -54,11 +54,7 @@
         z-index: 0 !important;
         
         &:not([pinned]) {
-            // min-width: 100px !important;
             margin-inline: 0 !important; // remove fucking pinned tab margin
-            // transition: min-width 200ms ease-out,
-            //             max-width 250ms ease-out,
-            //             opacity 50ms ease-out 20ms !important;
 
             // Firefox 153 takes the dragged tab ("dragtarget") out of the row.
             &[visuallyselected]:not([dragtarget]) {
@@ -75,11 +71,57 @@
             max-width: 0.1px !important;
             min-width: 0.1px !important;
             visibility: hidden !important;
-            // opacity: 0 !important;
-            // visibility: visible !important;
-            // transition: min-width 200ms ease-out,
-            //             max-width 250ms ease-out,
-            //             opacity 50ms ease-out 100ms !important;
+        }
+
+        // Opening and closing animation of Firefox 4 to 28. Firefox 29 and newer keep the
+        // browser's own, which matches Firefox 56. Dragged tabs have their own transition.
+        :root:not([echelon-style-6]) &:not([pinned], [multiselected-move-together], [tabdrop-samewindow], :where([movingtab] *)) {
+            transition: min-width 200ms ease-out,
+                        max-width 250ms ease-out,
+                        opacity 50ms ease-out 20ms !important;
+
+            &:not([fadein]) {
+                opacity: 0 !important;
+                visibility: inherit !important; // fade out instead of vanishing at once
+                transition-delay: 0ms, 0ms, 100ms !important;
+
+                // The browser also hides each part of a closing tab.
+                .tab-background {
+                    visibility: inherit !important;
+                }
+            }
+        }
+
+        // Firefox 4 to 10 also fade the icon, title and close button.
+        :root:not([echelon-style-5]) &:not([pinned]) .tab-content {
+            transition: opacity 250ms !important;
+        }
+
+        :root:not([echelon-style-5]) &:not([pinned], [fadein]) .tab-content {
+            opacity: 0 !important;
+
+            .tab-icon-pending,
+            .tab-icon-image,
+            .tab-close-button {
+                visibility: inherit !important;
+            }
+
+            .tab-label {
+                display: block !important;
+            }
+
+            .tab-throbber[busy] {
+                display: flex !important;
+            }
+        }
+
+        // Firefox 14 hides them at once, but shows the closing tab for longer.
+        :root[echelon-style-5]:not([echelon-style-6]) &:not([pinned], [fadein]) {
+            transition-delay: 0ms, 0ms, 180ms !important;
+
+            .tab-content {
+                visibility: hidden !important;
+            }
         }
 
         &[visuallyselected] { // make tab above outer border from navbar

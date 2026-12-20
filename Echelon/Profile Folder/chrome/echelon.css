@@ -710,6 +710,40 @@ window {
   min-width: 0.1px !important;
   visibility: hidden !important;
 }
+:root:not([echelon-style-6]) #TabsToolbar .tabbrowser-tab:not([pinned], [multiselected-move-together], [tabdrop-samewindow], :where([movingtab] *)) {
+  transition: min-width 200ms ease-out, max-width 250ms ease-out, opacity 50ms ease-out 20ms !important;
+}
+:root:not([echelon-style-6]) #TabsToolbar .tabbrowser-tab:not([pinned], [multiselected-move-together], [tabdrop-samewindow], :where([movingtab] *)):not([fadein]) {
+  opacity: 0 !important;
+  visibility: inherit !important;
+  transition-delay: 0ms, 0ms, 100ms !important;
+}
+:root:not([echelon-style-6]) #TabsToolbar .tabbrowser-tab:not([pinned], [multiselected-move-together], [tabdrop-samewindow], :where([movingtab] *)):not([fadein]) .tab-background {
+  visibility: inherit !important;
+}
+:root:not([echelon-style-5]) #TabsToolbar .tabbrowser-tab:not([pinned]) .tab-content {
+  transition: opacity 250ms !important;
+}
+:root:not([echelon-style-5]) #TabsToolbar .tabbrowser-tab:not([pinned], [fadein]) .tab-content {
+  opacity: 0 !important;
+}
+:root:not([echelon-style-5]) #TabsToolbar .tabbrowser-tab:not([pinned], [fadein]) .tab-content .tab-icon-pending,
+:root:not([echelon-style-5]) #TabsToolbar .tabbrowser-tab:not([pinned], [fadein]) .tab-content .tab-icon-image,
+:root:not([echelon-style-5]) #TabsToolbar .tabbrowser-tab:not([pinned], [fadein]) .tab-content .tab-close-button {
+  visibility: inherit !important;
+}
+:root:not([echelon-style-5]) #TabsToolbar .tabbrowser-tab:not([pinned], [fadein]) .tab-content .tab-label {
+  display: block !important;
+}
+:root:not([echelon-style-5]) #TabsToolbar .tabbrowser-tab:not([pinned], [fadein]) .tab-content .tab-throbber[busy] {
+  display: flex !important;
+}
+:root[echelon-style-5]:not([echelon-style-6]) #TabsToolbar .tabbrowser-tab:not([pinned], [fadein]) {
+  transition-delay: 0ms, 0ms, 180ms !important;
+}
+:root[echelon-style-5]:not([echelon-style-6]) #TabsToolbar .tabbrowser-tab:not([pinned], [fadein]) .tab-content {
+  visibility: hidden !important;
+}
 #TabsToolbar .tabbrowser-tab[visuallyselected] {
   z-index: 2 !important;
 }
