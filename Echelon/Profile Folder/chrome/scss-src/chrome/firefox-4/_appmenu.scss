@@ -215,6 +215,7 @@
     --appmenu-separator: #dedede;
     --appmenu-hover: linear-gradient(#edf6ff, #dcecff);
     --appmenu-hover-border: #abc9ea;
+    --appmenu-row-height: 22px;
 
     :root[lwtheme-brighttext] & {
         --appmenu-background: #1d2125;
@@ -246,20 +247,26 @@
 
     :is(menu, menuitem, toolbarbutton, .splitmenu-menuitem) {
         appearance: none !important;
-        min-height: 22px;
+        min-height: var(--appmenu-row-height);
         background: transparent !important;
         color: var(--appmenu-text) !important;
         text-shadow: none !important;
         border-radius: 3px;
 
-        &[disabled="true"] {
+        // Newer versions write disabled="" instead of disabled="true".
+        &[disabled]:not([disabled="false"]) {
             color: var(--appmenu-disabled) !important;
         }
     }
 
-    :is(menu, menuitem)[_moz-menuactive="true"]:not([disabled="true"]),
+    // Bookmarks and History: other places menus drop the row height (see _arrowpanel.scss).
+    menupopup[placespopup] > :is(menu, menuitem) {
+        min-height: var(--appmenu-row-height) !important;
+    }
+
+    :is(menu, menuitem)[_moz-menuactive="true"]:is(:not([disabled]), [disabled="false"]),
     menu[open="true"],
-    toolbarbutton:hover:not([disabled="true"]),
+    toolbarbutton:hover:is(:not([disabled]), [disabled="false"]),
     echelon-splitmenu[active="true"] > :is(.splitmenu-menuitem, .splitmenu-menu) {
         background: var(--appmenu-hover) !important;
         box-shadow: inset 0 0 0 1px var(--appmenu-hover-border) !important;
@@ -474,17 +481,17 @@ echelon-splitmenu .splitmenu-menu > .menu-accel-container,
         --appmenu-disabled: ThreeDShadow;
         --appmenu-hover: Highlight;
         --appmenu-hover-border: transparent;
+        --appmenu-row-height: 17px;
 
         :is(menu, menuitem, toolbarbutton, .splitmenu-menuitem) {
-            min-height: 17px;
             border-radius: 0;
         }
 
-        :is(menu, menuitem, .splitmenu-menuitem)[disabled="true"] {
+        :is(menu, menuitem, .splitmenu-menuitem)[disabled]:not([disabled="false"]) {
             text-shadow: 1px 1px ThreeDHighlight !important;
         }
 
-        :is(menu, menuitem)[_moz-menuactive="true"]:not([disabled="true"]),
+        :is(menu, menuitem)[_moz-menuactive="true"]:is(:not([disabled]), [disabled="false"]),
         menu[open="true"],
         echelon-splitmenu[active="true"] > :is(.splitmenu-menuitem, .splitmenu-menu) {
             color: HighlightText !important;

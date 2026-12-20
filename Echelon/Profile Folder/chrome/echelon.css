@@ -2360,6 +2360,7 @@ window {
   --appmenu-separator: #dedede;
   --appmenu-hover: linear-gradient(#edf6ff, #dcecff);
   --appmenu-hover-border: #abc9ea;
+  --appmenu-row-height: 22px;
 }
 :root[lwtheme-brighttext] #echelon-appmenu-button-menu {
   --appmenu-background: #1d2125;
@@ -2387,18 +2388,21 @@ window {
 }
 #echelon-appmenu-button-menu :is(menu, menuitem, toolbarbutton, .splitmenu-menuitem) {
   appearance: none !important;
-  min-height: 22px;
+  min-height: var(--appmenu-row-height);
   background: transparent !important;
   color: var(--appmenu-text) !important;
   text-shadow: none !important;
   border-radius: 3px;
 }
-#echelon-appmenu-button-menu :is(menu, menuitem, toolbarbutton, .splitmenu-menuitem)[disabled=true] {
+#echelon-appmenu-button-menu :is(menu, menuitem, toolbarbutton, .splitmenu-menuitem)[disabled]:not([disabled=false]) {
   color: var(--appmenu-disabled) !important;
 }
-#echelon-appmenu-button-menu :is(menu, menuitem)[_moz-menuactive=true]:not([disabled=true]),
+#echelon-appmenu-button-menu menupopup[placespopup] > :is(menu, menuitem) {
+  min-height: var(--appmenu-row-height) !important;
+}
+#echelon-appmenu-button-menu :is(menu, menuitem)[_moz-menuactive=true]:is(:not([disabled]), [disabled=false]),
 #echelon-appmenu-button-menu menu[open=true],
-#echelon-appmenu-button-menu toolbarbutton:hover:not([disabled=true]),
+#echelon-appmenu-button-menu toolbarbutton:hover:is(:not([disabled]), [disabled=false]),
 #echelon-appmenu-button-menu echelon-splitmenu[active=true] > :is(.splitmenu-menuitem, .splitmenu-menu) {
   background: var(--appmenu-hover) !important;
   box-shadow: inset 0 0 0 1px var(--appmenu-hover-border) !important;
@@ -2583,15 +2587,15 @@ echelon-splitmenu .splitmenu-menu > .menu-accel-container,
     --appmenu-disabled: ThreeDShadow;
     --appmenu-hover: Highlight;
     --appmenu-hover-border: transparent;
+    --appmenu-row-height: 17px;
   }
   :root:not([lwtheme-brighttext]) #echelon-appmenu-button-menu :is(menu, menuitem, toolbarbutton, .splitmenu-menuitem) {
-    min-height: 17px;
     border-radius: 0;
   }
-  :root:not([lwtheme-brighttext]) #echelon-appmenu-button-menu :is(menu, menuitem, .splitmenu-menuitem)[disabled=true] {
+  :root:not([lwtheme-brighttext]) #echelon-appmenu-button-menu :is(menu, menuitem, .splitmenu-menuitem)[disabled]:not([disabled=false]) {
     text-shadow: 1px 1px ThreeDHighlight !important;
   }
-  :root:not([lwtheme-brighttext]) #echelon-appmenu-button-menu :is(menu, menuitem)[_moz-menuactive=true]:not([disabled=true]),
+  :root:not([lwtheme-brighttext]) #echelon-appmenu-button-menu :is(menu, menuitem)[_moz-menuactive=true]:is(:not([disabled]), [disabled=false]),
   :root:not([lwtheme-brighttext]) #echelon-appmenu-button-menu menu[open=true],
   :root:not([lwtheme-brighttext]) #echelon-appmenu-button-menu echelon-splitmenu[active=true] > :is(.splitmenu-menuitem, .splitmenu-menu) {
     color: HighlightText !important;
