@@ -6,6 +6,7 @@
 /**/chrome/watch.bat
 /**/chrome/src/
 .DS_Store
+/xul-theme/dist/
 
 !userChrome.css
 !userChrome.au.css

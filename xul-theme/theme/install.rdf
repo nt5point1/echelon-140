@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RDF xmlns="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:em="http://www.mozilla.org/2004/em-rdf#">
+  <Description about="urn:mozilla:install-manifest">
+    <em:id>echelon@nt5point1</em:id>
+    <em:name>Echelon</em:name>
+    <em:version>@VERSION@</em:version>
+    <em:type>4</em:type>
+    <em:bootstrap>false</em:bootstrap>
+    <em:unpack>true</em:unpack>
+    <em:internalName>echelon</em:internalName>
+    <em:description>Restores the look and feel of older Firefox versions.</em:description>
+    <em:creator>nt5.1</em:creator>
+    <em:homepageURL>https://github.com/nt5point1/echelon-140</em:homepageURL>
+    <em:icon64URL>chrome/branding/echelon/content/icon64.png</em:icon64URL>
+    <em:targetApplication>
+      <Description>
+        <em:id>{ec8030f7-c20a-464f-9b0e-13a3a9e97384}</em:id>
+        <em:minVersion>153.0</em:minVersion>
+        <em:maxVersion>153.*</em:maxVersion>
+      </Description>
+    </em:targetApplication>
+  </Description>
+</RDF>

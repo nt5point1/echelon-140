@@ -1,0 +1,5 @@
+content echelon-xul-theme content/
+
+component {5b0c4f0e-6a57-4d0b-9c39-1f1f5a7f0d6e} components/startup.js
+contract @echelon/startup;1 {5b0c4f0e-6a57-4d0b-9c39-1f1f5a7f0d6e}
+category profile-after-change EchelonStartup @echelon/startup;1

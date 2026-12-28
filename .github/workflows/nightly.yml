@@ -3,78 +3,67 @@ name: Echelon Nightly
 
 on:
   schedule:
-    - cron: "0 0 * * *"
+    - cron: "0 0 * * 1"
+  push:
+    branches:
+      - main
   workflow_dispatch:
-  workflow_call:
+
+permissions:
+  actions: write
+  contents: read
+
+env:
+  GH_REPO: ${{ github.repository }}
+  GH_TOKEN: ${{ github.token }}
 
 jobs:
-  check_date:
-    runs-on: ubuntu-latest
-    name: Check latest commit
-    outputs:
-      should_run: ${{ steps.should_run.outputs.should_run }}
-    steps:
-      - uses: actions/checkout@v4
-      - name: Print latest_commit
-        run: echo ${{ github.sha }}
-
-      - id: should_run
-        name: Check if latest commit is less than a day (only on schedule)
-        if: ${{ github.event_name == 'schedule' }}
-        run: |
-          if [ -z "$(git rev-list --after="24 hours ago" ${{ github.sha }})" ]; then
-            echo "should_run=false" >> $GITHUB_OUTPUT
-          else
-            echo "should_run=true" >> $GITHUB_OUTPUT
-          fi
   build:
-    needs: check_date
-    if: ${{ needs.check_date.outputs.should_run != 'false' || github.event_name != 'schedule' }}
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+      - name: Look for a download of this commit
+        id: existing
+        if: github.event_name == 'schedule'
+        run: |
+          downloads=$(gh api --paginate "repos/$GH_REPO/actions/artifacts?per_page=100" --jq '
+            .artifacts[]
+            | select((.expired | not) and .workflow_run.head_sha == env.GITHUB_SHA and (.name | test("^echelon-.*\\.xpi$")))
+            | .name')
+          if [ -n "$downloads" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::Skipped, there are no new commits."
+          fi
 
-      - name: Extract commit short sha
-        id: vars
-        run: |
-          calculatedSha=$(git rev-parse --short ${{ github.sha }})
-          echo "COMMIT_SHORT_SHA=$calculatedSha" >> $GITHUB_ENV
-
-          
-      - name: Extract commit number
-        id: extract_rev
-        run: |
-          calculatedBuild=$(git rev-list --count ${{ github.sha }})
-          echo "COMMIT_NUMBER=$calculatedBuild" >> $GITHUB_ENV
-        
-      - name: Extract branch name
-        shell: bash
-        run: echo "branch=${GITHUB_HEAD_REF:-${GITHUB_REF#refs/heads/}}" >> $GITHUB_OUTPUT
-        id: extract_branch
-        
-      - name: Create Version File
-        run: |
-          rm -f Echelon/Profile\ Folder/chrome/version.json
-          echo '{
-            "version": "2.0b1",
-            "build": "${{ env.COMMIT_NUMBER }}",
-            "hash": "${{ env.COMMIT_SHORT_SHA }}",
-            "channel": "nightly",
-            "branch": "${{ steps.extract_branch.outputs.branch }}"
-          }' > Echelon/Profile\ Folder/chrome/version.json
-          
-      - name: Setup SASS
-        run: npm install -g sass
-        
-      - name: Compile CSS from SCSS files
-        run: sass --update Echelon/Profile\ Folder/chrome:Echelon/Profile\ Folder/chrome
-        
-      - name: Cleanup the build output
-        run: rm -rf .github .git-hooks .gitignore 
-        
-      - name: Archive the build
-        uses: actions/upload-artifact@v4
+      - uses: actions/checkout@v7
+        if: "!steps.existing.outputs.skip"
         with:
-          name: ${{ steps.extract_branch.outputs.branch }}_build_${{ env.COMMIT_SHORT_SHA }}
-          path: .
+          fetch-depth: 0
+
+      - name: Build the XPI and the ZIP
+        if: "!steps.existing.outputs.skip"
+        run: python3 xul-theme/build.py
+
+      - uses: actions/upload-artifact@v7
+        if: "!steps.existing.outputs.skip"
+        with:
+          path: xul-theme/dist/*.zip
+          archive: false
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v7
+        if: "!steps.existing.outputs.skip"
+        with:
+          path: xul-theme/dist/*.xpi
+          archive: false
+          if-no-files-found: error
+
+      - name: Delete earlier skipped runs
+        run: |
+          builds=$(gh api --paginate "repos/$GH_REPO/actions/artifacts?per_page=100" --jq '.artifacts[].workflow_run.id')
+          runs=$(gh run list --workflow nightly.yml --status success --limit 100 --json databaseId --jq '.[].databaseId')
+          for run in $runs; do
+            if ! grep -qxF "$run" <<< "$builds"; then
+              gh api --method DELETE "repos/$GH_REPO/actions/runs/$run"
+            fi
+          done
