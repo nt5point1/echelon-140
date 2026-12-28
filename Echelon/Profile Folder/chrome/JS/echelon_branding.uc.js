@@ -7,6 +7,8 @@
 // ==/UserScript===
 
 {
+    const { BrandUtils } = ChromeUtils.importESModule("chrome://userscripts/content/echelon_utils.sys.mjs");
+
     function fsPathToFileUri(path, isDir = false)
     {
         let out = "file://";
@@ -27,9 +29,7 @@
     let brand = Services.prefs.getStringPref("Echelon.Option.Branding", "");
     if (brand != "")
     {
-        let brandFtl = Services.dirsvc.get("UChrm", Ci.nsIFile);
-        brandFtl.append("branding");
-        brandFtl.append(brand);
+        let brandFtl = BrandUtils.getBrandingDir(brand);
         brandFtl.append("ftls");
         let root = fsPathToFileUri(brandFtl.path, true);
         brandFtl.append("branding");
@@ -56,9 +56,7 @@
 
     if (brand != "")
     {
-        let dialogFtl = Services.dirsvc.get("UChrm", Ci.nsIFile);
-        dialogFtl.append("branding");
-        dialogFtl.append(brand);
+        let dialogFtl = BrandUtils.getBrandingDir(brand);
         dialogFtl.append("ftls");
         let root = fsPathToFileUri(dialogFtl.path, true);
         dialogFtl.append("browser");

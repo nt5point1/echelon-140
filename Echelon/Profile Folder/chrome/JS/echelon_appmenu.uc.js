@@ -637,7 +637,7 @@ let g_echelonFirefoxButton = null;
 							}, [
 								elm("xul:menupopup", {
 									"placespopup": "true",
-									"onpopupshowing": "document.getElementById('appmenu_recentlyClosedTabsMenu')._placesView.populateUndoSubmenu();)"
+									"onpopupshowing": "document.getElementById('appmenu_recentlyClosedTabsMenu')._placesView.populateUndoSubmenu();"
 								})
 							]),
 							elm("xul:menu", {
@@ -648,7 +648,7 @@ let g_echelonFirefoxButton = null;
 							}, [
 								elm("xul:menupopup", {
 									"placespopup": "true",
-									"onpopupshowing": "document.getElementById('appmenu_recentlyClosedWindowsMenu')._placesView.populateUndoWindowSubmenu();)"
+									"onpopupshowing": "document.getElementById('appmenu_recentlyClosedWindowsMenu')._placesView.populateUndoWindowSubmenu();"
 								})
 							]),
 							elm("xul:menuseparator")
@@ -808,6 +808,7 @@ let g_echelonFirefoxButton = null;
 				if (el) {
 					// Older versions still run the inline handler, which would act twice.
 					el.removeAttribute("oncommand");
+					el.oncommand = null;
 					if (el.localName === "hbox") {
 						el.addEventListener("click", handler);
 					} else {
@@ -853,6 +854,7 @@ let g_echelonFirefoxButton = null;
 				const popup = document.getElementById(id);
 				for (const [type, handler] of Object.entries(handlers)) {
 					popup.removeAttribute("on" + type);
+					popup["on" + type] = null;
 					popup.addEventListener(type, handler);
 				}
 			}

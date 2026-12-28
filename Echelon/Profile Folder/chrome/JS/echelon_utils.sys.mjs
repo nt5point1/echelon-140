@@ -142,11 +142,21 @@ class PrefUtils
 
 class BrandUtils
 {	
-	static bundle = Services.strings.createBundle("chrome://branding/locale/brand.properties");
+	static bundle = Services.strings.createBundle("chrome://branding/locale/brand.properties?echelon");
 
 	static getBrandingKey(key)
 	{
 		return this.bundle.GetStringFromName(key);
+	}
+
+	static getBrandingDir(brand)
+	{
+		const dir = Cc["@mozilla.org/chrome/chrome-registry;1"].getService(Ci.nsIChromeRegistry)
+			.convertChromeURL(Services.io.newURI("chrome://userchrome/content/version.json"))
+			.QueryInterface(Ci.nsIFileURL).file.parent;
+		dir.append("branding");
+		dir.append(brand);
+		return dir;
 	}
 }
 

@@ -81,6 +81,12 @@ function ViewImage_viewMedia(e)
     /* The View Video menuitem. */
     let viewVideo = null;
 
+    function setInlineCommand(item, command)
+    {
+        if (item.hasAttribute("oncommand"))
+            item.setAttribute("oncommand", command);
+    }
+
     /* Update the menu item. */
     function updateViewImageItem()
     {
@@ -89,14 +95,14 @@ function ViewImage_viewMedia(e)
         {
             viewImage.label = enabled ? strings.GetStringFromName("view_image_label") : original.image.label;
             viewImage.accessKey = enabled ? strings.GetStringFromName("view_image_accesskey") : original.image.accesskey;
-            viewImage.setAttribute("oncommand", enabled ? VIEWIMAGE_COMMAND : VIEWIMAGE_ORIGCOMMAND);
+            setInlineCommand(viewImage, enabled ? VIEWIMAGE_COMMAND : VIEWIMAGE_ORIGCOMMAND);
         }
 
         if (viewVideo)
         {
             viewVideo.label = enabled ? strings.GetStringFromName("view_video_label") : original.video.label;
             viewVideo.accessKey = enabled ? strings.GetStringFromName("view_video_accesskey") : original.video.accesskey;
-            viewVideo.setAttribute("oncommand", enabled ? VIEWIMAGE_COMMAND : VIEWIMAGE_ORIGCOMMAND);
+            setInlineCommand(viewVideo, enabled ? VIEWIMAGE_COMMAND : VIEWIMAGE_ORIGCOMMAND);
         }
     }
 

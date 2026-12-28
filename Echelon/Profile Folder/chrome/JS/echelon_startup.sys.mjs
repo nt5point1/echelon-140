@@ -3,7 +3,7 @@
 // @description 	Sets Echelon's default prefs and registers the selected branding package.
 // ==/UserScript==
 
-import { PrefUtils } from "chrome://userscripts/content/echelon_utils.sys.mjs";
+import { BrandUtils, PrefUtils } from "chrome://userscripts/content/echelon_utils.sys.mjs";
 
 // Echelon's config.js sets the same prefs and registers the same branding package. This
 // module repeats that for loaders that don't use Echelon's config.js. Both run before the
@@ -30,9 +30,7 @@ function registerBranding()
 	const brand = PrefUtils.tryGetStringPref("Echelon.Option.Branding");
 	if (!brand) return false;
 
-	const manifest = Services.dirsvc.get("UChrm", Ci.nsIFile);
-	manifest.append("branding");
-	manifest.append(brand);
+	const manifest = BrandUtils.getBrandingDir(brand);
 	if (PrefUtils.tryGetBoolPref("Echelon.Appearance.NewLogo"))
 		manifest.append("new");
 	manifest.append("chrome.manifest");

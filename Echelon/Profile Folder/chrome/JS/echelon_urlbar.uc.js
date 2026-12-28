@@ -77,8 +77,7 @@ gIdentityHandler._refreshIdentityIcons = function refreshIdentityIcons() {
 	if (this._isSecureInternalUI) {
 		// This is a secure internal Firefox page.
 		this._identityBox.className = "chromeUI";
-		let brandBundle = document.getElementById("bundle_brand");
-		icon_label = brandBundle.getString("brandShorterName");
+		icon_label = BrandUtils.getBrandingKey("brandShorterName");
 	} else if (this._pageExtensionPolicy) {
 		// This is a WebExtension page.
 		this._identityBox.className = "extensionPage";
