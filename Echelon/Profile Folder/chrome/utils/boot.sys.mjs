@@ -377,6 +377,7 @@ class UserChrome_js{
     
     if(!this.IS_ENABLED){
       Services.obs.addObserver(this, 'domwindowopened', false);
+      this.observeOpenWindows();
       this.initialized = true;
       return
     }
@@ -428,6 +429,7 @@ class UserChrome_js{
     this.scripts.sort((a,b) => a.loadOrder - b.loadOrder);
     this.styles.sort((a,b) => a.loadOrder - b.loadOrder);
     Services.obs.addObserver(this, 'domwindowopened', false);
+    this.observeOpenWindows();
     this.initialized = true;
 
   }
@@ -596,6 +598,11 @@ class UserChrome_js{
     `)
     );
     return
+  }
+  observeOpenWindows(){
+    for(let window of Services.ww.getWindowEnumerator()){
+      this.observe(window);
+    }
   }
   observe(aSubject, aTopic, aData) {
     if(aSubject.document.isUncommittedInitialDocument){
